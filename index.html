@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Капитал Без Суеты</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><div class="bar">
+  <div class="logo"><i></i>Капитал Без Суеты</div>
+  <nav id="nav">
+    <button data-v="home">Главная</button><button data-v="calc">Калькуляторы</button><button data-v="learn">Уроки</button><button data-v="quiz">Квиз</button><button data-v="gloss">Глоссарий</button>
+  </nav>
+  <div class="seg" id="cur"><button data-c="UZS" class="on">UZS</button><button data-c="USD">USD</button></div>
+</div></header>
+
+<main class="wrap">
+<!-- ===== Главная ===== -->
+<section class="view" id="home">
+  <div class="eyebrow">Финансовая грамотность для молодых</div>
+  <h1>Опора под ногами —<br>без аскезы и тревоги</h1>
+  <p class="lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от жизни — нужно появиться в ней с запасом прочности.</p>
+  <div class="row"><button class="btn" data-go="calc">Открыть калькуляторы</button><button class="btn ghost" data-go="learn">Начать с урока</button></div>
+  <div class="grid g4">
+    <div class="card principle"><b>01</b><h3>Подушка безопасности</h3><p class="hint" style="font-size:15px">3–6 месяцев обязательных расходов избавляют от паники при потере работы или внезапных тратах.</p></div>
+    <div class="card principle"><b>02</b><h3>Учёт без самобичевания</h3><p class="hint" style="font-size:15px">Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Достаточно пяти минут в неделю.</p></div>
+    <div class="card principle"><b>03</b><h3>Сложный процент</h3><p class="hint" style="font-size:15px">Время работает на вас: ранний старт с малыми суммами часто сильнее позднего с большими.</p></div>
+    <div class="card principle"><b>04</b><h3>Защита от импульса</h3><p class="hint" style="font-size:15px">Правило паузы в 48 часов и отписка от рекламы снижают лишние траты без силы воли.</p></div>
+  </div>
+</section>
+
+<!-- ===== Калькуляторы ===== -->
+<section class="view" id="calc">
+  <h2>Тренажёры</h2>
+  <p class="lead" style="margin-bottom:22px">Двигайте ползунки — результат пересчитывается сразу. Валюта переключается в шапке; расчёт идёт в сумах, курс для USD:
+  <input class="rate" id="rate" type="number" min="1" value="12000" aria-label="Курс сум за 1 доллар"> сум за $1.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Сложный процент и накопления</h3>
+      <p class="hint">Например: 1 млн сум в месяц с первой зарплаты на вклад.</p>
+      <div class="field"><label>Стартовая сумма <b id="vS"></b></label><input type="range" id="s" min="0" max="100000000" step="500000" value="5000000"></div>
+      <div class="field"><label>Ежемесячный взнос <b id="vM"></b></label><input type="range" id="m" min="0" max="10000000" step="100000" value="1000000"></div>
+      <div class="field"><label>Срок <b id="vY"></b></label><input type="range" id="y" min="1" max="30" step="1" value="10"></div>
+      <div class="field"><label>Годовая доходность <b id="vR"></b></label><input type="range" id="r" min="0" max="30" step="0.5" value="14"></div>
+      <div class="out"><div>Итого<strong id="oT"></strong></div><div>Свои вложения<strong id="oO"></strong></div><div>Доход от процентов<strong id="oI"></strong></div></div>
+      <svg id="chart" viewBox="0 0 640 250" width="100%" role="img" aria-label="График накоплений по годам"></svg>
+      <div class="legend"><span><i style="background:var(--em)"></i>Свои вложения</span><span><i style="background:var(--am)"></i>Доход от процентов</span></div>
+      <p class="hint" style="margin-top:10px">Расчёт с ежемесячной капитализацией, без налогов и инфляции. Это иллюстрация, а не обещание доходности.</p>
+    </div>
+    <div class="card">
+      <h3>Бюджет и подушка безопасности</h3>
+      <p class="hint">Например: стипендия + подработка или первая зарплата.</p>
+      <div class="field"><label>Доход в месяц <b id="vI"></b></label><input type="range" id="inc" min="1000000" max="30000000" step="100000" value="6000000"></div>
+      <div class="field"><label>Обязательные траты (жильё, еда, проезд, связь) <b id="vE"></b></label><input type="range" id="ess" min="500000" max="20000000" step="100000" value="3300000"></div>
+      <div class="field"><label>Откладывать на цели и инвестиции <b id="vP"></b></label><input type="range" id="pct" min="0" max="50" step="1" value="20"></div>
+      <div class="alloc"><span id="a1" style="background:var(--ink)"></span><span id="a2" style="background:var(--em)"></span><span id="a3" style="background:var(--am)"></span></div>
+      <div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ink)"></i>Обязательное</span><span><i style="background:var(--em)"></i>Цели</span><span><i style="background:var(--am)"></i>Свободное</span></div>
+      <div class="out"><div>Обязательное<strong id="bE"></strong></div><div>Цели<strong id="bG"></strong></div><div>Свободное<strong id="bF"></strong></div></div>
+      <div class="out" style="grid-template-columns:1fr 1fr"><div>Подушка на 3 мес.<strong id="c3"></strong><span id="t3"></span></div><div>Подушка на 6 мес.<strong id="c6"></strong><span id="t6"></span></div></div>
+      <div class="note" id="bn"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Уроки ===== -->
+<section class="view" id="learn">
+  <h2>Уроки</h2>
+  <p class="lead">Пять коротких модулей. Каждый — с примером из жизни и чек-листом. Прогресс сохраняется в браузере.</p>
+  <div class="prog"><span id="pb"></span></div>
+  <div class="grid g2" id="lessons"></div>
+</section>
+
+<!-- ===== Квиз ===== -->
+<section class="view" id="quiz"><h2>Проверь финансовые привычки</h2><p class="lead" style="margin-bottom:22px">Шесть ситуаций из жизни. Здесь нет «двоек» — только разбор.</p><div class="q" id="qbox"></div></section>
+
+<!-- ===== Глоссарий ===== -->
+<section class="view" id="gloss"><h2>Глоссарий</h2><p class="lead">Термины без канцелярита.</p><input class="search" id="gs" placeholder="Поиск: например, «инфляция»" aria-label="Поиск по глоссарию"><div class="grid g2" id="gl"></div></section>
+</main>
+<footer>Материалы образовательные и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные.</footer>
+
+<dialog id="dlg"><div class="dl" id="dbody"></div></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
