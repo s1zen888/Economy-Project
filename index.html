@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Капитал Без Суеты</title>
+<title>Капитал Без Суеты — Финансовая грамотность для молодых</title>
+<meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы сложного процента и бюджета, короткие уроки с чек-листами, квиз и глоссарий без канцелярита.">
+<meta property="og:title" content="Капитал Без Суеты">
+<meta property="og:description" content="Опора под ногами — без аскезы и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +16,20 @@
 <div class="blob b1"></div><div class="blob b2"></div>
 <header><div class="bar">
   <div class="logo"><i></i>Капитал Без Суеты</div>
-  <nav id="nav">
+  <nav id="nav" aria-label="Основная навигация">
     <button data-v="home">Главная</button><button data-v="calc">Калькуляторы</button><button data-v="learn">Уроки</button><button data-v="quiz">Квиз</button><button data-v="gloss">Глоссарий</button>
   </nav>
-  <div class="seg" id="cur"><button data-c="UZS" class="on">UZS</button><button data-c="USD">USD</button></div>
+  <div class="controls">
+    <div class="seg" id="theme" role="group" aria-label="Тема оформления">
+      <button data-t="auto" class="on" title="Системная тема">Авто</button>
+      <button data-t="light" title="Светлая тема">☀</button>
+      <button data-t="dark" title="Тёмная тема">☾</button>
+    </div>
+    <div class="seg" id="cur" role="group" aria-label="Валюта">
+      <button data-c="UZS" class="on">UZS</button>
+      <button data-c="USD">USD</button>
+    </div>
+  </div>
 </div></header>
 
 <main class="wrap">
@@ -45,10 +60,15 @@
       <div class="field"><label>Ежемесячный взнос <b id="vM"></b></label><input type="range" id="m" min="0" max="10000000" step="100000" value="1000000"></div>
       <div class="field"><label>Срок <b id="vY"></b></label><input type="range" id="y" min="1" max="30" step="1" value="10"></div>
       <div class="field"><label>Годовая доходность <b id="vR"></b></label><input type="range" id="r" min="0" max="30" step="0.5" value="14"></div>
+      <div class="field"><label>Учёт годовой инфляции <b id="vInf"></b></label><input type="range" id="inf" min="0" max="25" step="0.5" value="0"></div>
       <div class="out"><div>Итого<strong id="oT"></strong></div><div>Свои вложения<strong id="oO"></strong></div><div>Доход от процентов<strong id="oI"></strong></div></div>
-      <svg id="chart" viewBox="0 0 640 250" width="100%" role="img" aria-label="График накоплений по годам"></svg>
+      <div class="note inf-note" id="oReal" style="display:none"></div>
+      <div class="chart-wrap">
+        <div class="chart-tip" id="chartTip" aria-live="polite">Наведите или нажмите на столбец года, чтобы увидеть детали</div>
+        <svg id="chart" viewBox="0 0 640 250" width="100%" role="img" aria-label="График накоплений по годам"></svg>
+      </div>
       <div class="legend"><span><i style="background:var(--em)"></i>Свои вложения</span><span><i style="background:var(--am)"></i>Доход от процентов</span></div>
-      <p class="hint" style="margin-top:10px">Расчёт с ежемесячной капитализацией, без налогов и инфляции. Это иллюстрация, а не обещание доходности.</p>
+      <p class="hint" style="margin-top:10px">Расчёт с ежемесячной капитализацией, без налогов. Это образовательная иллюстрация, а не обещание доходности.</p>
     </div>
     <div class="card">
       <h3>Бюджет и подушка безопасности</h3>
@@ -68,7 +88,7 @@
 <!-- ===== Уроки ===== -->
 <section class="view" id="learn">
   <h2>Уроки</h2>
-  <p class="lead">Пять коротких модулей. Каждый — с примером из жизни и чек-листом. Прогресс сохраняется в браузере.</p>
+  <p class="lead">Пять коротких модулей. Каждый — с примером из жизни и интерактивным чек-листом. Прогресс сохраняется в браузере.</p>
   <div class="prog"><span id="pb"></span></div>
   <div class="grid g2" id="lessons"></div>
 </section>
