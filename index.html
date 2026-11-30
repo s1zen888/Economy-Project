@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Капитал Без Суеты — Финансовая грамотность для молодых</title>
-<meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы сложного процента и бюджета, короткие уроки с чек-листами, квиз и глоссарий без канцелярита.">
+<meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы сложного процента и бюджета, короткие уроки с чек-листами, квиз и глоссарий.">
 <meta property="og:title" content="Капитал Без Суеты">
 <meta property="og:description" content="Опора под ногами — без аскезы и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
 <meta property="og:type" content="website">
@@ -14,14 +14,32 @@
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
+<!-- Тематический фоновый декор -->
+<div class="bg-decor" aria-hidden="true">
+  <svg class="dec d1" viewBox="0 0 220 140"><path d="M10 120 L55 85 L95 98 L145 48 L205 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="85" r="4" fill="currentColor"/><circle cx="95" cy="98" r="4" fill="currentColor"/><circle cx="145" cy="48" r="4" fill="currentColor"/><circle cx="205" cy="18" r="5" fill="currentColor"/></svg>
+  <svg class="dec d2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="60" y="67" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">%</text></svg>
+  <svg class="dec d3" viewBox="0 0 160 120"><rect x="18" y="65" width="22" height="45" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="52" y="45" width="22" height="65" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="86" y="28" width="22" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="120" y="12" width="22" height="98" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  <svg class="dec d4" viewBox="0 0 120 120"><path d="M60 14 L98 30 V60 C98 86 60 106 60 106 C60 106 22 86 22 60 V30 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M46 60 L56 70 L76 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="dec d5" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M70 18 A52 52 0 0 1 122 70 L70 70 Z" fill="currentColor" fill-opacity="0.15"/><path d="M70 70 L105 108" stroke="currentColor" stroke-width="1.5"/></svg>
+</div>
+
 <header><div class="bar">
-  <div class="logo"><i></i>Капитал Без Суеты</div>
+  <button type="button" class="logo" id="logoBtn" aria-label="На главную"><i></i><span data-i18n="brand">Капитал Без Суеты</span></button>
   <nav id="nav" aria-label="Основная навигация">
-    <button data-v="home">Главная</button><button data-v="calc">Калькуляторы</button><button data-v="learn">Уроки</button><button data-v="quiz">Квиз</button><button data-v="gloss">Глоссарий</button>
+    <button data-v="calc" data-i18n="nav_calc">Калькуляторы</button>
+    <button data-v="learn" data-i18n="nav_learn">Уроки</button>
+    <button data-v="quiz" data-i18n="nav_quiz">Квиз</button>
+    <button data-v="gloss" data-i18n="nav_gloss">Глоссарий</button>
+    <button data-v="team" data-i18n="nav_team">Создатели</button>
   </nav>
   <div class="controls">
+    <div class="seg" id="lang" role="group" aria-label="Язык">
+      <button data-l="ru" class="on">RU</button>
+      <button data-l="en">ENG</button>
+      <button data-l="uz">UZ</button>
+    </div>
     <div class="seg" id="theme" role="group" aria-label="Тема оформления">
-      <button data-t="auto" class="on" title="Системная тема">Авто</button>
+      <button data-t="auto" class="on" data-i18n="theme_auto" title="Системная тема">Авто</button>
       <button data-t="light" title="Светлая тема">☀</button>
       <button data-t="dark" title="Тёмная тема">☾</button>
     </div>
@@ -35,51 +53,75 @@
 <main class="wrap">
 <!-- ===== Главная ===== -->
 <section class="view" id="home">
-  <div class="eyebrow">Финансовая грамотность для молодых</div>
-  <h1>Опора под ногами —<br>без аскезы и тревоги</h1>
-  <p class="lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от жизни — нужно появиться в ней с запасом прочности.</p>
-  <div class="row"><button class="btn" data-go="calc">Открыть калькуляторы</button><button class="btn ghost" data-go="learn">Начать с урока</button></div>
+  <div class="eyebrow" data-i18n="home_eyebrow">Финансовая грамотность для молодых</div>
+  <h1 id="homeTitle">Опора под ногами —<br>без аскезы и тревоги</h1>
+  <p class="lead" data-i18n="home_lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от жизни — нужно появиться в ней с запасом прочности.</p>
+  <div class="row">
+    <button class="btn" data-go="calc" data-i18n="home_btn1">Открыть калькуляторы</button>
+    <button class="btn ghost" data-go="learn" data-i18n="home_btn2">Начать с урока</button>
+  </div>
   <div class="grid g4">
-    <div class="card principle"><b>01</b><h3>Подушка безопасности</h3><p class="hint" style="font-size:15px">3–6 месяцев обязательных расходов избавляют от паники при потере работы или внезапных тратах.</p></div>
-    <div class="card principle"><b>02</b><h3>Учёт без самобичевания</h3><p class="hint" style="font-size:15px">Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Достаточно пяти минут в неделю.</p></div>
-    <div class="card principle"><b>03</b><h3>Сложный процент</h3><p class="hint" style="font-size:15px">Время работает на вас: ранний старт с малыми суммами часто сильнее позднего с большими.</p></div>
-    <div class="card principle"><b>04</b><h3>Защита от импульса</h3><p class="hint" style="font-size:15px">Правило паузы в 48 часов и отписка от рекламы снижают лишние траты без силы воли.</p></div>
+    <div class="card principle"><b>01</b><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint" style="font-size:15px" data-i18n="p1_d">3–6 месяцев обязательных расходов избавляют от паники при потере работы или внезапных тратах.</p></div>
+    <div class="card principle"><b>02</b><h3 data-i18n="p2_t">Учёт без самобичевания</h3><p class="hint" style="font-size:15px" data-i18n="p2_d">Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Достаточно пяти минут в неделю.</p></div>
+    <div class="card principle"><b>03</b><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint" style="font-size:15px" data-i18n="p3_d">Время работает на вас: ранний старт с малыми суммами часто сильнее позднего с большими.</p></div>
+    <div class="card principle"><b>04</b><h3 data-i18n="p4_t">Защита от импульса</h3><p class="hint" style="font-size:15px" data-i18n="p4_d">Правило паузы в 48 часов и отписка от рекламы снижают лишние траты без силы воли.</p></div>
   </div>
 </section>
 
 <!-- ===== Калькуляторы ===== -->
 <section class="view" id="calc">
-  <h2>Тренажёры</h2>
-  <p class="lead" style="margin-bottom:22px">Двигайте ползунки — результат пересчитывается сразу. Валюта переключается в шапке; расчёт идёт в сумах, курс для USD:
-  <input class="rate" id="rate" type="number" min="1" value="12000" aria-label="Курс сум за 1 доллар"> сум за $1.</p>
+  <h2 data-i18n="calc_title">Тренажёры</h2>
+  <p class="lead" style="margin-bottom:22px">
+    <span data-i18n="calc_lead_pre">Двигайте ползунки — результат пересчитывается сразу. Валюта переключается в шапке; расчёт идёт в сумах, курс для USD:</span>
+    <input class="rate" id="rate" type="text" inputmode="numeric" pattern="[0-9]*" value="12000" aria-label="Курс сум за 1 доллар">
+    <span data-i18n="calc_lead_post">сум за $1.</span>
+  </p>
   <div class="grid g2">
     <div class="card">
-      <h3>Сложный процент и накопления</h3>
-      <p class="hint">Например: 1 млн сум в месяц с первой зарплаты на вклад.</p>
-      <div class="field"><label>Стартовая сумма <b id="vS"></b></label><input type="range" id="s" min="0" max="100000000" step="500000" value="5000000"></div>
-      <div class="field"><label>Ежемесячный взнос <b id="vM"></b></label><input type="range" id="m" min="0" max="10000000" step="100000" value="1000000"></div>
-      <div class="field"><label>Срок <b id="vY"></b></label><input type="range" id="y" min="1" max="30" step="1" value="10"></div>
-      <div class="field"><label>Годовая доходность <b id="vR"></b></label><input type="range" id="r" min="0" max="30" step="0.5" value="14"></div>
-      <div class="field"><label>Учёт годовой инфляции <b id="vInf"></b></label><input type="range" id="inf" min="0" max="25" step="0.5" value="0"></div>
-      <div class="out"><div>Итого<strong id="oT"></strong></div><div>Свои вложения<strong id="oO"></strong></div><div>Доход от процентов<strong id="oI"></strong></div></div>
+      <h3 data-i18n="c1_title">Сложный процент и накопления</h3>
+      <p class="hint" data-i18n="c1_hint">Например: 1 млн сум в месяц с первой зарплаты на вклад.</p>
+      <div class="field"><label><span data-i18n="c1_s">Стартовая сумма</span> <b id="vS"></b></label><input type="range" id="s" min="0" max="100000000" step="500000" value="5000000"></div>
+      <div class="field"><label><span data-i18n="c1_m">Ежемесячный взнос</span> <b id="vM"></b></label><input type="range" id="m" min="0" max="10000000" step="100000" value="1000000"></div>
+      <div class="field"><label><span data-i18n="c1_y">Срок</span> <b id="vY"></b></label><input type="range" id="y" min="1" max="30" step="1" value="10"></div>
+      <div class="field"><label><span data-i18n="c1_r">Годовая доходность</span> <b id="vR"></b></label><input type="range" id="r" min="0" max="30" step="0.5" value="14"></div>
+      <div class="field"><label><span data-i18n="c1_inf">Учёт годовой инфляции</span> <b id="vInf"></b></label><input type="range" id="inf" min="0" max="25" step="0.5" value="0"></div>
+      <div class="out">
+        <div><span data-i18n="c1_out_t">Итого</span><strong id="oT"></strong></div>
+        <div><span data-i18n="c1_out_o">Свои вложения</span><strong id="oO"></strong></div>
+        <div><span data-i18n="c1_out_i">Доход от процентов</span><strong id="oI"></strong></div>
+      </div>
       <div class="note inf-note" id="oReal" style="display:none"></div>
       <div class="chart-wrap">
-        <div class="chart-tip" id="chartTip" aria-live="polite">Наведите или нажмите на столбец года, чтобы увидеть детали</div>
+        <div class="chart-tip" id="chartTip" aria-live="polite"></div>
         <svg id="chart" viewBox="0 0 640 250" width="100%" role="img" aria-label="График накоплений по годам"></svg>
       </div>
-      <div class="legend"><span><i style="background:var(--em)"></i>Свои вложения</span><span><i style="background:var(--am)"></i>Доход от процентов</span></div>
-      <p class="hint" style="margin-top:10px">Расчёт с ежемесячной капитализацией, без налогов. Это образовательная иллюстрация, а не обещание доходности.</p>
+      <div class="legend">
+        <span><i style="background:var(--em)"></i><span data-i18n="c1_leg_o">Свои вложения</span></span>
+        <span><i style="background:var(--am)"></i><span data-i18n="c1_leg_i">Доход от процентов</span></span>
+      </div>
+      <p class="hint" style="margin-top:10px" data-i18n="c1_disc">Расчёт с ежемесячной капитализацией, без налогов. Это образовательная иллюстрация, а не обещание доходности.</p>
     </div>
     <div class="card">
-      <h3>Бюджет и подушка безопасности</h3>
-      <p class="hint">Например: стипендия + подработка или первая зарплата.</p>
-      <div class="field"><label>Доход в месяц <b id="vI"></b></label><input type="range" id="inc" min="1000000" max="30000000" step="100000" value="6000000"></div>
-      <div class="field"><label>Обязательные траты (жильё, еда, проезд, связь) <b id="vE"></b></label><input type="range" id="ess" min="500000" max="20000000" step="100000" value="3300000"></div>
-      <div class="field"><label>Откладывать на цели и инвестиции <b id="vP"></b></label><input type="range" id="pct" min="0" max="50" step="1" value="20"></div>
+      <h3 data-i18n="c2_title">Бюджет и подушка безопасности</h3>
+      <p class="hint" data-i18n="c2_hint">Например: стипендия + подработка или первая зарплата.</p>
+      <div class="field"><label><span data-i18n="c2_inc">Доход в месяц</span> <b id="vI"></b></label><input type="range" id="inc" min="1000000" max="30000000" step="100000" value="6000000"></div>
+      <div class="field"><label><span data-i18n="c2_ess">Обязательные траты (жильё, еда, проезд, связь)</span> <b id="vE"></b></label><input type="range" id="ess" min="500000" max="20000000" step="100000" value="3300000"></div>
+      <div class="field"><label><span data-i18n="c2_pct">Откладывать на цели и инвестиции</span> <b id="vP"></b></label><input type="range" id="pct" min="0" max="50" step="1" value="20"></div>
       <div class="alloc"><span id="a1" style="background:var(--ink)"></span><span id="a2" style="background:var(--em)"></span><span id="a3" style="background:var(--am)"></span></div>
-      <div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ink)"></i>Обязательное</span><span><i style="background:var(--em)"></i>Цели</span><span><i style="background:var(--am)"></i>Свободное</span></div>
-      <div class="out"><div>Обязательное<strong id="bE"></strong></div><div>Цели<strong id="bG"></strong></div><div>Свободное<strong id="bF"></strong></div></div>
-      <div class="out" style="grid-template-columns:1fr 1fr"><div>Подушка на 3 мес.<strong id="c3"></strong><span id="t3"></span></div><div>Подушка на 6 мес.<strong id="c6"></strong><span id="t6"></span></div></div>
+      <div class="legend" style="margin-bottom:12px">
+        <span><i style="background:var(--ink)"></i><span data-i18n="c2_leg_e">Обязательное</span></span>
+        <span><i style="background:var(--em)"></i><span data-i18n="c2_leg_g">Цели</span></span>
+        <span><i style="background:var(--am)"></i><span data-i18n="c2_leg_f">Свободное</span></span>
+      </div>
+      <div class="out">
+        <div><span data-i18n="c2_leg_e">Обязательное</span><strong id="bE"></strong></div>
+        <div><span data-i18n="c2_leg_g">Цели</span><strong id="bG"></strong></div>
+        <div><span data-i18n="c2_leg_f">Свободное</span><strong id="bF"></strong></div>
+      </div>
+      <div class="out" style="grid-template-columns:1fr 1fr">
+        <div><span data-i18n="c2_c3">Подушка на 3 мес.</span><strong id="c3"></strong><span id="t3"></span></div>
+        <div><span data-i18n="c2_c6">Подушка на 6 мес.</span><strong id="c6"></strong><span id="t6"></span></div>
+      </div>
       <div class="note" id="bn"></div>
     </div>
   </div>
@@ -87,19 +129,93 @@
 
 <!-- ===== Уроки ===== -->
 <section class="view" id="learn">
-  <h2>Уроки</h2>
-  <p class="lead">Пять коротких модулей. Каждый — с примером из жизни и интерактивным чек-листом. Прогресс сохраняется в браузере.</p>
+  <h2 data-i18n="learn_title">Уроки</h2>
+  <p class="lead" data-i18n="learn_lead">Пять коротких модулей. Каждый — с примером из жизни и интерактивным чек-листом. Прогресс сохраняется в браузере.</p>
   <div class="prog"><span id="pb"></span></div>
   <div class="grid g2" id="lessons"></div>
 </section>
 
 <!-- ===== Квиз ===== -->
-<section class="view" id="quiz"><h2>Проверь финансовые привычки</h2><p class="lead" style="margin-bottom:22px">Шесть ситуаций из жизни. Здесь нет «двоек» — только разбор.</p><div class="q" id="qbox"></div></section>
+<section class="view" id="quiz">
+  <h2 data-i18n="quiz_title">Проверь финансовые привычки</h2>
+  <p class="lead" style="margin-bottom:22px" data-i18n="quiz_lead">Шесть ситуаций из жизни. Здесь нет «двоек» — только разбор.</p>
+  <div class="q" id="qbox"></div>
+</section>
 
 <!-- ===== Глоссарий ===== -->
-<section class="view" id="gloss"><h2>Глоссарий</h2><p class="lead">Термины без канцелярита.</p><input class="search" id="gs" placeholder="Поиск: например, «инфляция»" aria-label="Поиск по глоссарию"><div class="grid g2" id="gl"></div></section>
+<section class="view" id="gloss">
+  <h2 data-i18n="gloss_title">Глоссарий</h2>
+  <p class="lead" data-i18n="gloss_lead">Термины без канцелярита.</p>
+  <input class="search" id="gs" placeholder="Поиск: например, «инфляция»" aria-label="Поиск по глоссарию">
+  <div class="grid g2" id="gl"></div>
+</section>
+
+<!-- ===== Создатели ===== -->
+<section class="view" id="team">
+  <div class="eyebrow" data-i18n="team_eyebrow">Команда проекта</div>
+  <h2 data-i18n="team_title">Создатели платформы</h2>
+  <p class="lead" style="margin-bottom:26px" data-i18n="team_lead">Люди, которые придумали, спроектировали, проанализировали и собрали «Капитал Без Суеты».</p>
+
+  <!-- Выделенная карточка Тимлида (первая в списке) -->
+  <div class="team-lead-wrap">
+    <div class="card member-card role-lead">
+      <div class="member-top">
+        <span class="role-badge badge-lead">★ Teamlead</span>
+        <span class="member-tag" data-i18n="role_lead_sub">Руководство и концепция</span>
+      </div>
+      <h3 class="member-name name-lead">Хусаинова Сафина</h3>
+      <p class="hint member-desc" data-i18n="role_lead_desc">Координация команды, архитектура образовательного продукта, редактура и стратегия развития платформы.</p>
+    </div>
+  </div>
+
+  <!-- Остальные участники с индивидуальным оформлением -->
+  <div class="grid g3 team-grid">
+    <div class="card member-card role-dev">
+      <div class="member-top">
+        <span class="role-badge badge-dev">&lt;/&gt; Dev</span>
+        <span class="member-tag" data-i18n="role_dev_sub">Разработка и логика</span>
+      </div>
+      <h3 class="member-name name-dev">Амир Кари-Якубов</h3>
+      <p class="hint member-desc" data-i18n="role_dev_desc">Интерактивные тренажёры, графика, мультиязычность, интерфейс и техническая реализация проекта.</p>
+    </div>
+
+    <div class="card member-card role-des">
+      <div class="member-top">
+        <span class="role-badge badge-des">✦ Designer</span>
+        <span class="member-tag" data-i18n="role_des_sub">Визуал и UX</span>
+      </div>
+      <h3 class="member-name name-des">Ирисбекова Самина</h3>
+      <p class="hint member-desc" data-i18n="role_des_desc">Спокойная цветовая система, типографика, композиция карточек и визуальная эстетика без информационного шума.</p>
+    </div>
+
+    <div class="card member-card role-ana">
+      <div class="member-top">
+        <span class="role-badge badge-ana">◈ Analyst</span>
+        <span class="member-tag" data-i18n="role_ana_sub">Финансовая модель</span>
+      </div>
+      <h3 class="member-name name-ana">Максудов Умар</h3>
+      <p class="hint member-desc" data-i18n="role_ana_desc">Формулы сложного процента, структура бюджета, реалистичные кейсы для студентов и проверка расчётов.</p>
+    </div>
+  </div>
+
+  <!-- Отдельное пространство: Технический раздел и связь -->
+  <div class="tech-space">
+    <div class="tech-info">
+      <span class="tech-pill" data-i18n="tech_badge">Технический раздел</span>
+      <h3 data-i18n="tech_title">Поддержка, баг-репорты и предложения</h3>
+      <p class="hint" style="margin:0" data-i18n="tech_desc">Нашли неточность в расчётах, ошибку в интерфейсе или хотите предложить идею для нового модуля? Напишите напрямую в Telegram.</p>
+    </div>
+    <a class="tech-contact" href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer">
+      <span class="tg-icon" aria-hidden="true">✈</span>
+      <span>
+        <small data-i18n="tech_contact_label">Контакт для связи</small>
+        <strong>@ss1zenxxx</strong>
+      </span>
+    </a>
+  </div>
+</section>
 </main>
-<footer>Материалы образовательные и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные.</footer>
+<footer data-i18n="footer">Материалы образовательные и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные.</footer>
 
 <dialog id="dlg"><div class="dl" id="dbody"></div></dialog>
 
