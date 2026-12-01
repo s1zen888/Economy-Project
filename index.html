@@ -13,6 +13,19 @@
 <meta property="og:title" content="Капитал Без Суеты">
 <meta property="og:description" content="Опора под ногами — без жёсткой экономии и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
 <meta property="og:type" content="website">
+<!-- Превью ссылки в Telegram и соцсетях -->
+<meta property="og:url" content="https://s1zen888.github.io/Economy-Project/">
+<meta property="og:image" content="https://s1zen888.github.io/Economy-Project/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Капитал Без Суеты — финансовая грамотность для молодых">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Капитал">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +63,14 @@
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4.5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4.5 11a3.2 3.2 0 0 0 1.3 5.6A3 3 0 0 0 12 18z"/><path d="M12 4.5a3 3 0 0 1 5.6 1.5 3 3 0 0 1 1.9 5 3.2 3.2 0 0 1-1.3 5.6A3 3 0 0 1 12 18z"/><path d="M12 4.5V20"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".7"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7M9 19h4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
 </svg>
 
@@ -115,6 +136,21 @@
     <div class="card principle"><div class="p-top"><b>03</b><svg class="ic"><use href="#i-growth"/></svg></div><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint big" data-i18n="p3_d"></p></div>
     <div class="card principle"><div class="p-top"><b>04</b><svg class="ic"><use href="#i-brain"/></svg></div><h3 data-i18n="p4_t">Защита от импульсивных покупок</h3><p class="hint big" data-i18n="p4_d"></p></div>
   </div>
+  <div class="card start-card rv" id="start">
+    <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-compass"/></svg></span><div><h3 data-i18n="st_title">С чего начать?</h3><p class="hint" data-i18n="st_hint"></p></div></div>
+    <div class="st-q"><span class="st-l" id="stL1" data-i18n="st_q1">Сейчас вы</span><div class="chips" id="stStatus" role="radiogroup" aria-labelledby="stL1">
+      <button type="button" role="radio" data-v="study" data-i18n="st_study">Учусь</button>
+      <button type="button" role="radio" data-v="work" data-i18n="st_work">Работаю</button>
+      <button type="button" role="radio" data-v="job" data-i18n="st_job">Ищу работу</button>
+    </div></div>
+    <div class="st-q"><span class="st-l" id="stL2" data-i18n="st_q2">Что для вас важнее?</span><div class="chips" id="stGoal" role="radiogroup" aria-labelledby="stL2">
+      <button type="button" role="radio" data-v="money" data-i18n="st_money">Денег не хватает до зарплаты</button>
+      <button type="button" role="radio" data-v="debt" data-i18n="st_debt">Есть долги или рассрочки</button>
+      <button type="button" role="radio" data-v="save" data-i18n="st_save">Хочу копить</button>
+      <button type="button" role="radio" data-v="scam" data-i18n="st_scam">Боюсь мошенников</button>
+    </div></div>
+    <div class="st-res" id="stRes" aria-live="polite" hidden></div>
+  </div>
   <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
 </section>
 
@@ -129,6 +165,7 @@
       <span class="num rate-wrap"><input class="num-in rate" id="rate" type="text" inputmode="numeric" autocomplete="off" maxlength="9" data-i18n-aria="a_rate"></span>
       <span data-i18n="calc_lead_post">сум за $1.</span>
     </p>
+    <button type="button" class="btn ghost sm share-btn" id="shareBtn"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Поделиться расчётом</span></button>
   </div>
   <div class="grid g2 calc-grid">
     <!-- Сложный процент -->
@@ -157,7 +194,7 @@
     </div>
 
     <!-- Бюджет -->
-    <div class="card calc-card rv">
+    <div class="card calc-card rv" id="budgetCard">
       <div class="c-head"><span class="c-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><div><h3 data-i18n="c2_title">Бюджет и подушка безопасности</h3><p class="hint" data-i18n="c2_hint"></p></div></div>
       <div class="field"><div class="f-top"><label for="inc_in" data-i18n="c2_inc">Доход в месяц</label><span class="num"><input id="inc_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="inc_u"></span></span></div><input type="range" id="inc" min="0" max="30000000" step="100000"></div>
       <div class="field"><div class="f-top"><label for="ess_in" data-i18n="c2_ess">Обязательные траты</label><span class="num"><input id="ess_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="ess_u"></span></span></div><input type="range" id="ess" min="0" max="20000000" step="100000"></div>
@@ -176,7 +213,7 @@
     </div>
 
     <!-- Цель и кредит -->
-    <div class="card calc-card wide rv">
+    <div class="card calc-card wide rv" id="glCard">
       <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-target"/></svg></span><div><h3 data-i18n="c3_title">Цель и кредит</h3><p class="hint" data-i18n="c3_hint"></p></div>
         <div class="seg tabs" id="c3tabs" role="tablist">
           <span class="seg-th" aria-hidden="true"></span>
@@ -231,10 +268,11 @@
   <div class="sec-head">
     <span class="sec-num" aria-hidden="true">02</span>
     <div class="eyebrow"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="nav_learn">Уроки</span></div>
-    <h2><span class="t" data-i18n="learn_title">Пять коротких уроков</span></h2>
+    <h2><span class="t" data-i18n="learn_title">Восемь коротких уроков</span></h2>
     <p class="lead" data-i18n="learn_lead"></p>
   </div>
   <div class="prog-row rv"><div class="prog"><span id="pb"></span></div><span class="hint" id="pbT"></span></div>
+  <div class="ach rv" id="achBox"><span class="ach-t"><svg class="ic"><use href="#i-trophy"/></svg><span data-i18n="ach_title">Достижения</span> <b id="achCount"></b></span><div class="ach-row" id="achRow"></div></div>
   <div class="grid g2 rv-g" id="lessons"></div>
 </section>
 
@@ -363,9 +401,10 @@
   </div>
 </section>
 </main>
-<footer><p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p></footer>
+<footer><button type="button" class="btn ghost sm" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button><p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p></footer>
 
 <button type="button" class="to-top" id="toTop" data-i18n-title="a_top"><svg class="ic"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="dlg"><div class="dl" id="dbody"></div></dialog>
 </body>
 </html>
