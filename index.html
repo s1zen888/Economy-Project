@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Капитал Без Суеты — Финансовая грамотность для молодых</title>
-<meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы сложного процента и бюджета, короткие уроки с чек-листами, квиз и глоссарий.">
+<meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы накоплений, бюджета и целей, короткие уроки с чек-листами, квиз, глоссарий и отзывы.">
 <meta property="og:title" content="Капитал Без Суеты">
-<meta property="og:description" content="Опора под ногами — без аскезы и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
+<meta property="og:description" content="Опора под ногами — без жёстких ограничений и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
@@ -23,25 +25,38 @@
   <svg class="dec d5" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M70 18 A52 52 0 0 1 122 70 L70 70 Z" fill="currentColor" fill-opacity="0.15"/><path d="M70 70 L105 108" stroke="currentColor" stroke-width="1.5"/></svg>
 </div>
 
+<!-- Слой переходной вспышки/волны между разделами -->
+<div class="view-curtain" id="viewCurtain" aria-hidden="true"></div>
+
 <header><div class="bar">
   <button type="button" class="logo" id="logoBtn" aria-label="На главную"><i></i><span data-i18n="brand">Капитал Без Суеты</span></button>
   <nav id="nav" aria-label="Основная навигация">
-    <button data-v="calc" data-i18n="nav_calc">Калькуляторы</button>
-    <button data-v="learn" data-i18n="nav_learn">Уроки</button>
-    <button data-v="quiz" data-i18n="nav_quiz">Квиз</button>
-    <button data-v="gloss" data-i18n="nav_gloss">Глоссарий</button>
-    <button data-v="team" data-i18n="nav_team">Создатели</button>
+    <button data-v="calc"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="3"/><path d="M6.5 6.5h7M6.5 10.5h2M11.5 10.5h2M6.5 14h2M11.5 14h2"/></svg><span data-i18n="nav_calc">Калькуляторы</span></button>
+    <button data-v="learn"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5A2.5 2.5 0 0 1 6 2h9.5v14H6a2.5 2.5 0 0 0-2.5 2.5V4.5z"/><path d="M3.5 16.5A2.5 2.5 0 0 1 6 14h9.5"/></svg><span data-i18n="nav_learn">Уроки</span></button>
+    <button data-v="quiz"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.5 1.9c-.8.5-1.3 1-1.3 2"/><circle cx="10" cy="14.3" r=".7" fill="currentColor" stroke="none"/></svg><span data-i18n="nav_quiz">Квиз</span></button>
+    <button data-v="gloss"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><span data-i18n="nav_gloss">Глоссарий</span></button>
+    <button data-v="reviews"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg><span data-i18n="nav_reviews">Отзывы</span></button>
+    <button data-v="team"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.8 16.2c.6-2.5 2.5-3.8 4.7-3.8s4.1 1.3 4.7 3.8"/><circle cx="14" cy="7.5" r="2.2"/><path d="M13.5 12.6c1.8.2 3.2 1.3 3.7 3.4"/></svg><span data-i18n="nav_team">Создатели</span></button>
   </nav>
   <div class="controls">
-    <div class="seg" id="lang" role="group" aria-label="Язык">
-      <button data-l="ru" class="on">RU</button>
-      <button data-l="en">ENG</button>
-      <button data-l="uz">UZ</button>
+    <div class="seg lang-seg" id="lang" role="group" aria-label="Язык">
+      <button data-l="ru" class="on" title="Русский" aria-label="Русский">
+        <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#1C57B9"/><rect y="10.67" width="24" height="5.33" fill="#D52B1E"/></svg>
+        <span>RU</span>
+      </button>
+      <button data-l="en" title="English" aria-label="English">
+        <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="2.8"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.6"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>
+        <span>ENG</span>
+      </button>
+      <button data-l="uz" title="O‘zbekcha" aria-label="O‘zbekcha">
+        <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5" fill="#1EB53A"/><rect y="11" width="24" height="5" fill="#0099B5"/><rect y="5" width="24" height="6" fill="#fff"/><rect y="5" width="24" height=".8" fill="#CE1126"/><rect y="10.2" width="24" height=".8" fill="#CE1126"/><circle cx="4.5" cy="2.5" r="1.4" fill="#fff"/><circle cx="5.2" cy="2.5" r="1.1" fill="#1EB53A"/></svg>
+        <span>UZ</span>
+      </button>
     </div>
     <div class="seg" id="theme" role="group" aria-label="Тема оформления">
       <button data-t="auto" class="on" data-i18n="theme_auto" title="Системная тема">Авто</button>
-      <button data-t="light" title="Светлая тема">☀</button>
-      <button data-t="dark" title="Тёмная тема">☾</button>
+      <button data-t="light" title="Светлая тема" aria-label="Светлая тема">☀</button>
+      <button data-t="dark" title="Тёмная тема" aria-label="Тёмная тема">☾</button>
     </div>
     <div class="seg" id="cur" role="group" aria-label="Валюта">
       <button data-c="UZS" class="on">UZS</button>
@@ -50,41 +65,87 @@
   </div>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="mainWrap">
 <!-- ===== Главная ===== -->
 <section class="view" id="home">
   <div class="eyebrow" data-i18n="home_eyebrow">Финансовая грамотность для молодых</div>
-  <h1 id="homeTitle">Опора под ногами —<br>без аскезы и тревоги</h1>
-  <p class="lead" data-i18n="home_lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от жизни — нужно появиться в ней с запасом прочности.</p>
+  <h1 id="homeTitle">Опора под ногами —<br>без жёстких ограничений и тревоги</h1>
+  <p class="lead" data-i18n="home_lead">Платформа для студентов и молодых специалистов: понятные расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — важно иметь запас прочности.</p>
   <div class="row">
-    <button class="btn" data-go="calc" data-i18n="home_btn1">Открыть калькуляторы</button>
-    <button class="btn ghost" data-go="learn" data-i18n="home_btn2">Начать с урока</button>
+    <button class="btn" data-go="calc"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="3"/><path d="M6.5 6.5h7M6.5 10.5h2M11.5 10.5h2M6.5 14h2M11.5 14h2"/></svg><span data-i18n="home_btn1">Открыть калькуляторы</span></button>
+    <button class="btn ghost" data-go="learn"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5A2.5 2.5 0 0 1 6 2h9.5v14H6a2.5 2.5 0 0 0-2.5 2.5V4.5z"/><path d="M3.5 16.5A2.5 2.5 0 0 1 6 14h9.5"/></svg><span data-i18n="home_btn2">Начать с урока</span></button>
   </div>
   <div class="grid g4">
-    <div class="card principle"><b>01</b><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint" style="font-size:15px" data-i18n="p1_d">3–6 месяцев обязательных расходов избавляют от паники при потере работы или внезапных тратах.</p></div>
-    <div class="card principle"><b>02</b><h3 data-i18n="p2_t">Учёт без самобичевания</h3><p class="hint" style="font-size:15px" data-i18n="p2_d">Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Достаточно пяти минут в неделю.</p></div>
-    <div class="card principle"><b>03</b><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint" style="font-size:15px" data-i18n="p3_d">Время работает на вас: ранний старт с малыми суммами часто сильнее позднего с большими.</p></div>
-    <div class="card principle"><b>04</b><h3 data-i18n="p4_t">Защита от импульса</h3><p class="hint" style="font-size:15px" data-i18n="p4_d">Правило паузы в 48 часов и отписка от рекламы снижают лишние траты без силы воли.</p></div>
+    <div class="card principle"><b>01</b><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint" style="font-size:15px" data-i18n="p1_d">Запас на 3–6 месяцев обязательных расходов спасает от паники при потере работы или срочных тратах.</p></div>
+    <div class="card principle"><b>02</b><h3 data-i18n="p2_t">Учёт без чувства вины</h3><p class="hint" style="font-size:15px" data-i18n="p2_d">Цифры нужны, чтобы видеть реальную картину, а не ругать себя. Достаточно пяти минут в неделю.</p></div>
+    <div class="card principle"><b>03</b><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint" style="font-size:15px" data-i18n="p3_d">Время работает на вас: ранний старт с небольших сумм часто эффективнее позднего с крупными.</p></div>
+    <div class="card principle"><b>04</b><h3 data-i18n="p4_t">Защита от импульса</h3><p class="hint" style="font-size:15px" data-i18n="p4_d">Пауза в 48 часов перед покупкой и отписка от рекламы сокращают лишние траты без борьбы с собой.</p></div>
   </div>
+  <button type="button" class="scroll-cue" id="scrollNextBtn">
+    <span data-i18n="scroll_hint">Листайте вниз, чтобы пройти все разделы</span>
+    <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+  </button>
 </section>
 
 <!-- ===== Калькуляторы ===== -->
 <section class="view" id="calc">
-  <h2 data-i18n="calc_title">Тренажёры</h2>
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="3"/><path d="M6.5 6.5h7M6.5 10.5h2M11.5 10.5h2M6.5 14h2M11.5 14h2"/></svg></span>
+    <div>
+      <h2 data-i18n="calc_title">Тренажёры</h2>
+    </div>
+  </div>
   <p class="lead" style="margin-bottom:22px">
-    <span data-i18n="calc_lead_pre">Двигайте ползунки — результат пересчитывается сразу. Валюта переключается в шапке; расчёт идёт в сумах, курс для USD:</span>
-    <input class="rate" id="rate" type="text" inputmode="numeric" pattern="[0-9]*" value="12000" aria-label="Курс сум за 1 доллар">
+    <span data-i18n="calc_lead_pre">Вписывайте любые суммы вручную или двигайте ползунки — расчёт обновится сразу. Валюта меняется в шапке; базовый расчёт в сумах, курс USD:</span>
+    <input class="rate" id="rate" type="text" inputmode="numeric" value="12000" aria-label="Курс сум за 1 доллар">
     <span data-i18n="calc_lead_post">сум за $1.</span>
   </p>
   <div class="grid g2">
+    <!-- Карточка 1: Сложный процент -->
     <div class="card">
       <h3 data-i18n="c1_title">Сложный процент и накопления</h3>
-      <p class="hint" data-i18n="c1_hint">Например: 1 млн сум в месяц с первой зарплаты на вклад.</p>
-      <div class="field"><label><span data-i18n="c1_s">Стартовая сумма</span> <b id="vS"></b></label><input type="range" id="s" min="0" max="100000000" step="500000" value="5000000"></div>
-      <div class="field"><label><span data-i18n="c1_m">Ежемесячный взнос</span> <b id="vM"></b></label><input type="range" id="m" min="0" max="10000000" step="100000" value="1000000"></div>
-      <div class="field"><label><span data-i18n="c1_y">Срок</span> <b id="vY"></b></label><input type="range" id="y" min="1" max="30" step="1" value="10"></div>
-      <div class="field"><label><span data-i18n="c1_r">Годовая доходность</span> <b id="vR"></b></label><input type="range" id="r" min="0" max="30" step="0.5" value="14"></div>
-      <div class="field"><label><span data-i18n="c1_inf">Учёт годовой инфляции</span> <b id="vInf"></b></label><input type="range" id="inf" min="0" max="25" step="0.5" value="0"></div>
+      <p class="hint" data-i18n="c1_hint">Например: откладывать 1 млн сум в месяц с первой зарплаты.</p>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nS" data-i18n="c1_s">Стартовая сумма</label>
+          <div class="num-wrap"><input class="num-in" id="nS" type="text" inputmode="numeric" value="5000000"><span class="num-unit" data-unit="money">сум</span></div>
+        </div>
+        <input type="range" id="s" min="0" max="100000000" step="500000" value="5000000" aria-label="Стартовая сумма ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nM" data-i18n="c1_m">Ежемесячный взнос</label>
+          <div class="num-wrap"><input class="num-in" id="nM" type="text" inputmode="numeric" value="1000000"><span class="num-unit" data-unit="money">сум</span></div>
+        </div>
+        <input type="range" id="m" min="0" max="10000000" step="100000" value="1000000" aria-label="Ежемесячный взнос ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nY" data-i18n="c1_y">Срок</label>
+          <div class="num-wrap"><input class="num-in sm" id="nY" type="text" inputmode="numeric" value="10"><span class="num-unit" id="uY">лет</span></div>
+        </div>
+        <input type="range" id="y" min="1" max="30" step="1" value="10" aria-label="Срок ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nR" data-i18n="c1_r">Годовая доходность</label>
+          <div class="num-wrap"><input class="num-in sm" id="nR" type="text" inputmode="decimal" value="14"><span class="num-unit">%</span></div>
+        </div>
+        <input type="range" id="r" min="0" max="30" step="0.5" value="14" aria-label="Доходность ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nInf" data-i18n="c1_inf">Годовая инфляция</label>
+          <div class="num-wrap"><input class="num-in sm" id="nInf" type="text" inputmode="decimal" value="0"><span class="num-unit">%</span></div>
+        </div>
+        <input type="range" id="inf" min="0" max="25" step="0.5" value="0" aria-label="Инфляция ползунок">
+      </div>
+
       <div class="out">
         <div><span data-i18n="c1_out_t">Итого</span><strong id="oT"></strong></div>
         <div><span data-i18n="c1_out_o">Свои вложения</span><strong id="oO"></strong></div>
@@ -99,14 +160,38 @@
         <span><i style="background:var(--em)"></i><span data-i18n="c1_leg_o">Свои вложения</span></span>
         <span><i style="background:var(--am)"></i><span data-i18n="c1_leg_i">Доход от процентов</span></span>
       </div>
-      <p class="hint" style="margin-top:10px" data-i18n="c1_disc">Расчёт с ежемесячной капитализацией, без налогов. Это образовательная иллюстрация, а не обещание доходности.</p>
+      <p class="hint" style="margin-top:10px" data-i18n="c1_disc">Расчёт с ежемесячным начислением процентов, без налогов. Это учебный пример, а не гарантия дохода.</p>
     </div>
+
+    <!-- Карточка 2: Бюджет и подушка -->
     <div class="card">
       <h3 data-i18n="c2_title">Бюджет и подушка безопасности</h3>
       <p class="hint" data-i18n="c2_hint">Например: стипендия + подработка или первая зарплата.</p>
-      <div class="field"><label><span data-i18n="c2_inc">Доход в месяц</span> <b id="vI"></b></label><input type="range" id="inc" min="1000000" max="30000000" step="100000" value="6000000"></div>
-      <div class="field"><label><span data-i18n="c2_ess">Обязательные траты (жильё, еда, проезд, связь)</span> <b id="vE"></b></label><input type="range" id="ess" min="500000" max="20000000" step="100000" value="3300000"></div>
-      <div class="field"><label><span data-i18n="c2_pct">Откладывать на цели и инвестиции</span> <b id="vP"></b></label><input type="range" id="pct" min="0" max="50" step="1" value="20"></div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nI" data-i18n="c2_inc">Доход в месяц</label>
+          <div class="num-wrap"><input class="num-in" id="nI" type="text" inputmode="numeric" value="6000000"><span class="num-unit" data-unit="money">сум</span></div>
+        </div>
+        <input type="range" id="inc" min="1000000" max="30000000" step="100000" value="6000000" aria-label="Доход в месяц ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nE" data-i18n="c2_ess">Обязательные траты</label>
+          <div class="num-wrap"><input class="num-in" id="nE" type="text" inputmode="numeric" value="3300000"><span class="num-unit" data-unit="money">сум</span></div>
+        </div>
+        <input type="range" id="ess" min="500000" max="20000000" step="100000" value="3300000" aria-label="Обязательные траты ползунок">
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="nP" data-i18n="c2_pct">Доля на цели и накопления</label>
+          <div class="num-wrap"><input class="num-in sm" id="nP" type="text" inputmode="decimal" value="20"><span class="num-unit">%</span></div>
+        </div>
+        <input type="range" id="pct" min="0" max="50" step="1" value="20" aria-label="Процент на цели ползунок">
+      </div>
+
       <div class="alloc"><span id="a1" style="background:var(--ink)"></span><span id="a2" style="background:var(--em)"></span><span id="a3" style="background:var(--am)"></span></div>
       <div class="legend" style="margin-bottom:12px">
         <span><i style="background:var(--ink)"></i><span data-i18n="c2_leg_e">Обязательное</span></span>
@@ -125,36 +210,142 @@
       <div class="note" id="bn"></div>
     </div>
   </div>
+
+  <!-- Компактный единый блок нового полезного функционала: Обратный калькулятор финансовой цели -->
+  <div class="card goal-card" style="margin-top:18px">
+    <div class="goal-head">
+      <div>
+        <span class="tech-pill" data-i18n="c3_badge">Планировщик цели</span>
+        <h3 data-i18n="c3_title">Обратный расчёт: сколько откладывать под вашу цель</h3>
+        <p class="hint" style="margin:0" data-i18n="c3_hint">Укажите стоимость цели (ноутбук, обучение, подушка или поездка) и срок — покажем точный ежемесячный шаг с учётом дохода по вкладу и без него.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="field" style="margin:0">
+        <div class="field-top">
+          <label for="nGT" data-i18n="c3_target">Сумма цели</label>
+          <div class="num-wrap"><input class="num-in" id="nGT" type="text" inputmode="numeric" value="15000000"><span class="num-unit" data-unit="money">сум</span></div>
+        </div>
+        <input type="range" id="gT" min="1000000" max="100000000" step="500000" value="15000000" aria-label="Сумма цели ползунок">
+      </div>
+      <div class="field" style="margin:0">
+        <div class="field-top">
+          <label for="nGM" data-i18n="c3_months">Срок достижения</label>
+          <div class="num-wrap"><input class="num-in sm" id="nGM" type="text" inputmode="numeric" value="12"><span class="num-unit" data-i18n="c3_mo_unit">мес.</span></div>
+        </div>
+        <input type="range" id="gM" min="1" max="60" step="1" value="12" aria-label="Срок цели ползунок">
+      </div>
+      <div class="field" style="margin:0">
+        <div class="field-top">
+          <label for="nGR" data-i18n="c3_rate">Ставка вклада</label>
+          <div class="num-wrap"><input class="num-in sm" id="nGR" type="text" inputmode="decimal" value="14"><span class="num-unit">%</span></div>
+        </div>
+        <input type="range" id="gR" min="0" max="30" step="0.5" value="14" aria-label="Ставка вклада ползунок">
+      </div>
+    </div>
+    <div class="out" style="margin-top:16px;margin-bottom:0">
+      <div><span data-i18n="c3_out_save">Откладывать в месяц</span><strong id="gSave"></strong></div>
+      <div><span data-i18n="c3_out_plain">Без процентов (в копилку)</span><strong id="gPlain"></strong></div>
+      <div><span data-i18n="c3_out_bonus">Проценты добавят</span><strong id="gBonus"></strong></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== Уроки ===== -->
 <section class="view" id="learn">
-  <h2 data-i18n="learn_title">Уроки</h2>
-  <p class="lead" data-i18n="learn_lead">Пять коротких модулей. Каждый — с примером из жизни и интерактивным чек-листом. Прогресс сохраняется в браузере.</p>
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5A2.5 2.5 0 0 1 6 2h9.5v14H6a2.5 2.5 0 0 0-2.5 2.5V4.5z"/><path d="M3.5 16.5A2.5 2.5 0 0 1 6 14h9.5"/></svg></span>
+    <div>
+      <h2 data-i18n="learn_title">Уроки</h2>
+    </div>
+  </div>
+  <p class="lead" data-i18n="learn_lead">Пять коротких уроков. В каждом — пример из жизни и интерактивный список шагов. Прогресс сохраняется в браузере.</p>
   <div class="prog"><span id="pb"></span></div>
   <div class="grid g2" id="lessons"></div>
 </section>
 
 <!-- ===== Квиз ===== -->
 <section class="view" id="quiz">
-  <h2 data-i18n="quiz_title">Проверь финансовые привычки</h2>
-  <p class="lead" style="margin-bottom:22px" data-i18n="quiz_lead">Шесть ситуаций из жизни. Здесь нет «двоек» — только разбор.</p>
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.5 1.9c-.8.5-1.3 1-1.3 2"/><circle cx="10" cy="14.3" r=".7" fill="currentColor" stroke="none"/></svg></span>
+    <div>
+      <h2 data-i18n="quiz_title">Проверь финансовые привычки</h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px" data-i18n="quiz_lead">Шесть ситуаций из жизни. Здесь нет «двоек» — только полезный разбор.</p>
   <div class="q" id="qbox"></div>
 </section>
 
 <!-- ===== Глоссарий ===== -->
 <section class="view" id="gloss">
-  <h2 data-i18n="gloss_title">Глоссарий</h2>
-  <p class="lead" data-i18n="gloss_lead">Термины без канцелярита.</p>
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></span>
+    <div>
+      <h2 data-i18n="gloss_title">Глоссарий</h2>
+    </div>
+  </div>
+  <p class="lead" data-i18n="gloss_lead">Финансовые термины простыми словами.</p>
   <input class="search" id="gs" placeholder="Поиск: например, «инфляция»" aria-label="Поиск по глоссарию">
   <div class="grid g2" id="gl"></div>
+</section>
+
+<!-- ===== Отзывы и оценка ===== -->
+<section class="view" id="reviews">
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg></span>
+    <div>
+      <h2 data-i18n="rev_title">Оценка и отзывы</h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px" data-i18n="rev_lead">Оцените платформу и поделитесь впечатлением — ваш отзыв появится в общей ленте.</p>
+
+  <div class="grid g2 rev-layout">
+    <form class="card rev-form" id="revForm" novalidate>
+      <h3 data-i18n="rev_form_title">Оставить отзыв</h3>
+      <div class="field" style="margin-top:12px">
+        <label for="revName" data-i18n="rev_name_lbl">Ваше имя</label>
+        <input class="txt-in" id="revName" type="text" maxlength="40" placeholder="Например, Азиз" required>
+      </div>
+      <div class="field">
+        <label data-i18n="rev_rate_lbl">Оценка сайта</label>
+        <div class="stars" id="starPicker" role="radiogroup" aria-label="Оценка от 1 до 5">
+          <button type="button" data-v="1" aria-label="1">★</button>
+          <button type="button" data-v="2" aria-label="2">★</button>
+          <button type="button" data-v="3" aria-label="3">★</button>
+          <button type="button" data-v="4" aria-label="4">★</button>
+          <button type="button" data-v="5" class="on" aria-label="5">★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="revText" data-i18n="rev_text_lbl">Комментарий</label>
+        <textarea class="txt-in" id="revText" rows="3" maxlength="320" placeholder="Что понравилось или что стоит улучшить?" required></textarea>
+      </div>
+      <div class="rev-actions">
+        <button class="btn" type="submit" id="revSubmit" data-i18n="rev_btn">Опубликовать отзыв</button>
+        <span class="hint" id="revStatus" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div class="rev-feed-wrap">
+      <div class="card rev-summary">
+        <div class="rev-avg"><strong id="revAvgVal">5.0</strong><span id="revAvgStars">★★★★★</span></div>
+        <div class="hint" id="revCountText"></div>
+      </div>
+      <div class="rev-list" id="revList"></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== Создатели ===== -->
 <section class="view" id="team">
   <div class="eyebrow" data-i18n="team_eyebrow">Команда проекта</div>
-  <h2 data-i18n="team_title">Создатели платформы</h2>
-  <p class="lead" style="margin-bottom:26px" data-i18n="team_lead">Люди, которые придумали, спроектировали, проанализировали и собрали «Капитал Без Суеты».</p>
+  <div class="sec-head">
+    <span class="sec-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.8 16.2c.6-2.5 2.5-3.8 4.7-3.8s4.1 1.3 4.7 3.8"/><circle cx="14" cy="7.5" r="2.2"/><path d="M13.5 12.6c1.8.2 3.2 1.3 3.7 3.4"/></svg></span>
+    <div>
+      <h2 data-i18n="team_title">Создатели платформы</h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:26px" data-i18n="team_lead">Люди, которые придумали, спроектировали, проверили и собрали «Капитал Без Суеты».</p>
 
   <!-- Выделенная карточка Тимлида (первая в списке) -->
   <div class="team-lead-wrap">
@@ -164,19 +355,19 @@
         <span class="member-tag" data-i18n="role_lead_sub">Руководство и концепция</span>
       </div>
       <h3 class="member-name name-lead">Хусаинова Сафина</h3>
-      <p class="hint member-desc" data-i18n="role_lead_desc">Координация команды, архитектура образовательного продукта, редактура и стратегия развития платформы.</p>
+      <p class="hint member-desc" data-i18n="role_lead_desc">Координация команды, структура учебных материалов, редактура и развитие платформы.</p>
     </div>
   </div>
 
-  <!-- Остальные участники с индивидуальным оформлением -->
+  <!-- Остальные участники с индивидуальными плашками, но единым чистым шрифтом имён -->
   <div class="grid g3 team-grid">
     <div class="card member-card role-dev">
       <div class="member-top">
         <span class="role-badge badge-dev">&lt;/&gt; Dev</span>
         <span class="member-tag" data-i18n="role_dev_sub">Разработка и логика</span>
       </div>
-      <h3 class="member-name name-dev">Амир Кари-Якубов</h3>
-      <p class="hint member-desc" data-i18n="role_dev_desc">Интерактивные тренажёры, графика, мультиязычность, интерфейс и техническая реализация проекта.</p>
+      <h3 class="member-name">Кари-Якубов Амир</h3>
+      <p class="hint member-desc" data-i18n="role_dev_desc">Интерактивные калькуляторы, графики, перевод на три языка, анимации и техническая часть сайта.</p>
     </div>
 
     <div class="card member-card role-des">
@@ -184,8 +375,8 @@
         <span class="role-badge badge-des">✦ Designer</span>
         <span class="member-tag" data-i18n="role_des_sub">Визуал и UX</span>
       </div>
-      <h3 class="member-name name-des">Ирисбекова Самина</h3>
-      <p class="hint member-desc" data-i18n="role_des_desc">Спокойная цветовая система, типографика, композиция карточек и визуальная эстетика без информационного шума.</p>
+      <h3 class="member-name">Ирисбекова Самина</h3>
+      <p class="hint member-desc" data-i18n="role_des_desc">Спокойная цветовая палитра, типографика, оформление карточек и удобство интерфейса.</p>
     </div>
 
     <div class="card member-card role-ana">
@@ -193,8 +384,8 @@
         <span class="role-badge badge-ana">◈ Analyst</span>
         <span class="member-tag" data-i18n="role_ana_sub">Финансовая модель</span>
       </div>
-      <h3 class="member-name name-ana">Максудов Умар</h3>
-      <p class="hint member-desc" data-i18n="role_ana_desc">Формулы сложного процента, структура бюджета, реалистичные кейсы для студентов и проверка расчётов.</p>
+      <h3 class="member-name">Максудов Умар</h3>
+      <p class="hint member-desc" data-i18n="role_ana_desc">Формулы расчётов, структура бюджета, жизненные примеры для студентов и проверка цифр.</p>
     </div>
   </div>
 
@@ -203,7 +394,7 @@
     <div class="tech-info">
       <span class="tech-pill" data-i18n="tech_badge">Технический раздел</span>
       <h3 data-i18n="tech_title">Поддержка, баг-репорты и предложения</h3>
-      <p class="hint" style="margin:0" data-i18n="tech_desc">Нашли неточность в расчётах, ошибку в интерфейсе или хотите предложить идею для нового модуля? Напишите напрямую в Telegram.</p>
+      <p class="hint" style="margin:0" data-i18n="tech_desc">Нашли ошибку в расчётах, баг в интерфейсе или хотите предложить идею для нового урока? Напишите напрямую в Telegram.</p>
     </div>
     <a class="tech-contact" href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer">
       <span class="tg-icon" aria-hidden="true">✈</span>
@@ -215,7 +406,7 @@
   </div>
 </section>
 </main>
-<footer data-i18n="footer">Материалы образовательные и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные.</footer>
+<footer data-i18n="footer">Материалы носят учебный характер и не являются финансовой рекомендацией. Курсы и ставки в примерах условные.</footer>
 
 <dialog id="dlg"><div class="dl" id="dbody"></div></dialog>
 
