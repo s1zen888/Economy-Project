@@ -1,846 +1,1124 @@
-/* ===== Безопасность: экранирование HTML ===== */
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+/* =========================================================
+   Капитал Без Суеты — script.js
+   ========================================================= */
+"use strict";
 
-/* ===== Состояние, хранилище и мультиязычность ===== */
-const $=id=>document.getElementById(id);
-let store={};try{store=JSON.parse(localStorage.getItem("kbs")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("kbs",JSON.stringify(store))}catch(e){}};
+/* ---------- Отзывы: общее хранилище (Supabase) ----------
+   Чтобы отзывы видели все посетители, впишите сюда адрес проекта и публичный ключ
+   (anon / publishable key) — пошаговая инструкция в README, раздел «Отзывы».
+   Пока поля пустые, раздел работает в демо-режиме: отзывы хранятся только в этом браузере. */
+const REVIEWS_CFG = { url: "", key: "" };
 
-let cur=store.cur||"UZS";
-let lang=["ru","en","uz"].includes(store.lang)?store.lang:"ru";
+/* ===== Утилиты ===== */
+const $ = id => document.getElementById(id);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const root = document.documentElement;
+const mq = q => !!(window.matchMedia && window.matchMedia(q).matches);
+const RM = mq("(prefers-reduced-motion: reduce)");
+const FINE = mq("(hover: hover) and (pointer: fine)");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const I18N={
-ru:{
-  page_title:"Капитал Без Суеты — Финансовая грамотность для молодых",
-  brand:"Капитал Без Суеты",
-  nav_calc:"Калькуляторы",nav_learn:"Уроки",nav_quiz:"Квиз",nav_gloss:"Глоссарий",nav_reviews:"Отзывы",nav_team:"Создатели",
-  theme_auto:"Авто",
-  home_eyebrow:"Финансовая грамотность для молодых",
-  home_title:"Опора под ногами —<br>без жёстких ограничений и тревоги",
-  home_lead:"Платформа для студентов и молодых специалистов: понятные расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — важно иметь запас прочности.",
-  home_btn1:"Открыть калькуляторы",home_btn2:"Начать с урока",
-  scroll_hint:"Листайте вниз, чтобы пройти все разделы",
-  p1_t:"Подушка безопасности",p1_d:"Запас на 3–6 месяцев обязательных расходов спасает от паники при потере работы или срочных тратах.",
-  p2_t:"Учёт без чувства вины",p2_d:"Цифры нужны, чтобы видеть реальную картину, а не ругать себя. Достаточно пяти минут в неделю.",
-  p3_t:"Сложный процент",p3_d:"Время работает на вас: ранний старт с небольших сумм часто эффективнее позднего с крупными.",
-  p4_t:"Защита от импульса",p4_d:"Пауза в 48 часов перед покупкой и отписка от рекламы сокращают лишние траты без борьбы с собой.",
-  calc_title:"Тренажёры",
-  calc_lead_pre:"Вписывайте любые суммы вручную или двигайте ползунки — расчёт обновится сразу. Валюта меняется в шапке; базовый расчёт в сумах, курс USD:",
-  calc_lead_post:"сум за $1.",
-  c1_title:"Сложный процент и накопления",c1_hint:"Например: откладывать 1 млн сум в месяц с первой зарплаты.",
-  c1_s:"Стартовая сумма",c1_m:"Ежемесячный взнос",c1_y:"Срок",c1_r:"Годовая доходность",c1_inf:"Годовая инфляция",
-  c1_out_t:"Итого",c1_out_o:"Свои вложения",c1_out_i:"Доход от процентов",
-  c1_leg_o:"Свои вложения",c1_leg_i:"Доход от процентов",
-  c1_disc:"Расчёт с ежемесячным начислением процентов, без налогов. Это учебный пример, а не гарантия дохода.",
-  c2_title:"Бюджет и подушка безопасности",c2_hint:"Например: стипендия + подработка или первая зарплата.",
-  c2_inc:"Доход в месяц",c2_ess:"Обязательные траты",c2_pct:"Доля на цели и накопления",
-  c2_leg_e:"Обязательное",c2_leg_g:"Цели",c2_leg_f:"Свободное",
-  c2_c3:"Подушка на 3 мес.",c2_c6:"Подушка на 6 мес.",
-  c3_badge:"Планировщик цели",c3_title:"Обратный расчёт: сколько откладывать под вашу цель",
-  c3_hint:"Укажите стоимость цели (ноутбук, обучение, подушка или поездка) и срок — покажем точный ежемесячный шаг с учётом дохода по вкладу и без него.",
-  c3_target:"Сумма цели",c3_months:"Срок достижения",c3_mo_unit:"мес.",c3_rate:"Ставка вклада",
-  c3_out_save:"Откладывать в месяц",c3_out_plain:"Без процентов (в копилку)",c3_out_bonus:"Проценты добавят",
-  learn_title:"Уроки",learn_lead:"Пять коротких уроков. В каждом — пример из жизни и интерактивный список шагов. Прогресс сохраняется в браузере.",
-  quiz_title:"Проверь финансовые привычки",quiz_lead:"Шесть ситуаций из жизни. Здесь нет «двоек» — только полезный разбор.",
-  gloss_title:"Глоссарий",gloss_lead:"Финансовые термины простыми словами.",gloss_ph:"Поиск: например, «инфляция»",gloss_empty:"Ничего не найдено. Попробуйте другое слово.",
-  rev_title:"Оценка и отзывы",rev_lead:"Оцените платформу и поделитесь впечатлением — ваш отзыв появится в общей ленте.",
-  rev_form_title:"Оставить отзыв",rev_name_lbl:"Ваше имя",rev_name_ph:"Например, Азиз",
-  rev_rate_lbl:"Оценка сайта",rev_text_lbl:"Комментарий",rev_text_ph:"Что понравилось или что стоит улучшить?",
-  rev_btn:"Опубликовать отзыв",rev_err:"Заполните имя и комментарий.",rev_ok:"Спасибо! Отзыв добавлен.",
-  rev_count:(n)=>`Всего отзывов: ${n}`,
-  team_eyebrow:"Команда проекта",team_title:"Создатели платформы",
-  team_lead:"Люди, которые придумали, спроектировали, проверили и собрали «Капитал Без Суеты».",
-  role_lead_sub:"Руководство и концепция",role_lead_desc:"Координация команды, структура учебных материалов, редактура и развитие платформы.",
-  role_dev_sub:"Разработка и логика",role_dev_desc:"Интерактивные калькуляторы, графики, перевод на три языка, анимации и техническая часть сайта.",
-  role_des_sub:"Визуал и UX",role_des_desc:"Спокойная цветовая палитра, типографика, оформление карточек и удобство интерфейса.",
-  role_ana_sub:"Финансовая модель",role_ana_desc:"Формулы расчётов, структура бюджета, жизненные примеры для студентов и проверка цифр.",
-  tech_badge:"Технический раздел",tech_title:"Поддержка, баг-репорты и предложения",
-  tech_desc:"Нашли ошибку в расчётах, баг в интерфейсе или хотите предложить идею для нового урока? Напишите напрямую в Telegram.",
-  tech_contact_label:"Контакт для связи",
-  footer:"Материалы носят учебный характер и не являются финансовой рекомендацией. Курсы и ставки в примерах условные.",
-  unit_bln:"млрд",unit_mln:"млн",unit_sum:"сум",
-  yr_1:"год",yr_2_4:"года",yr_5:"лет",
-  chart_tip:(yr,tot,own,intr)=>`Год <strong>${yr}</strong>: всего <strong>${tot}</strong> (вложено ${own}, проценты ${intr})`,
-  inf_msg:(rate,yStr,real)=>`С учётом инфляции ${rate}% в год покупательная способность через ${yStr} составит примерно <b>${real}</b> в сегодняшних ценах.`,
-  save_in:(m)=>`накопится за ${m} мес.`,save_need:"укажите долю на цели > 0%",
-  b_warn:"Обязательные траты и цели вместе превышают доход. Попробуйте временно снизить долю накоплений или сократить крупную статью расходов.",
-  b_high:"Обязательные траты занимают больше 60% дохода — запас прочности небольшой. Начните хотя бы с 5–10% на подушку и проверьте постоянные платежи.",
-  b_low_free:"Свободных денег остаётся мало — есть риск устать от экономии. Оставьте небольшую сумму на личные радости без отчёта.",
-  b_good:"Хороший баланс: базовые расходы закрыты, цели пополняются, и на жизнь остаётся достаточно. Удобный ориентир — правило 50/20/30.",
-  l_min:"мин",l_chk:"шаги",l_done:"Изучено",l_todo:"Не изучено",l_steps:(a,b)=>`Шаги: ${a}/${b}`,
-  l_read:"мин чтения",l_ex:"Пример из жизни.",l_chk_h:(a,b)=>`Список шагов (${a} из ${b})`,
-  l_btn_unmark:"Снять отметку «Изучено»",l_btn_mark:"Отметить как изученное",l_btn_close:"Закрыть",
-  q_step:(a,b)=>`Ситуация ${a} из ${b}`,q_restart:"Начать заново",q_next:"Дальше",q_res:"Показать результат",
-  q_prof_eyebrow:"Ваш профиль",q_score:(a,b)=>`Результат: ${a} из ${b}`,
-  q_rec:(t,tag,m)=>`<b>С чего начать прямо сейчас:</b> рекомендуем открыть урок «${t}» (${tag} · ${m} мин).`,
-  q_go_lesson:"Открыть этот урок",q_again:"Пройти ещё раз"
+let store = {};
+try { const s = JSON.parse(localStorage.getItem("kbs") || "{}"); if (s && typeof s === "object" && !Array.isArray(s)) store = s; } catch (e) {}
+let saveT = 0;
+const flush = () => { clearTimeout(saveT); try { localStorage.setItem("kbs", JSON.stringify(store)); } catch (e) {} };
+const save = () => { clearTimeout(saveT); saveT = setTimeout(flush, 200); };
+window.addEventListener("pagehide", flush);
+
+let lang = ["ru", "en", "uz"].includes(store.lang) ? store.lang : "ru";
+let cur = store.cur === "USD" ? "USD" : "UZS";
+
+/* ===== Тексты (RU / EN / UZ) ===== */
+const I18N = {
+ru: {
+  page_title: "Капитал Без Суеты — Финансовая грамотность для молодых",
+  meta_desc: "Платформа для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, короткие уроки, квиз и глоссарий.",
+  brand: "Капитал Без Суеты",
+  nav_calc: "Калькуляторы", nav_learn: "Уроки", nav_quiz: "Квиз", nav_gloss: "Глоссарий", nav_team: "Создатели", nav_reviews: "Отзывы",
+  a_home: "На главную", a_nav: "Разделы сайта", a_lang: "Язык", a_theme: "Тема оформления", a_th_auto: "Как в системе", a_th_light: "Светлая тема", a_th_dark: "Тёмная тема",
+  a_cur: "Валюта", a_rate: "Курс: сколько сумов стоит 1 доллар", a_chart: "График накоплений по годам. Стрелки влево и вправо — выбор года", a_search: "Поиск по глоссарию", a_down: "Листать вниз", a_top: "Наверх", a_close: "Закрыть",
+  home_eyebrow: "Финансовая грамотность для молодых",
+  home_title: "Опора под ногами —<br>без жёсткой экономии и тревоги",
+  home_lead: "Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — достаточно иметь запас на непредвиденный случай.",
+  home_btn1: "Открыть калькуляторы", home_btn2: "Начать с урока",
+  p1_t: "Подушка безопасности", p1_d: "Запас на 3–6 месяцев обязательных расходов спасает от паники, если пропал доход или случились внезапные траты.",
+  p2_t: "Учёт без самокритики", p2_d: "Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Хватит пяти минут в неделю.",
+  p3_t: "Сложный процент", p3_d: "Время работает на вас: если начать рано с небольших сумм, часто выйдет больше, чем если начать поздно с крупных.",
+  p4_t: "Защита от импульсивных покупок", p4_d: "Пауза в 48 часов перед покупкой и отписка от рекламы помогают меньше тратить — без силы воли.",
+  calc_title: "Посчитайте свои деньги",
+  calc_lead_pre: "Двигайте ползунки или впишите точное число — результат пересчитается сразу. Валюта переключается в шапке. Курс доллара:",
+  calc_lead_post: "сум за $1.",
+  c1_title: "Сложный процент и накопления", c1_hint: "Например: откладывать 1 млн сум в месяц с первой зарплаты на вклад.",
+  c1_s: "Стартовая сумма", c1_m: "Взнос каждый месяц", c1_y: "Срок", c1_r: "Доходность в год", c1_inf: "Инфляция в год",
+  c1_out_t: "Итого", c1_out_o: "Ваши вложения", c1_out_i: "Доход от процентов",
+  c1_disc: "Проценты начисляются раз в месяц, налоги не учтены. Это учебный пример, а не обещание дохода.",
+  c1_huge: "Число получилось слишком большим — уменьшите срок или доходность.",
+  c2_title: "Бюджет и подушка безопасности", c2_hint: "Например: стипендия и подработка или первая зарплата.",
+  c2_inc: "Доход в месяц", c2_ess: "Обязательные траты (жильё, еда, проезд, связь)", c2_pct: "Откладывать на цели",
+  c2_leg_e: "Обязательное", c2_leg_g: "Цели", c2_leg_f: "Свободное",
+  c2_c3: "Подушка на 3 месяца", c2_c6: "Подушка на 6 месяцев",
+  c3_title: "Цель и кредит", c3_hint: "Сколько откладывать на мечту и во что обойдётся кредит.",
+  tab_goal: "Цель", tab_loan: "Кредит",
+  goal_hint: "Узнайте, сколько откладывать каждый месяц, чтобы накопить нужную сумму к сроку.",
+  g_t: "Сколько нужно накопить", g_n: "Срок", g_s: "Уже накоплено",
+  g_out_p: "Откладывать в месяц", g_out_o: "Всего внесёте",
+  goal_done: "Цель уже достигнута: текущих накоплений с процентами хватит к сроку.",
+  goal_msg: (p, n, t) => `Если откладывать <b>${p}</b> в месяц, через ${n} у вас будет <b>${t}</b>.`,
+  goal_share: p => ` Это <b>${p}%</b> дохода из блока «Бюджет».`,
+  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет».",
+  l_s: "Сумма кредита", l_r: "Ставка в год",
+  l_out_p: "Платёж в месяц", l_out_o: "Переплата", l_out_t: "Всего заплатите",
+  loan_load: p => `Платёж — <b>${p}%</b> дохода.`,
+  loan_ok: " Это комфортная нагрузка (до 20%).", loan_mid: " Допустимо, но запас небольшой (20–30%).", loan_bad: " Опасная нагрузка (больше 30%): уменьшите сумму или увеличьте срок.",
+  loan_noinc: "Укажите доход в блоке «Бюджет», чтобы увидеть долговую нагрузку.",
+  loan_zero: " При ставке 0% переплаты нет — но это всё равно долг.",
+  unit_trn: "трлн", unit_bln: "млрд", unit_mln: "млн", unit_k: "тыс.", unit_sum: "сум", unit_sep: " ", unit_mo: "мес.",
+  chart_tip: (yr, tot, own, intr) => `${yr}: всего <strong>${tot}</strong> (вложено ${own}, проценты ${intr})`,
+  inf_msg: (rate, yStr, real) => `С учётом инфляции ${rate}% в год через ${yStr} эта сумма будет стоить примерно <b>${real}</b> в сегодняшних ценах.`,
+  save_in: m => `накопится за ${m} мес.`, save_need: "укажите долю на цели",
+  b_warn: "Обязательные траты и цели вместе больше дохода. На время уменьшите долю накоплений или пересмотрите крупную статью — чаще всего это жильё или подписки.",
+  b_high: "Обязательные траты занимают больше 60% дохода — запас небольшой. Начните хотя бы с 5–10% на подушку и поищите, где снизить постоянные платежи.",
+  b_low_free: "Свободных денег мало, и легко сорваться. Оставьте себе «карманные» деньги, за которые не надо отчитываться, — так план продержится дольше.",
+  b_good: "Хорошая структура: обязательное оплачено, на цели откладывается, и на жизнь остаётся достаточно. Удобный ориентир — правило 50/20/30.",
+  b_noinc: "Укажите доход, чтобы увидеть расчёт.",
+  learn_title: "Пять коротких уроков", learn_lead: "В каждом — пример из жизни и чек-лист действий. Прогресс сохраняется в браузере.",
+  l_min: "мин", l_chk: "чек-лист", l_done: "Изучено", l_todo: "Не начато", l_steps: (a, b) => `Шаги: ${a}/${b}`, l_open: "Открыть урок",
+  l_prog: (a, b) => `Изучено ${a} из ${b}`,
+  l_read: "мин чтения", l_ex: "Пример из жизни.", l_chk_h: (a, b) => `Чек-лист действий (${a} из ${b})`,
+  l_btn_unmark: "Снять отметку «Изучено»", l_btn_mark: "Отметить как изученное", l_btn_close: "Закрыть",
+  quiz_title: "Проверьте свои привычки", quiz_lead: "Шесть жизненных ситуаций. Здесь нет плохих оценок — только разбор.",
+  q_step: (a, b) => `Ситуация ${a} из ${b}`, q_restart: "Начать заново", q_next: "Дальше", q_res: "Показать результат",
+  q_prof_eyebrow: "Ваш профиль", q_score: (a, b) => `Результат: ${a} из ${b}`,
+  q_rec: (t, tag, m) => `<b>С чего начать:</b> откройте урок «${t}» (${tag} · ${m} мин).`,
+  q_go_lesson: "Открыть этот урок", q_again: "Пройти ещё раз",
+  gloss_title: "Термины простыми словами", gloss_lead: "Коротко и без сложных слов.", gloss_ph: "Поиск, например: инфляция", gloss_empty: "Ничего не найдено. Попробуйте другое слово.",
+  gloss_count: (a, b) => a === b ? `${b} терминов` : `Найдено: ${a} из ${b}`, gloss_new: "новое",
+  team_eyebrow: "Команда проекта", team_title: "Создатели платформы",
+  team_lead: "Люди, которые придумали, нарисовали, просчитали и собрали «Капитал Без Суеты».",
+  role_lead_sub: "Руководство и идея", role_lead_desc: "Координирует команду, продумывает структуру уроков, редактирует тексты и определяет, как будет развиваться платформа.",
+  role_dev_sub: "Разработка", role_dev_desc: "Калькуляторы, графики, переводы, интерфейс и вся техническая часть сайта.",
+  role_des_sub: "Дизайн и удобство", role_des_desc: "Спокойные цвета, шрифты, расположение блоков и чистый вид без лишнего.",
+  role_ana_sub: "Финансовая модель", role_ana_desc: "Формулы сложного процента и кредитов, структура бюджета, жизненные примеры для студентов и проверка расчётов.",
+  tech_badge: "Техническая поддержка", tech_title: "Вопросы, ошибки и идеи",
+  tech_desc: "Нашли ошибку в расчётах или в работе сайта? Есть идея для нового урока? Напишите нам в Telegram.",
+  tech_contact_label: "Связаться",
+  rv_title: "Оцените платформу", rv_lead: "Поставьте оценку и поделитесь мнением — отзывы видят все посетители.",
+  rv_rate: "Ваша оценка", rv_name: "Имя (необязательно)", rv_name_ph: "Как вас зовут?", rv_text: "Комментарий", rv_text_ph: "Что понравилось, что стоит улучшить?",
+  rv_send: "Отправить", rv_sending: "Отправляем…", rv_more: "Показать ещё", rv_guest: "Гость",
+  rv_count: n => n ? `${n} ${ruPl(n, "отзыв", "отзыва", "отзывов")}` : "Пока нет оценок",
+  rv_empty: "Пока нет отзывов — будьте первым!", rv_loading: "Загружаем отзывы…", rv_load_err: "Не удалось загрузить отзывы. Проверьте интернет и обновите страницу.",
+  rv_need: "Выберите оценку от 1 до 5 звёзд.", rv_sent: "Спасибо! Ваш отзыв опубликован.", rv_wait: s => `Подождите ${s} сек. перед следующим отзывом.`,
+  rv_err: "Не удалось отправить. Проверьте интернет и попробуйте ещё раз.",
+  rv_demo: "Демо-режим: общее хранилище ещё не подключено, поэтому отзывы сохраняются только в этом браузере. Как подключить — в файле README.",
+  footer: "Материалы созданы для обучения и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные."
 },
-en:{
-  page_title:"Calm Capital — Financial Literacy for Young Adults",
-  brand:"Calm Capital",
-  nav_calc:"Calculators",nav_learn:"Lessons",nav_quiz:"Quiz",nav_gloss:"Glossary",nav_reviews:"Reviews",nav_team:"Creators",
-  theme_auto:"Auto",
-  home_eyebrow:"Financial literacy for young adults",
-  home_title:"Solid ground under your feet —<br>no strict deprivation, no anxiety",
-  home_lead:"A platform for students and young professionals: clear calculators, short lessons, and an honest look at money. You don't need to give up life's joys — just build a safety margin.",
-  home_btn1:"Open calculators",home_btn2:"Start with a lesson",
-  scroll_hint:"Scroll down to explore all sections",
-  p1_t:"Emergency Fund",p1_d:"Saving 3–6 months of essential bills protects you from panic during job loss or sudden expenses.",
-  p2_t:"Guilt-Free Tracking",p2_d:"Numbers help you see the real picture, not judge yourself. Five minutes a week is plenty.",
-  p3_t:"Compound Interest",p3_d:"Time works in your favor: starting early with small amounts often beats starting late with big ones.",
-  p4_t:"Impulse Protection",p4_d:"A 48-hour pause before buying and muting promo ads cut extra spending without willpower battles.",
-  calc_title:"Simulators",
-  calc_lead_pre:"Type any amount directly or drag the sliders — results update right away. Switch currency in the header; base math is in UZS, USD rate:",
-  calc_lead_post:"UZS per $1.",
-  c1_title:"Compound Interest & Savings",c1_hint:"Example: saving 1M UZS a month from your first paycheck.",
-  c1_s:"Initial deposit",c1_m:"Monthly contribution",c1_y:"Duration",c1_r:"Annual return",c1_inf:"Annual inflation",
-  c1_out_t:"Total",c1_out_o:"Your contributions",c1_out_i:"Interest earned",
-  c1_leg_o:"Your contributions",c1_leg_i:"Interest earned",
-  c1_disc:"Calculated with monthly interest compounding, before taxes. Educational example only, not a guaranteed return.",
-  c2_title:"Budget & Emergency Fund",c2_hint:"Example: stipend + side job or your first paycheck.",
-  c2_inc:"Monthly income",c2_ess:"Essential expenses",c2_pct:"Share for goals & savings",
-  c2_leg_e:"Essentials",c2_leg_g:"Goals",c2_leg_f:"Flexible",
-  c2_c3:"3-month buffer",c2_c6:"6-month buffer",
-  c3_badge:"Goal Planner",c3_title:"Reverse Calculator: How Much to Save for Your Goal",
-  c3_hint:"Enter your target price (laptop, course, buffer, or trip) and timeline — see the exact monthly saving step with and without deposit interest.",
-  c3_target:"Target amount",c3_months:"Timeline",c3_mo_unit:"mo.",c3_rate:"Deposit rate",
-  c3_out_save:"Save per month",c3_out_plain:"Without interest (cash)",c3_out_bonus:"Interest adds",
-  learn_title:"Lessons",learn_lead:"Five short lessons. Each includes a real-life example and an interactive step list. Progress is saved in your browser.",
-  quiz_title:"Check Your Money Habits",quiz_lead:"Six everyday situations. No failing grades — just practical breakdowns.",
-  gloss_title:"Glossary",gloss_lead:"Finance terms in plain, simple words.",gloss_ph:"Search: e.g., “inflation”",gloss_empty:"Nothing found. Try another keyword.",
-  rev_title:"Ratings & Reviews",rev_lead:"Rate the platform and share your thoughts — your review appears right in the public feed.",
-  rev_form_title:"Leave a review",rev_name_lbl:"Your name",rev_name_ph:"e.g., Aziz",
-  rev_rate_lbl:"Site rating",rev_text_lbl:"Comment",rev_text_ph:"What did you like or what can we improve?",
-  rev_btn:"Post review",rev_err:"Please enter your name and comment.",rev_ok:"Thank you! Review published.",
-  rev_count:(n)=>`Total reviews: ${n}`,
-  team_eyebrow:"Project Team",team_title:"Platform Creators",
-  team_lead:"The people who conceived, designed, verified, and built Calm Capital.",
-  role_lead_sub:"Leadership & Concept",role_lead_desc:"Team coordination, learning structure, editorial direction, and platform growth.",
-  role_dev_sub:"Engineering & Logic",role_dev_desc:"Interactive calculators, charts, 3-language localization, animations, and technical build.",
-  role_des_sub:"Visuals & UX",role_des_desc:"Calm color palette, typography, card layout, and clean user experience.",
-  role_ana_sub:"Financial Model",role_ana_desc:"Calculation formulas, budget structure, realistic student cases, and math verification.",
-  tech_badge:"Technical Section",tech_title:"Support, Bug Reports & Suggestions",
-  tech_desc:"Spotted a math error, a UI bug, or want to suggest a new lesson? Message directly on Telegram.",
-  tech_contact_label:"Direct contact",
-  footer:"Educational material only; not financial advice. Exchange rates and returns in examples are illustrative.",
-  unit_bln:"B",unit_mln:"M",unit_sum:"UZS",
-  yr_1:"year",yr_2_4:"years",yr_5:"years",
-  chart_tip:(yr,tot,own,intr)=>`Year <strong>${yr}</strong>: total <strong>${tot}</strong> (invested ${own}, interest ${intr})`,
-  inf_msg:(rate,yStr,real)=>`With ${rate}% annual inflation, purchasing power after ${yStr} will be roughly <b>${real}</b> in today's prices.`,
-  save_in:(m)=>`ready in ${m} mo.`,save_need:"set goal share > 0%",
-  b_warn:"Essentials and goals together exceed your income. Try lowering your savings share temporarily or trimming a major fixed expense.",
-  b_high:"Essentials take over 60% of your income — your safety margin is thin. Start with even 5–10% for your buffer and review fixed bills.",
-  b_low_free:"Very little free money left — high risk of burnout. Keep a small guilt-free allowance for personal fun.",
-  b_good:"Good balance: basic bills are covered, goals are funded, and you still have room to enjoy life. The 50/20/30 rule is a handy guide.",
-  l_min:"min",l_chk:"steps",l_done:"Completed",l_todo:"Not started",l_steps:(a,b)=>`Steps: ${a}/${b}`,
-  l_read:"min read",l_ex:"Real-life example.",l_chk_h:(a,b)=>`Action steps (${a} of ${b})`,
-  l_btn_unmark:"Unmark as completed",l_btn_mark:"Mark as completed",l_btn_close:"Close",
-  q_step:(a,b)=>`Scenario ${a} of ${b}`,q_restart:"Start over",q_next:"Next",q_res:"Show result",
-  q_prof_eyebrow:"Your Profile",q_score:(a,b)=>`Score: ${a} of ${b}`,
-  q_rec:(t,tag,m)=>`<b>Where to start right now:</b> we recommend opening “${t}” (${tag} · ${m} min).`,
-  q_go_lesson:"Open this lesson",q_again:"Take quiz again"
+en: {
+  page_title: "Calm Capital — Financial Literacy for Young Adults",
+  meta_desc: "A platform for students and young professionals: savings, budget, goal and loan calculators, short lessons, a quiz and a glossary.",
+  brand: "Calm Capital",
+  nav_calc: "Calculators", nav_learn: "Lessons", nav_quiz: "Quiz", nav_gloss: "Glossary", nav_team: "Creators", nav_reviews: "Reviews",
+  a_home: "Back to top", a_nav: "Site sections", a_lang: "Language", a_theme: "Theme", a_th_auto: "Match system", a_th_light: "Light theme", a_th_dark: "Dark theme",
+  a_cur: "Currency", a_rate: "Exchange rate: UZS per 1 US dollar", a_chart: "Savings chart by year. Use left and right arrows to pick a year", a_search: "Search the glossary", a_down: "Scroll down", a_top: "Back to top", a_close: "Close",
+  home_eyebrow: "Financial literacy for young adults",
+  home_title: "Solid footing —<br>without extreme saving or stress",
+  home_lead: "A platform for students and young professionals: simple calculators, short lessons and an honest talk about money. You don't have to give up the fun things in life — you just need a safety cushion for the unexpected.",
+  home_btn1: "Open calculators", home_btn2: "Start with a lesson",
+  p1_t: "Emergency Fund", p1_d: "Savings for 3–6 months of essential costs keep you calm if your income stops or a sudden expense hits.",
+  p2_t: "Guilt-Free Tracking", p2_d: "Numbers are there to show you the picture, not to make you feel bad. Five minutes a week is enough.",
+  p3_t: "Compound Interest", p3_d: "Time is on your side: starting early with small amounts often beats starting late with big ones.",
+  p4_t: "Protection from Impulse Buys", p4_d: "A 48-hour pause before buying and unsubscribing from ads help you spend less — no willpower needed.",
+  calc_title: "Run the numbers",
+  calc_lead_pre: "Move the sliders or type an exact number — results update instantly. Switch the currency in the header. Dollar rate:",
+  calc_lead_post: "UZS per $1.",
+  c1_title: "Compound Interest & Savings", c1_hint: "Example: putting 1M UZS a month from your first paycheck into a deposit.",
+  c1_s: "Starting amount", c1_m: "Monthly contribution", c1_y: "Period", c1_r: "Annual return", c1_inf: "Annual inflation",
+  c1_out_t: "Total", c1_out_o: "Your contributions", c1_out_i: "Interest earned",
+  c1_disc: "Interest is added monthly; taxes are not included. This is a learning example, not a promise of returns.",
+  c1_huge: "The number is too large — shorten the period or lower the return.",
+  c2_title: "Budget & Emergency Fund", c2_hint: "Example: a stipend plus a side job, or your first salary.",
+  c2_inc: "Monthly income", c2_ess: "Essential costs (housing, food, transport, phone)", c2_pct: "Save for goals",
+  c2_leg_e: "Essentials", c2_leg_g: "Goals", c2_leg_f: "Free to spend",
+  c2_c3: "3-month cushion", c2_c6: "6-month cushion",
+  c3_title: "Goal & Loan", c3_hint: "How much to save for a dream and what a loan will really cost.",
+  tab_goal: "Goal", tab_loan: "Loan",
+  goal_hint: "Find out how much to save each month to reach the amount you need on time.",
+  g_t: "Amount to save", g_n: "Period", g_s: "Already saved",
+  g_out_p: "Save per month", g_out_o: "Total you put in",
+  goal_done: "Goal already reached: your current savings plus interest will be enough in time.",
+  goal_msg: (p, n, t) => `If you save <b>${p}</b> a month, in ${n} you will have <b>${t}</b>.`,
+  goal_share: p => ` That is <b>${p}%</b> of the income in the Budget block.`,
+  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block.",
+  l_s: "Loan amount", l_r: "Annual rate",
+  l_out_p: "Monthly payment", l_out_o: "Total interest", l_out_t: "Total you pay",
+  loan_load: p => `The payment is <b>${p}%</b> of your income.`,
+  loan_ok: " That is a comfortable load (up to 20%).", loan_mid: " Acceptable, but the margin is thin (20–30%).", loan_bad: " Risky load (over 30%): borrow less or choose a longer period.",
+  loan_noinc: "Enter your income in the Budget block to see your debt load.",
+  loan_zero: " At 0% there is no interest — but it is still debt.",
+  unit_trn: "T", unit_bln: "B", unit_mln: "M", unit_k: "K", unit_sum: "UZS", unit_sep: "", unit_mo: "mo.",
+  chart_tip: (yr, tot, own, intr) => `${yr}: total <strong>${tot}</strong> (invested ${own}, interest ${intr})`,
+  inf_msg: (rate, yStr, real) => `With ${rate}% annual inflation, after ${yStr} this amount will be worth about <b>${real}</b> in today's prices.`,
+  save_in: m => `ready in ${m} mo.`, save_need: "set a share for goals",
+  b_warn: "Essentials and goals together are more than your income. Lower your savings share for a while or review a big cost — most often housing or subscriptions.",
+  b_high: "Essentials take more than 60% of your income — your margin is small. Start with even 5–10% for your cushion and look for fixed costs you can cut.",
+  b_low_free: "Very little free money left, so it's easy to slip. Keep some pocket money you don't have to track — the plan will last longer.",
+  b_good: "Good structure: essentials are covered, goals are funded and there's enough left to enjoy life. A handy guide is the 50/20/30 rule.",
+  b_noinc: "Enter your income to see the breakdown.",
+  learn_title: "Five short lessons", learn_lead: "Each has a real-life example and an action checklist. Your progress is saved in the browser.",
+  l_min: "min", l_chk: "checklist", l_done: "Completed", l_todo: "Not started", l_steps: (a, b) => `Steps: ${a}/${b}`, l_open: "Open lesson",
+  l_prog: (a, b) => `${a} of ${b} completed`,
+  l_read: "min read", l_ex: "Real-life example.", l_chk_h: (a, b) => `Action checklist (${a} of ${b})`,
+  l_btn_unmark: "Unmark as completed", l_btn_mark: "Mark as completed", l_btn_close: "Close",
+  quiz_title: "Check your money habits", quiz_lead: "Six everyday situations. No bad grades — just helpful feedback.",
+  q_step: (a, b) => `Situation ${a} of ${b}`, q_restart: "Start over", q_next: "Next", q_res: "See results",
+  q_prof_eyebrow: "Your profile", q_score: (a, b) => `Score: ${a} of ${b}`,
+  q_rec: (t, tag, m) => `<b>Where to start:</b> open the lesson “${t}” (${tag} · ${m} min).`,
+  q_go_lesson: "Open this lesson", q_again: "Take the quiz again",
+  gloss_title: "Terms in plain words", gloss_lead: "Short and simple.", gloss_ph: "Search, e.g. inflation", gloss_empty: "Nothing found. Try another word.",
+  gloss_count: (a, b) => a === b ? `${b} terms` : `Found ${a} of ${b}`, gloss_new: "new",
+  team_eyebrow: "Project team", team_title: "Platform creators",
+  team_lead: "The people who came up with, designed, calculated and built Calm Capital.",
+  role_lead_sub: "Leadership & idea", role_lead_desc: "Coordinates the team, plans the lesson structure, edits the texts and decides where the platform goes next.",
+  role_dev_sub: "Development", role_dev_desc: "Calculators, charts, translations, the interface and the whole technical side of the site.",
+  role_des_sub: "Design & usability", role_des_desc: "Calm colours, fonts, block layout and a clean look with nothing extra.",
+  role_ana_sub: "Financial model", role_ana_desc: "Compound interest and loan formulas, budget structure, real-life examples for students and checking the calculations.",
+  tech_badge: "Tech support", tech_title: "Questions, bugs and ideas",
+  tech_desc: "Found a mistake in the numbers or a bug on the site? Have an idea for a new lesson? Message us on Telegram.",
+  tech_contact_label: "Contact us",
+  rv_title: "Rate the platform", rv_lead: "Leave a rating and share your thoughts — every visitor can see the reviews.",
+  rv_rate: "Your rating", rv_name: "Name (optional)", rv_name_ph: "What's your name?", rv_text: "Comment", rv_text_ph: "What did you like, what could be better?",
+  rv_send: "Send", rv_sending: "Sending…", rv_more: "Show more", rv_guest: "Guest",
+  rv_count: n => n ? `${n} ${n === 1 ? "review" : "reviews"}` : "No ratings yet",
+  rv_empty: "No reviews yet — be the first!", rv_loading: "Loading reviews…", rv_load_err: "Couldn't load reviews. Check your connection and refresh the page.",
+  rv_need: "Pick a rating from 1 to 5 stars.", rv_sent: "Thank you! Your review is published.", rv_wait: s => `Please wait ${s} s before your next review.`,
+  rv_err: "Couldn't send. Check your connection and try again.",
+  rv_demo: "Demo mode: shared storage isn't connected yet, so reviews are saved only in this browser. See README for how to connect it.",
+  footer: "Educational content only; not investment advice. Exchange rates and returns in the examples are illustrative."
 },
-uz:{
-  page_title:"Shoshmasdan Kapital — Yoshlar uchun moliyaviy savodxonlik",
-  brand:"Shoshmasdan Kapital",
-  nav_calc:"Kalkulyatorlar",nav_learn:"Darslar",nav_quiz:"Kviz",nav_gloss:"Lug‘at",nav_reviews:"Fikrlar",nav_team:"Mualliflar",
-  theme_auto:"Avto",
-  home_eyebrow:"Yoshlar uchun moliyaviy savodxonlik",
-  home_title:"Oyoq ostidagi tayanch —<br>qattiq cheklov va xavotirsiz",
-  home_lead:"Talabalar va yosh mutaxassislar uchun platforma: tushunarli hisob-kitoblar, qisqa darslar va pul haqida ochiq suhbat. Hayot quvonchlaridan voz kechish shart emas — zaxira bilan yashash muhim.",
-  home_btn1:"Kalkulyatorlarni ochish",home_btn2:"Darsdan boshlash",
-  scroll_hint:"Barcha bo‘limlarni ko‘rish uchun pastga aylantiring",
-  p1_t:"Xavfsizlik yostiqchasi",p1_d:"3–6 oylik majburiy xarajatlar zaxirasi ish yo‘qotilganda yoki shoshilinch chiqimlarda vahimadan asraydi.",
-  p2_t:"Aybdorlik hissisiz hisob",p2_d:"Raqamlar o‘zingizni koyish uchun emas, haqiqiy holatni ko‘rish uchun kerak. Haftasiga besh daqiqa yetarli.",
-  p3_t:"Murakkab foiz",p3_d:"Vaqt sizning foydangizga ishlaydi: kichik summadan erta boshlash ko‘pincha katta summadan kech boshlashdan samaraliroq.",
-  p4_t:"Impulsdan himoya",p4_d:"Xariddan oldin 48 soat kutish va reklamalardan chiqish o‘zingizni qiynamasdan ortiqcha xarajatlarni kamaytiradi.",
-  calc_title:"Trenajyorlar",
-  calc_lead_pre:"Istalgan summani qo‘lda yozing yoki slayderlarni suring — natija darhol yangilanadi. Valyuta tepada almashadi; hisob so‘mda, USD kursi:",
-  calc_lead_post:"so‘m ($1 uchun).",
-  c1_title:"Murakkab foiz va jamg‘arma",c1_hint:"Masalan: birinchi maoshdan oyiga 1 mln so‘m ajratish.",
-  c1_s:"Boshlang‘ich summa",c1_m:"Oylik badal",c1_y:"Muddat",c1_r:"Yillik daromadlilik",c1_inf:"Yillik inflyatsiya",
-  c1_out_t:"Jami",c1_out_o:"O‘z mablag‘ingiz",c1_out_i:"Foizlardan daromad",
-  c1_leg_o:"O‘z mablag‘ingiz",c1_leg_i:"Foizlardan daromad",
-  c1_disc:"Oylik foiz qo‘shilishi bilan, soliqlarsiz hisoblangan. Bu o‘quv misoli bo‘lib, daromad kafolati emas.",
-  c2_title:"Byudjet va xavfsizlik yostiqchasi",c2_hint:"Masalan: stipendiya + qo‘shimcha ish yoki birinchi maosh.",
-  c2_inc:"Oylik daromad",c2_ess:"Majburiy xarajatlar",c2_pct:"Maqsadlar va jamg‘arma ulushi",
-  c2_leg_e:"Majburiy",c2_leg_g:"Maqsadlar",c2_leg_f:"Erkin",
-  c2_c3:"3 oylik zaxira",c2_c6:"6 oylik zaxira",
-  c3_badge:"Maqsad rejalashtiruvchisi",c3_title:"Teskari hisob: maqsadingiz uchun oyiga qancha yig‘ish kerak",
-  c3_hint:"Maqsad narxini (noutbuk, o‘qish, zaxira yoki safar) va muddatni kiriting — omonat foizi bilan va foizsiz oylik qadamni ko‘rsatamiz.",
-  c3_target:"Maqsad summasi",c3_months:"Muddat",c3_mo_unit:"oy",c3_rate:"Omonat stavkasi",
-  c3_out_save:"Oyiga ajratish",c3_out_plain:"Foizsiz (oddiy jamg‘arma)",c3_out_bonus:"Foizlar qo‘shadi",
-  learn_title:"Darslar",learn_lead:"Beshta qisqa dars. Har birida hayotiy misol va qadamlar ro‘yxati bor. Natija brauzerda saqlanadi.",
-  quiz_title:"Moliyaviy odatlaringizni tekshiring",quiz_lead:"Hayotiy oltita vaziyat. Bu yerda «ikki» baho yo‘q — faqat foydali tahlil.",
-  gloss_title:"Lug‘at",gloss_lead:"Moliyaviy atamalar sodda tilda.",gloss_ph:"Qidiruv: masalan, «inflyatsiya»",gloss_empty:"Hech narsa topilmadi. Boshqa so‘z yozib ko‘ring.",
-  rev_title:"Baho va fikrlar",rev_lead:"Platformaga baho bering va fikringizni qoldiring — izohingiz umumiy lentada ko‘rinadi.",
-  rev_form_title:"Fikr qoldirish",rev_name_lbl:"Ismingiz",rev_name_ph:"Masalan, Aziz",
-  rev_rate_lbl:"Sayt bahosi",rev_text_lbl:"Izoh",rev_text_ph:"Nima yoqdi yoki nimani yaxshilash kerak?",
-  rev_btn:"Fikrni joylash",rev_err:"Ism va izohni kiriting.",rev_ok:"Rahmat! Fikringiz qo‘shildi.",
-  rev_count:(n)=>`Jami fikrlar: ${n}`,
-  team_eyebrow:"Loyiha jamoasi",team_title:"Platforma yaratuvchilari",
-  team_lead:"«Shoshmasdan Kapital» platformasini o‘ylab topgan, loyihalagan, tekshirgan va yaratgan jamoa.",
-  role_lead_sub:"Boshqaruv va konsepsiya",role_lead_desc:"Jamoa ishini tashkil etish, o‘quv materiallari tuzilmasi, tahrir va platforma rivoji.",
-  role_dev_sub:"Dasturlash va mantiq",role_dev_desc:"Interaktiv kalkulyatorlar, grafiklar, uch tildagi tarjima, animatsiyalar va saytning texnik qismi.",
-  role_des_sub:"Vizual va UX",role_des_desc:"Xotirjam ranglar palitrasi, shriftlar, kartochkalar ko‘rinishi va interfeys qulayligi.",
-  role_ana_sub:"Moliyaviy model",role_ana_desc:"Hisob formulalari, byudjet tuzilmasi, talabalar uchun hayotiy misollar va raqamlar tekshiruvi.",
-  tech_badge:"Texnik bo‘lim",tech_title:"Qo‘llab-quvvatlash, xatolar va takliflar",
-  tech_desc:"Hisob-kitoblarda xato yoki interfeysda kamchilik topdingizmi, yoki yangi dars uchun g‘oyangiz bormi? Telegram orqali yozing.",
-  tech_contact_label:"Aloqa uchun kontakt",
-  footer:"Materiallar o‘quv maqsadida berilgan va moliyaviy tavsiya hisoblanmaydi. Misollardagi kurs va stavkalar shartli.",
-  unit_bln:"mlrd",unit_mln:"mln",unit_sum:"so‘m",
-  yr_1:"yil",yr_2_4:"yil",yr_5:"yil",
-  chart_tip:(yr,tot,own,intr)=>`${yr}-yil: jami <strong>${tot}</strong> (kiritilgan ${own}, foizlar ${intr})`,
-  inf_msg:(rate,yStr,real)=>`Yillik ${rate}% inflyatsiya hisobga olinsa, ${yStr}dan keyin pulingizning xarid kuchi bugungi narxlarda taxminan <b>${real}</b> ga teng bo‘ladi.`,
-  save_in:(m)=>`${m} oyda yig‘iladi`,save_need:"maqsad ulushini > 0% qiling",
-  b_warn:"Majburiy xarajatlar va maqsadlar birgalikda daromaddan oshib ketdi. Vaqtincha jamg‘arma ulushini kamaytiring yoki yirik xarajatni qisqartiring.",
-  b_high:"Majburiy xarajatlar daromadning 60% dan ko‘pini egallayapti — zaxira kichik. Zaxira uchun kamida 5–10% dan boshlang va doimiy to‘lovlarni ko‘rib chiqing.",
-  b_low_free:"Erkin pul juda kam qolyapti — tejamkorlikdan charchash xavfi bor. Shaxsiy xursandchilik uchun kichik mablag‘ qoldiring.",
-  b_good:"Yaxshi muvozanat: asosiy xarajatlar yopilgan, maqsadlar to‘ldirilmoqda va yashashga ham yetarli pul qolgan. Qulay mo‘ljal — 50/20/30 qoidasi.",
-  l_min:"daq",l_chk:"qadamlar",l_done:"O‘rganildi",l_todo:"O‘rganilmagan",l_steps:(a,b)=>`Qadamlar: ${a}/${b}`,
-  l_read:"daq o‘qish",l_ex:"Hayotiy misol.",l_chk_h:(a,b)=>`Qadamlar ro‘yxati (${b} tadan ${a})`,
-  l_btn_unmark:"«O‘rganildi» belgisini olish",l_btn_mark:"O‘rganilgan deb belgilash",l_btn_close:"Yopish",
-  q_step:(a,b)=>`${b} tadan ${a}-vaziyat`,q_restart:"Qaytadan boshlash",q_next:"Keyingisi",q_res:"Natijani ko‘rish",
-  q_prof_eyebrow:"Sizning profilingiz",q_score:(a,b)=>`Natija: ${b} balldan ${a}`,
-  q_rec:(t,tag,m)=>`<b>Hozir nimadan boshlash kerak:</b> «${t}» darsini ochishni tavsiya qilamiz (${tag} · ${m} daq).`,
-  q_go_lesson:"Ushbu darsni ochish",q_again:"Qayta topshirish"
+uz: {
+  page_title: "Shoshmasdan Kapital — Yoshlar uchun moliyaviy savodxonlik",
+  meta_desc: "Talabalar va yosh mutaxassislar uchun platforma: jamg‘arma, byudjet, maqsad va kredit kalkulyatorlari, qisqa darslar, test va lug‘at.",
+  brand: "Shoshmasdan Kapital",
+  nav_calc: "Kalkulyatorlar", nav_learn: "Darslar", nav_quiz: "Test", nav_gloss: "Lug‘at", nav_team: "Mualliflar", nav_reviews: "Fikrlar",
+  a_home: "Bosh sahifa", a_nav: "Sayt bo‘limlari", a_lang: "Til", a_theme: "Mavzu", a_th_auto: "Tizimdagidek", a_th_light: "Yorug‘ mavzu", a_th_dark: "Qorong‘i mavzu",
+  a_cur: "Valyuta", a_rate: "Kurs: 1 dollar necha so‘m", a_chart: "Yillar bo‘yicha jamg‘arma grafigi. Yilni tanlash uchun chap va o‘ng tugmalar", a_search: "Lug‘atdan qidirish", a_down: "Pastga", a_top: "Yuqoriga", a_close: "Yopish",
+  home_eyebrow: "Yoshlar uchun moliyaviy savodxonlik",
+  home_title: "Mustahkam tayanch —<br>qattiq tejamkorlik va xavotirsiz",
+  home_lead: "Talabalar va yosh mutaxassislar uchun platforma: oddiy hisob-kitoblar, qisqa darslar va pul haqida ochiq suhbat. Hayot quvonchlaridan voz kechish shart emas — kutilmagan holatlar uchun zaxira bo‘lsa kifoya.",
+  home_btn1: "Kalkulyatorlarni ochish", home_btn2: "Darsdan boshlash",
+  p1_t: "Xavfsizlik yostiqchasi", p1_d: "3–6 oylik majburiy xarajatlarga yetadigan zaxira daromad to‘xtab qolganda yoki kutilmagan xarajat chiqqanda vahimadan saqlaydi.",
+  p2_t: "O‘zini ayblamasdan hisob yuritish", p2_d: "Raqamlar o‘zingizni koyish uchun emas, vaziyatni ko‘rish uchun kerak. Haftasiga besh daqiqa yetarli.",
+  p3_t: "Murakkab foiz", p3_d: "Vaqt siz tomonda: kichik summa bilan erta boshlash ko‘pincha katta summa bilan kech boshlashdan foydaliroq.",
+  p4_t: "O‘ylamay xarid qilishdan himoya", p4_d: "Xariddan oldin 48 soat kutish va reklamalardan obunani bekor qilish iroda kuchisiz ham kamroq sarflashga yordam beradi.",
+  calc_title: "Pulingizni hisoblang",
+  calc_lead_pre: "Slayderni suring yoki aniq sonni yozing — natija darhol qayta hisoblanadi. Valyuta yuqorida almashtiriladi. Dollar kursi:",
+  calc_lead_post: "so‘m = $1.",
+  c1_title: "Murakkab foiz va jamg‘arma", c1_hint: "Masalan: birinchi maoshdan har oy 1 mln so‘mni omonatga qo‘yish.",
+  c1_s: "Boshlang‘ich summa", c1_m: "Har oylik badal", c1_y: "Muddat", c1_r: "Yillik daromadlilik", c1_inf: "Yillik inflyatsiya",
+  c1_out_t: "Jami", c1_out_o: "O‘z mablag‘ingiz", c1_out_i: "Foizlardan daromad",
+  c1_disc: "Foizlar har oy qo‘shiladi, soliqlar hisobga olinmagan. Bu o‘quv misoli, daromad kafolati emas.",
+  c1_huge: "Son juda katta chiqdi — muddat yoki daromadlilikni kamaytiring.",
+  c2_title: "Byudjet va xavfsizlik yostiqchasi", c2_hint: "Masalan: stipendiya va qo‘shimcha ish yoki birinchi maosh.",
+  c2_inc: "Oylik daromad", c2_ess: "Majburiy xarajatlar (uy-joy, ovqat, yo‘l, aloqa)", c2_pct: "Maqsadlar uchun ajratish",
+  c2_leg_e: "Majburiy", c2_leg_g: "Maqsadlar", c2_leg_f: "Erkin",
+  c2_c3: "3 oylik yostiqcha", c2_c6: "6 oylik yostiqcha",
+  c3_title: "Maqsad va kredit", c3_hint: "Orzu uchun qancha yig‘ish kerak va kredit aslida qanchaga tushadi.",
+  tab_goal: "Maqsad", tab_loan: "Kredit",
+  goal_hint: "Kerakli summani muddatida yig‘ish uchun har oy qancha ajratish kerakligini bilib oling.",
+  g_t: "Qancha yig‘ish kerak", g_n: "Muddat", g_s: "Hozir bor",
+  g_out_p: "Oyiga ajratish", g_out_o: "Jami kiritasiz",
+  goal_done: "Maqsadga erishilgan: hozirgi jamg‘arma foizlari bilan muddatga yetadi.",
+  goal_msg: (p, n, t) => `Har oy <b>${p}</b> ajratsangiz, ${n}dan keyin sizda <b>${t}</b> bo‘ladi.`,
+  goal_share: p => ` Bu «Byudjet» blokidagi daromadning <b>${p}%</b>i.`,
+  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi.",
+  l_s: "Kredit summasi", l_r: "Yillik stavka",
+  l_out_p: "Oylik to‘lov", l_out_o: "Ortiqcha to‘lov", l_out_t: "Jami to‘laysiz",
+  loan_load: p => `To‘lov daromadingizning <b>${p}%</b>ini tashkil qiladi.`,
+  loan_ok: " Bu qulay yuk (20% gacha).", loan_mid: " Maqbul, lekin zaxira kam (20–30%).", loan_bad: " Xavfli yuk (30% dan ko‘p): summani kamaytiring yoki muddatni uzaytiring.",
+  loan_noinc: "Qarz yukini ko‘rish uchun «Byudjet» blokida daromadni kiriting.",
+  loan_zero: " 0% stavkada ortiqcha to‘lov yo‘q — lekin bu baribir qarz.",
+  unit_trn: "trln", unit_bln: "mlrd", unit_mln: "mln", unit_k: "ming", unit_sum: "so‘m", unit_sep: " ", unit_mo: "oy",
+  chart_tip: (yr, tot, own, intr) => `${yr}: jami <strong>${tot}</strong> (kiritilgan ${own}, foizlar ${intr})`,
+  inf_msg: (rate, yStr, real) => `Yillik ${rate}% inflyatsiyada ${yStr}dan keyin bu summa bugungi narxlarda taxminan <b>${real}</b>ga teng bo‘ladi.`,
+  save_in: m => `${m} oyda yig‘iladi`, save_need: "maqsadlar uchun ulush belgilang",
+  b_warn: "Majburiy xarajatlar va maqsadlar birgalikda daromaddan ko‘p. Vaqtincha jamg‘arma ulushini kamaytiring yoki katta xarajatni qayta ko‘rib chiqing — ko‘pincha bu ijara yoki obunalar.",
+  b_high: "Majburiy xarajatlar daromadning 60% idan ko‘p — zaxira kichik. Yostiqcha uchun kamida 5–10% dan boshlang va doimiy to‘lovlarni qayerda kamaytirish mumkinligini qidiring.",
+  b_low_free: "Erkin pul juda kam, rejadan chiqib ketish oson. O‘zingizga hisobot talab qilmaydigan «cho‘ntak puli» qoldiring — shunda reja uzoqroq yashaydi.",
+  b_good: "Yaxshi tuzilma: majburiy xarajatlar yopilgan, maqsadlarga pul ajratilmoqda va hayot uchun ham yetarli qoladi. Qulay mo‘ljal — 50/20/30 qoidasi.",
+  b_noinc: "Hisobni ko‘rish uchun daromadni kiriting.",
+  learn_title: "Beshta qisqa dars", learn_lead: "Har birida hayotiy misol va harakatlar ro‘yxati bor. Natijangiz brauzerda saqlanadi.",
+  l_min: "daq", l_chk: "ro‘yxat", l_done: "O‘rganildi", l_todo: "Boshlanmagan", l_steps: (a, b) => `Qadamlar: ${a}/${b}`, l_open: "Darsni ochish",
+  l_prog: (a, b) => `${b} tadan ${a} tasi o‘rganildi`,
+  l_read: "daqiqa o‘qish", l_ex: "Hayotiy misol.", l_chk_h: (a, b) => `Harakatlar ro‘yxati (${b} tadan ${a} tasi)`,
+  l_btn_unmark: "Belgini olib tashlash", l_btn_mark: "O‘rganildi deb belgilash", l_btn_close: "Yopish",
+  quiz_title: "Odatlaringizni tekshiring", quiz_lead: "Oltita hayotiy vaziyat. Bu yerda yomon baho yo‘q — faqat tahlil.",
+  q_step: (a, b) => `${a}-vaziyat (${b} tadan)`, q_restart: "Qaytadan boshlash", q_next: "Keyingisi", q_res: "Natijani ko‘rish",
+  q_prof_eyebrow: "Sizning profilingiz", q_score: (a, b) => `Natija: ${b} balldan ${a}`,
+  q_rec: (t, tag, m) => `<b>Nimadan boshlash kerak:</b> «${t}» darsini oching (${tag} · ${m} daq).`,
+  q_go_lesson: "Darsni ochish", q_again: "Qayta topshirish",
+  gloss_title: "Atamalar oddiy tilda", gloss_lead: "Qisqa va murakkab so‘zlarsiz.", gloss_ph: "Qidiruv, masalan: inflyatsiya", gloss_empty: "Hech narsa topilmadi. Boshqa so‘zni sinab ko‘ring.",
+  gloss_count: (a, b) => a === b ? `${b} ta atama` : `${b} tadan ${a} tasi topildi`, gloss_new: "yangi",
+  team_eyebrow: "Loyiha jamoasi", team_title: "Platforma yaratuvchilari",
+  team_lead: "«Shoshmasdan Kapital»ni o‘ylab topgan, chizgan, hisoblagan va yaratgan insonlar.",
+  role_lead_sub: "Boshqaruv va g‘oya", role_lead_desc: "Jamoani muvofiqlashtiradi, darslar tuzilishini o‘ylaydi, matnlarni tahrir qiladi va platforma qanday rivojlanishini belgilaydi.",
+  role_dev_sub: "Dasturlash", role_dev_desc: "Kalkulyatorlar, grafiklar, tarjimalar, interfeys va saytning butun texnik qismi.",
+  role_des_sub: "Dizayn va qulaylik", role_des_desc: "Xotirjam ranglar, shriftlar, bloklar joylashuvi va ortiqcha narsalarsiz toza ko‘rinish.",
+  role_ana_sub: "Moliyaviy model", role_ana_desc: "Murakkab foiz va kredit formulalari, byudjet tuzilmasi, talabalar uchun hayotiy misollar va hisob-kitoblarni tekshirish.",
+  tech_badge: "Texnik yordam", tech_title: "Savollar, xatolar va g‘oyalar",
+  tech_desc: "Hisob-kitobda yoki sayt ishida xato topdingizmi? Yangi dars uchun g‘oya bormi? Telegram orqali yozing.",
+  tech_contact_label: "Bog‘lanish",
+  rv_title: "Platformani baholang", rv_lead: "Baho qo‘ying va fikringizni yozing — sharhlarni barcha tashrif buyuruvchilar ko‘radi.",
+  rv_rate: "Bahoingiz", rv_name: "Ismingiz (ixtiyoriy)", rv_name_ph: "Ismingiz nima?", rv_text: "Izoh", rv_text_ph: "Nima yoqdi, nimani yaxshilash kerak?",
+  rv_send: "Yuborish", rv_sending: "Yuborilmoqda…", rv_more: "Yana ko‘rsatish", rv_guest: "Mehmon",
+  rv_count: n => n ? `${n} ta sharh` : "Hozircha baho yo‘q",
+  rv_empty: "Hozircha sharhlar yo‘q — birinchi bo‘ling!", rv_loading: "Sharhlar yuklanmoqda…", rv_load_err: "Sharhlarni yuklab bo‘lmadi. Internetni tekshirib, sahifani yangilang.",
+  rv_need: "1 dan 5 gacha yulduzcha tanlang.", rv_sent: "Rahmat! Sharhingiz e’lon qilindi.", rv_wait: s => `Keyingi sharhdan oldin ${s} soniya kuting.`,
+  rv_err: "Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
+  rv_demo: "Demo rejim: umumiy ombor hali ulanmagan, shuning uchun sharhlar faqat shu brauzerda saqlanadi. Ulash yo‘riqnomasi README faylida.",
+  footer: "Materiallar o‘quv maqsadida tayyorlangan va investitsiya tavsiyasi emas. Misollardagi kurs va stavkalar shartli."
 }
 };
 
-const tr=k=>I18N[lang][k]||I18N.ru[k]||k;
-function yrWord(y){
-  if(lang==="en")return y===1?tr("yr_1"):tr("yr_5");
-  if(lang==="uz")return tr("yr_1");
-  return (y%10==1&&y!=11)?tr("yr_1"):(y%10>1&&y%10<5&&(y<10||y>20)?tr("yr_2_4"):tr("yr_5"));
+const tr = k => { const d = I18N[lang]; return d[k] !== undefined ? d[k] : (I18N.ru[k] !== undefined ? I18N.ru[k] : k); };
+const LOC = () => lang === "en" ? "en-US" : "ru-RU";
+function ruPl(n, a, b, c) { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
+function yrWord(y) { if (lang === "en") return y === 1 ? "year" : "years"; if (lang === "uz") return "yil"; return ruPl(y, "год", "года", "лет"); }
+const yrStr = y => y + " " + yrWord(y);
+const moStr = m => m + " " + tr("unit_mo");
+
+/* ===== Числа и валюта ===== */
+const nf = (n, d) => Number(n).toLocaleString(LOC(), { maximumFractionDigits: d || 0 });
+function rate() { const v = parseInt(String(store.rate || "").replace(/\D/g, ""), 10); return v > 0 ? v : 12000; }
+function short(v) {
+  const s = tr("unit_sep");
+  if (v >= 1e12) return nf(v / 1e12, 2) + s + tr("unit_trn");
+  if (v >= 1e9) return nf(v / 1e9, 2) + s + tr("unit_bln");
+  if (v >= 1e6) return nf(v / 1e6, 2) + s + tr("unit_mln");
+  return null;
+}
+function fmt(u) {
+  if (!Number.isFinite(u)) return "∞";
+  const sign = u < 0 ? "−" : ""; u = Math.abs(u);
+  if (cur === "USD") { const v = u / rate(); return sign + "$" + (short(v) || nf(v, v < 10 ? 2 : v < 100 ? 1 : 0)); }
+  return sign + (short(u) || nf(u)) + " " + tr("unit_sum");
+}
+function fmtAxis(u) {
+  let v = cur === "USD" ? u / rate() : u; const p = cur === "USD" ? "$" : "", s = tr("unit_sep");
+  if (v >= 1e12) return p + nf(v / 1e12, 1) + s + tr("unit_trn");
+  if (v >= 1e9) return p + nf(v / 1e9, 1) + s + tr("unit_bln");
+  if (v >= 1e6) return p + nf(v / 1e6, 1) + s + tr("unit_mln");
+  if (v >= 1e3) return p + nf(v / 1e3, 0) + s + tr("unit_k");
+  return p + nf(v, v < 10 && v > 0 ? 1 : 0);
+}
+const pctStr = x => nf(x, x < 10 ? 1 : 0);
+const money = t => t.replace(/\[\[(\d+)\]\]/g, (_, n) => "<b>" + esc(fmt(+n)) + "</b>");
+const moneyPlain = t => t.replace(/\[\[(\d+)\]\]/g, (_, n) => fmt(+n));
+
+/* ===== Плавный счётчик чисел (обратная связь) ===== */
+function put(el, to) {
+  if (typeof el === "string") el = $(el);
+  cancelAnimationFrame(el._raf || 0);
+  const from = el._v; el._v = to;
+  if (RM || from === undefined || !Number.isFinite(from) || !Number.isFinite(to) || from === to || document.hidden) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), D = 450;
+  const step = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) el._raf = requestAnimationFrame(step); };
+  el._raf = requestAnimationFrame(step);
 }
 
-/* ===== Форматирование валют и чисел ===== */
-const rate=()=>{
-  const raw=$("rate").value.replace(/\D/g,"");
-  return Math.max(1,+raw||12000);
+/* ===== Тема ===== */
+const THEMES = ["auto", "light", "dark"];
+function isDark() { const t = root.getAttribute("data-theme"); return t === "dark" || (!t && mq("(prefers-color-scheme: dark)")); }
+function applyTheme(t) {
+  const th = THEMES.includes(t) ? t : "auto";
+  if (th === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", th);
+  $$("#theme button").forEach(b => { const on = b.dataset.t === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#10161c" : "#F7F6F2"));
+  segThumb($("theme"));
+}
+function withVT(cls, fn, origin) {
+  if (RM || typeof document.startViewTransition !== "function") { fn(); return; }
+  const add = () => { if (cls) root.classList.add(cls); }, rem = () => { if (cls) root.classList.remove(cls); };
+  add();
+  let vt;
+  try { vt = document.startViewTransition(fn); } catch (e) { rem(); fn(); return; }
+  if (origin) vt.ready.then(() => {
+    const x = origin.x, y = origin.y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: "cubic-bezier(.65,0,.25,1)", pseudoElement: "::view-transition-new(root)" });
+  }).catch(() => {});
+  vt.finished.then(rem, rem);
+}
+function evOrigin(e, el) {
+  if (e && e.clientX) return { x: e.clientX, y: e.clientY };
+  const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+$$("#theme button").forEach(b => b.addEventListener("click", e => {
+  const t = b.dataset.t; if ((store.theme || "auto") === t) return;
+  const before = isDark();
+  store.theme = t; save();
+  const apply = () => applyTheme(t);
+  // круговое «раскрытие» новой темы от точки клика — только если цвет реально меняется
+  const willDark = t === "dark" || (t === "auto" && mq("(prefers-color-scheme: dark)"));
+  if (willDark === before) apply(); else withVT("vt-theme", apply, evOrigin(e, b));
+}));
+if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); const f = () => applyTheme(store.theme || "auto"); if (m.addEventListener) m.addEventListener("change", f); else if (m.addListener) m.addListener(f); }
+
+/* ===== Переключатели-«ползунки» в шапке ===== */
+function segThumb(seg) {
+  if (!seg) return;
+  const th = seg.querySelector(".seg-th"), b = seg.querySelector("button.on");
+  if (!th) return;
+  if (!b || !b.offsetWidth) { th.style.width = "0px"; return; }
+  th.style.width = b.offsetWidth + "px";
+  th.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+const allSegs = () => $$(".seg").forEach(segThumb);
+
+/* ===== Язык ===== */
+function applyLang() {
+  root.lang = lang;
+  document.title = tr("page_title");
+  const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", tr("meta_desc"));
+  $$("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  $$("[data-i18n-ph]").forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+  $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", tr(el.dataset.i18nAria)); });
+  $$("[data-i18n-title]").forEach(el => { const v = tr(el.dataset.i18nTitle); el.title = v; el.setAttribute("aria-label", v); });
+  Object.keys(FIELDS).forEach(k => { const lb = document.querySelector(`label[for="${k}_in"]`); if (lb) $(k).setAttribute("aria-label", lb.textContent); });
+  splitHero();
+  $$("#lang button").forEach(b => { const on = b.dataset.l === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+}
+function splitHero() {
+  const h = $("homeTitle"); h.textContent = "";
+  let i = 0;
+  tr("home_title").split("<br>").forEach((line, li) => {
+    if (li) h.appendChild(document.createElement("br"));
+    // тире «приклеиваем» к предыдущему слову, чтобы оно не уезжало на отдельную строку
+    const words = []; line.split(" ").forEach(w => { if (!w) return; if (/^[—–-]$/.test(w) && words.length) words[words.length - 1] += "\u00A0" + w; else words.push(w); });
+    words.forEach((w, wi) => {
+      const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++);
+      s.textContent = w; h.appendChild(s);
+      if (wi < words.length - 1) h.appendChild(document.createTextNode(" "));
+    });
+  });
+}
+$$("#lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.l === lang) return;
+  withVT("", () => { lang = b.dataset.l; store.lang = lang; save(); applyLang(); renderAll(); });
+}));
+
+/* ===== Поля калькуляторов: ползунок + ввод числа ===== */
+const MONEY_MAX = 1e15;
+const FIELDS = {
+  s: { k: "money", d: 5e6 }, m: { k: "money", d: 1e6 }, y: { k: "yr", d: 10, min: 1, max: 100, int: 1 },
+  r: { k: "pct", d: 14, max: 1000 }, inf: { k: "pct", d: 0, max: 1000 },
+  inc: { k: "money", d: 6e6 }, ess: { k: "money", d: 3.3e6 }, pct: { k: "pct", d: 20, max: 100 },
+  gT: { k: "money", d: 24e6 }, gN: { k: "mo", d: 24, min: 1, max: 1200, int: 1 }, gS: { k: "money", d: 2e6 }, gR: { k: "pct", d: 12, max: 1000 },
+  lS: { k: "money", d: 9e6 }, lR: { k: "pct", d: 24, max: 1000 }, lN: { k: "mo", d: 12, min: 1, max: 1200, int: 1 }
 };
-const nf=n=>Math.round(n).toLocaleString("ru-RU");
-function fmt(u){
-  if(cur==="USD"){const v=u/rate();return "$"+(v>=100?nf(v):v.toLocaleString("ru-RU",{maximumFractionDigits:1}))}
-  if(u>=1e9)return (u/1e9).toLocaleString("ru-RU",{maximumFractionDigits:2})+" "+tr("unit_bln");
-  if(u>=1e6)return (u/1e6).toLocaleString("ru-RU",{maximumFractionDigits:2})+" "+tr("unit_mln");
-  return nf(u)+" "+tr("unit_sum");
-}
-const money=t=>t.replace(/\[\[(\d+)\]\]/g,(_,n)=>"<b>"+fmt(+n)+"</b>");
+const clampF = (f, x) => { x = Math.min(Math.max(x, f.min || 0), f.max || MONEY_MAX); return f.int ? Math.round(x) : x; };
+const V = {};
+Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; V[k] = typeof sv === "number" && Number.isFinite(sv) ? clampF(FIELDS[k], sv) : FIELDS[k].d; });
 
-/* ===== Тема оформления ===== */
-function applyTheme(t){
-  const theme=["auto","light","dark"].includes(t)?t:"auto";
-  if(theme==="auto")document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.dataset.theme=theme;
-  document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===theme));
+function parseNum(str) {
+  let s = String(str).replace(/[\s  '_]/g, "").replace(/[^\d.,]/g, "");
+  if (lang === "en") s = s.replace(/,/g, "");
+  else {
+    const c = (s.match(/,/g) || []).length, d = (s.match(/\./g) || []).length;
+    if (c && d) { const last = Math.max(s.lastIndexOf(","), s.lastIndexOf(".")); s = s.slice(0, last).replace(/[.,]/g, "") + "." + s.slice(last + 1); }
+    else if (c > 1 || d > 1) s = s.replace(/[.,]/g, "");
+    else s = s.replace(",", ".");
+  }
+  if (!/\d/.test(s)) return NaN;
+  return parseFloat(s);
 }
-document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{
-  store.theme=b.dataset.t;save();applyTheme(store.theme);
+const isMoney = k => FIELDS[k].k === "money";
+const toDisp = k => isMoney(k) && cur === "USD" ? V[k] / rate() : V[k];
+const fromDisp = (k, x) => isMoney(k) && cur === "USD" ? x * rate() : x;
+const fracFor = k => FIELDS[k].int ? 0 : isMoney(k) ? (cur === "USD" ? 2 : 0) : 2;
+function setIn(k, force) { const el = $(k + "_in"); if (!force && document.activeElement === el) return; el.value = nf(toDisp(k), fracFor(k)); }
+function setUnit(k) {
+  const f = FIELDS[k], u = $(k + "_u");
+  u.textContent = f.k === "money" ? (cur === "USD" ? "$" : tr("unit_sum")) : f.k === "pct" ? "%" : f.k === "yr" ? yrWord(V[k]) : tr("unit_mo");
+}
+function paintRange(r) { const mn = +r.min, mx = +r.max, v = Math.min(Math.max(+r.value, mn), mx); r.style.setProperty("--p", (mx > mn ? (v - mn) / (mx - mn) * 100 : 0) + "%"); }
+function setRange(k) { const r = $(k); r.value = V[k]; paintRange(r); }
+function refreshFields() { Object.keys(FIELDS).forEach(k => { setIn(k); setUnit(k); setRange(k); }); }
+
+const GROUPS = { s: [calc1], m: [calc1], y: [calc1], r: [calc1], inf: [calc1], inc: [calc2, calcGoal, calcLoan], ess: [calc2], pct: [calc2],
+  gT: [calcGoal], gN: [calcGoal], gS: [calcGoal], gR: [calcGoal], lS: [calcLoan], lR: [calcLoan], lN: [calcLoan] };
+const pending = new Set(); let pendRaf = 0;
+function changed(k) {
+  GROUPS[k].forEach(f => pending.add(f));
+  store.v = Object.assign({}, V); save();
+  if (!pendRaf) pendRaf = requestAnimationFrame(() => { pendRaf = 0; pending.forEach(f => f()); pending.clear(); });
+}
+function bindFields() {
+  Object.keys(FIELDS).forEach(k => {
+    const f = FIELDS[k], r = $(k), inp = $(k + "_in"), box = inp.parentNode;
+    r.addEventListener("input", () => { V[k] = clampF(f, +r.value); paintRange(r); setIn(k, true); setUnit(k); changed(k); });
+    inp.addEventListener("input", () => {
+      const x = parseNum(inp.value);
+      if (Number.isNaN(x)) { box.classList.add("bad"); return; }
+      box.classList.remove("bad");
+      const raw = fromDisp(k, x), nv = clampF(f, raw);
+      if (nv !== raw && !box.classList.contains("lim")) { box.classList.add("lim"); setTimeout(() => box.classList.remove("lim"), 420); }
+      V[k] = nv; setRange(k); setUnit(k); changed(k);
+    });
+    inp.addEventListener("blur", () => { box.classList.remove("bad"); setIn(k, true); });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); inp.blur(); return; }
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault(); const st = +r.step || 1;
+        V[k] = clampF(f, V[k] + (e.key === "ArrowUp" ? st : -st)); setRange(k); setIn(k, true); setUnit(k); changed(k);
+      }
+    });
+    box.addEventListener("click", e => { if (e.target !== inp) inp.focus(); });
+  });
+  const rt = $("rate");
+  rt.value = rate();
+  rt.addEventListener("input", () => {
+    const d = rt.value.replace(/\D/g, "").slice(0, 9);
+    if (rt.value !== d) rt.value = d;
+    store.rate = d; save();
+    if (cur === "USD") renderMoney();
+  });
+  rt.addEventListener("blur", () => { rt.value = rate(); });
+}
+
+/* ===== Калькулятор сложного процента ===== */
+let lastPts = [], selIdx = -1;
+function setChartTip(i) {
+  const p = lastPts[i]; if (!p) return;
+  $("chartTip").innerHTML = tr("chart_tip")(esc(yrStr(i + 1)), esc(fmt(p.tot)), esc(fmt(p.own)), esc(fmt(p.tot - p.own)));
+}
+function calc1() {
+  const s = V.s, m = V.m, y = V.y, r = V.r / 100 / 12, inf = V.inf / 100;
+  let b = s; const pts = [];
+  for (let i = 1; i <= y * 12; i++) { b = b * (1 + r) + m; if (i % 12 === 0) pts.push({ own: s + m * i, tot: b }); }
+  lastPts = pts;
+  const L = pts[pts.length - 1], huge = !Number.isFinite(L.tot);
+  put("oT", L.tot); put("oO", L.own); put("oI", L.tot - L.own);
+  const rb = $("oReal");
+  if (inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(L.tot / Math.pow(1 + inf, y)))); }
+  else rb.hidden = true;
+  drawChart(pts, huge);
+}
+function drawChart(pts, huge) {
+  const svg = $("chart");
+  if (huge) { svg.innerHTML = ""; $("chartTip").textContent = tr("c1_huge"); return; }
+  const cw = Math.round(svg.getBoundingClientRect().width) || 640, W = Math.max(280, Math.min(720, cw)), H = W < 480 ? 210 : 250;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const px = W < 480 ? 54 : 62, pb = 26, pt = 14, L = pts[pts.length - 1], max = Math.max(L.tot, L.own, 1), n = pts.length, bw = (W - px - 8) / n, ch = H - pb - pt;
+  let g = "";
+  for (let k = 0; k <= 3; k++) { const yy = pt + ch * (1 - k / 3); g += `<line class="grid-l" x1="${px}" x2="${W - 4}" y1="${yy}" y2="${yy}"/><text x="${px - 8}" y="${yy + 4}" text-anchor="end">${esc(fmtAxis(max * k / 3))}</text>`; }
+  const every = n <= (W < 480 ? 10 : 15) ? 1 : n <= 40 ? 5 : 10;
+  pts.forEach((p, i) => {
+    const own = Math.max(0, p.own), intr = Math.max(0, p.tot - p.own);
+    const h1 = ch * own / max, h2 = ch * intr / max, x = px + i * bw + bw * .12, w = Math.max(1, bw * .76), yb = H - pb;
+    g += `<g class="bar-col" data-idx="${i}" style="--i:${i}"><g class="bb"><rect x="${x.toFixed(2)}" y="${(yb - h1).toFixed(2)}" width="${w.toFixed(2)}" height="${h1.toFixed(2)}" fill="var(--em)" rx="2"/><rect x="${x.toFixed(2)}" y="${(yb - h1 - h2).toFixed(2)}" width="${w.toFixed(2)}" height="${h2.toFixed(2)}" fill="var(--am)" rx="2"/></g><rect x="${(px + i * bw).toFixed(2)}" y="${pt}" width="${bw.toFixed(2)}" height="${ch}" fill="transparent"/></g>`;
+    if (i === 0 || (i + 1) % every === 0) g += `<text x="${(x + w / 2).toFixed(2)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`;
+  });
+  svg.innerHTML = g;
+  if (selIdx >= n) selIdx = -1;
+  markBar(selIdx);
+}
+function markBar(i) {
+  const svg = $("chart");
+  $$(".bar-col.act", svg).forEach(e => e.classList.remove("act"));
+  svg.classList.toggle("sel", i >= 0);
+  if (i >= 0) { const el = svg.querySelector(`.bar-col[data-idx="${i}"]`); if (el) el.classList.add("act"); }
+  setChartTip(i >= 0 ? i : lastPts.length - 1);
+}
+(function bindChart() {
+  const svg = $("chart");
+  const idxOf = e => { const g = e.target.closest && e.target.closest(".bar-col"); return g ? +g.dataset.idx : -1; };
+  svg.addEventListener("mouseover", e => { const i = idxOf(e); if (i >= 0) setChartTip(i); });
+  svg.addEventListener("mouseleave", () => markBar(selIdx));
+  svg.addEventListener("click", e => { const i = idxOf(e); if (i >= 0) { selIdx = selIdx === i ? -1 : i; markBar(selIdx); } });
+  svg.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault(); const n = lastPts.length; let i = selIdx < 0 ? n - 1 : selIdx;
+    i = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.min(n - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1)));
+    selIdx = i; markBar(i);
+  });
+})();
+function growChart() { const c = $("chart"); if (RM) return; c.classList.add("grow"); setTimeout(() => c.classList.remove("grow"), 1600); }
+
+/* ===== Бюджет ===== */
+function calc2() {
+  const inc = V.inc, ess = V.ess, p = V.pct / 100, goal = inc * p, free = inc - ess - goal;
+  put("bE", ess); put("bG", goal); put("bF", Math.max(free, 0));
+  const sh = x => inc > 0 ? Math.max(0, Math.min(100, x / inc * 100)) + "%" : "0%";
+  $("a1").style.width = sh(ess); $("a2").style.width = sh(Math.min(goal, Math.max(inc - ess, 0))); $("a3").style.width = sh(Math.max(free, 0));
+  [3, 6].forEach(k => { const t = ess * k; put("c" + k, t); $("t" + k).textContent = goal > 0 ? tr("save_in")(Math.ceil(t / goal)) : tr("save_need"); });
+  const n = $("bn"), cls = inc <= 0 ? "" : free < 0 ? "warn" : ess / inc > .6 ? "" : free / inc < .15 ? "" : "ok";
+  const txt = inc <= 0 ? tr("b_noinc") : free < 0 ? tr("b_warn") : ess / inc > .6 ? tr("b_high") : free / inc < .15 ? tr("b_low_free") : tr("b_good");
+  setNote(n, txt, cls, false);
+}
+function setNote(el, content, cls, html) {
+  const key = cls + "|" + content;
+  if (el._k === key) return;
+  const restart = el._k !== undefined && el._k.split("|")[0] !== cls;
+  el._k = key; el.className = "note" + (cls ? " " + cls : "");
+  if (html) el.innerHTML = content; else el.textContent = content;
+  if (restart && !RM) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+}
+
+/* ===== Цель ===== */
+function calcGoal() {
+  const T = V.gT, n = V.gN, P = V.gS, i = V.gR / 100 / 12, g = i > 0 ? Math.pow(1 + i, n) : 1, fvP = P * g;
+  let pmt = 0;
+  if (fvP < T) pmt = i > 0 ? (T - fvP) * i / (g - 1) : (T - P) / n;
+  if (!Number.isFinite(pmt)) pmt = 0;
+  const own = P + pmt * n, fin = pmt > 0 ? T : fvP;
+  put("gP", pmt); put("gO", own); put("gI", Math.max(0, fin - own));
+  if (pmt <= 0) setNote($("gNote"), tr("goal_done"), "ok", false);
+  else {
+    let t = tr("goal_msg")(esc(fmt(pmt)), esc(moStr(n)), esc(fmt(T)));
+    if (V.inc > 0) t += tr("goal_share")(esc(pctStr(pmt / V.inc * 100)));
+    setNote($("gNote"), t, pmt / Math.max(V.inc, 1) > .5 && V.inc > 0 ? "warn" : "", true);
+  }
+}
+
+/* ===== Кредит ===== */
+function calcLoan() {
+  const S = V.lS, n = V.lN, i = V.lR / 100 / 12;
+  let A = i > 0 ? S * i / (1 - Math.pow(1 + i, -n)) : S / n;
+  if (!Number.isFinite(A)) A = 0;
+  const total = A * n, over = Math.max(0, total - S);
+  put("lP", A); put("lO", over); put("lT", total);
+  const bar = $("lBar");
+  if (V.inc > 0 && S > 0) {
+    const p = A / V.inc * 100, lvl = p <= 20 ? "" : p <= 30 ? "mid" : "bad";
+    bar.style.width = Math.min(100, p / 50 * 100) + "%"; bar.className = lvl;
+    let t = tr("loan_load")(esc(pctStr(p))) + (lvl === "" ? tr("loan_ok") : lvl === "mid" ? tr("loan_mid") : tr("loan_bad"));
+    if (V.lR === 0) t += tr("loan_zero");
+    setNote($("lNote"), t, lvl === "bad" ? "warn" : lvl === "" ? "ok" : "", true);
+  } else {
+    bar.style.width = "0%"; bar.className = "";
+    setNote($("lNote"), tr("loan_noinc"), "", false);
+  }
+}
+
+/* Вкладки «Цель / Кредит» */
+function setTab(t) {
+  const goal = t !== "loan";
+  $("pGoal").hidden = !goal; $("pLoan").hidden = goal;
+  $$("#c3tabs button").forEach(b => { const on = (b.dataset.tab === "goal") === goal; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+  store.tab = goal ? "goal" : "loan"; save();
+  segThumb($("c3tabs"));
+}
+$$("#c3tabs button").forEach(b => {
+  b.addEventListener("click", () => setTab(b.dataset.tab));
+  b.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); const t = b.dataset.tab === "goal" ? "loan" : "goal"; setTab(t); $(t === "goal" ? "tabGoal" : "tabLoan").focus(); } });
 });
-applyTheme(store.theme||"auto");
 
-/* ===== Переключение языка ===== */
-function updateUnits(){
-  document.querySelectorAll("[data-unit='money']").forEach(el=>{
-    el.textContent=cur==="USD"?"USD":tr("unit_sum");
-  });
-  const yVal=Math.max(1,parseInt($("nY").value.replace(/\D/g,""),10)||1);
-  $("uY").textContent=yrWord(yVal);
+/* ===== Уроки ===== */
+const L_ICONS = ["i-wallet", "i-shield", "i-card", "i-growth", "i-brain"];
+const LESSONS = {
+ru: [
+{ t: "Первая зарплата и бюджет без стресса", tag: "Бюджет", min: 6,
+  intro: "С первой зарплатой легко ошибиться: можно потратить всё за две недели или начать жёстко экономить и быстро устать. Лучший вариант — простое правило распределения.",
+  ex: "Дилноза, 22 года, младший аналитик, получает на руки [[6000000]]. Она делит доход по правилу «50/20/30»: [[3000000]] — на обязательное (аренда комнаты, еда, проезд), [[1200000]] — на подушку и цели, [[1800000]] — на жизнь без чувства вины. Через три месяца у неё уже есть первый запас.",
+  ch: ["В день зарплаты сразу переводите долю на цели на отдельный счёт", "Запишите 5–7 обязательных платежей — только их, без мелочей", "Оставьте «карманные» деньги, за которые не нужно отчитываться", "Раз в неделю тратьте 5 минут, чтобы сверить траты с планом"] },
+{ t: "Подушка безопасности: сколько нужно и где хранить", tag: "Накопления", min: 7,
+  intro: "Подушка — это не инвестиция, а страховка. Она должна быть под рукой и не терять в цене слишком быстро. Её размер считают от обязательных расходов, а не от дохода.",
+  ex: "Жасур, 24 года, тратит на обязательное [[3500000]] в месяц. Подушка на 3 месяца — [[10500000]], на 6 месяцев — [[21000000]]. Он хранит деньги на вкладе, который можно пополнять и снимать без потери процентов: доход чуть ниже, зато деньги доступны в тот же день.",
+  ch: ["Посчитайте обязательные расходы за месяц и умножьте на 3", "Откройте отдельный счёт, не связанный с повседневной картой", "Выберите вклад или счёт, с которого деньги можно снять за 1–2 дня", "Сначала соберите подушку и только потом инвестируйте", "Если вы студент без дохода — начните с запаса на один месяц"] },
+{ t: "Кредиты, рассрочки и ловушка «купи сейчас — плати потом»", tag: "Долги", min: 7,
+  intro: "Рассрочка «без переплат» кажется удобной, но незаметно забирает будущий доход. Главное — долговая нагрузка: какая часть дохода уходит на платежи по долгам. До 30% считается допустимым, до 15–20% — комфортным. Платёж можно посчитать в калькуляторе «Цель и кредит».",
+  ex: "Мадина, 21 год, студентка, купила смартфон за [[9000000]] в рассрочку на 12 месяцев — по [[750000]] в месяц. Потом добавила наушники и ноутбук. При доходе [[4000000]] платежи выросли до [[1900000]] в месяц — почти половина дохода. Теперь ей нечем пополнять подушку.",
+  ch: ["Складывайте все ежемесячные платежи, а не только крупные", "Следите, чтобы платежи по долгам были не больше 30% дохода", "Смотрите на итоговую стоимость и штрафы за просрочку", "Спросите себя: купил(а) бы я это, если бы платил(а) всю сумму сразу?", "Не берите новую рассрочку, пока не закрыли прошлую"] },
+{ t: "Инвестиции и инфляция простыми словами", tag: "Инвестиции", min: 8,
+  intro: "Инфляция — это рост цен: со временем на те же деньги можно купить меньше. Если сбережения просто лежат, они тихо теряют ценность. Инвестиции помогают с этим бороться, но доход по ним не гарантирован — всегда есть риск.",
+  ex: "Камола откладывает [[1000000]] в месяц. Если цены растут на 8% в год, а деньги лежат без дохода, через 5 лет на них можно купить заметно меньше. Поэтому она делит деньги: подушка лежит на вкладе, а долгосрочные накопления — в разных инструментах, а не в одной «модной» идее.",
+  ch: ["Сначала подушка, потом инвестиции", "Не вкладывайте деньги, которые понадобятся в ближайшие 2–3 года", "Распределяйте деньги между разными активами, а не вкладывайте всё в один", "Не верьте обещаниям вроде «гарантированно +50% в месяц»", "Регулярно вкладывать понемногу лучше, чем пытаться угадать удачный момент"] },
+{ t: "Психология трат: импульсивные покупки и соцсети", tag: "Привычки", min: 6,
+  intro: "Импульсивные покупки — это не слабый характер, а результат продуманных уловок: скидки с таймером, «осталось 2 штуки», красивые блогеры. Проще убрать то, что подталкивает к покупке, чем бороться с собой.",
+  ex: "Тимур, 25 лет, заметил, что тратит [[1500000]] в месяц на доставку еды и маркетплейсы — обычно после вечернего листания ленты. Он удалил приложения с телефона и ввёл правило 48 часов: товар двое суток лежит в корзине. За это время две трети желаний просто прошли.",
+  ch: ["Отпишитесь от рассылок и блогеров, после которых хочется что-то купить", "Введите паузу: 48 часов перед покупкой дороже выбранной суммы", "Удалите сохранённые карты из маркетплейсов", "Выделите небольшой бюджет на приятные мелочи — тогда срывов меньше", "Разбирайте покупки спокойно, не ругая себя"] }
+],
+en: [
+{ t: "First Paycheck & Stress-Free Budgeting", tag: "Budget", min: 6,
+  intro: "It's easy to slip with your first paycheck: you can spend it all in two weeks, or start saving so hard that you burn out. The best option is a simple split rule.",
+  ex: "Dilnoza, 22, a junior analyst, takes home [[6000000]]. She splits it 50/20/30: [[3000000]] for essentials (room rent, food, transport), [[1200000]] for her cushion and goals, and [[1800000]] for guilt-free living. Three months later she already has her first reserve.",
+  ch: ["On payday, move your goals share to a separate account right away", "List 5–7 essential bills — only those, skip small things", "Keep some pocket money you don't have to track", "Once a week, spend 5 minutes comparing spending with your plan"] },
+{ t: "Emergency Fund: How Much and Where to Keep It", tag: "Savings", min: 7,
+  intro: "An emergency fund is insurance, not an investment. It should be easy to reach and not lose value too fast. Its size is based on essential costs, not on income.",
+  ex: "Jasur, 24, spends [[3500000]] a month on essentials. A 3-month cushion is [[10500000]], a 6-month one is [[21000000]]. He keeps it in a deposit he can top up and withdraw from without losing interest: a slightly lower return, but the money is available the same day.",
+  ch: ["Add up a month of essential costs and multiply by 3", "Open a separate account not linked to your everyday card", "Choose a deposit or account you can withdraw from in 1–2 days", "Build the cushion first, then invest", "If you're a student without income, start with one month of costs"] },
+{ t: "Loans, Installments & the “Buy Now, Pay Later” Trap", tag: "Debt", min: 7,
+  intro: "A “0% interest” installment plan feels easy, but it quietly takes away future income. What matters is your debt load — the share of income that goes to debt payments. Up to 30% is acceptable, up to 15–20% is comfortable. You can work out the payment in the Goal & Loan calculator.",
+  ex: "Madina, 21, a student, bought a phone for [[9000000]] on a 12-month plan — [[750000]] a month. Then she added headphones and a laptop. On a [[4000000]] income, her payments grew to [[1900000]] a month — almost half. Now she has nothing left for her cushion.",
+  ch: ["Add up all monthly payments, not just the big ones", "Keep debt payments at no more than 30% of your income", "Check the total price and late-payment fees", "Ask yourself: would I buy this if I had to pay the full price now?", "Don't take a new installment plan until the last one is paid off"] },
+{ t: "Investing & Inflation in Plain Words", tag: "Investing", min: 8,
+  intro: "Inflation means rising prices: over time the same money buys less. Savings that just sit there slowly lose value. Investing helps fight this, but returns are not guaranteed — there is always risk.",
+  ex: "Kamola saves [[1000000]] a month. If prices rise 8% a year and her money earns nothing, after 5 years it buys noticeably less. So she splits it: her cushion stays in a deposit, and long-term savings go into different assets, not one “trendy” idea.",
+  ch: ["Cushion first, investing second", "Don't invest money you'll need in the next 2–3 years", "Spread your money across different assets instead of putting it all in one", "Don't trust promises like “guaranteed +50% a month”", "Investing small amounts regularly beats trying to guess the perfect moment"] },
+{ t: "Spending Psychology: Impulse Buys & Social Media", tag: "Habits", min: 6,
+  intro: "Impulse buying isn't a weak character — it's the result of clever tricks: countdown timers, “only 2 left”, attractive influencers. It's easier to remove what pushes you to buy than to fight yourself.",
+  ex: "Timur, 25, noticed he spent [[1500000]] a month on food delivery and online shops — usually after scrolling his feed at night. He deleted the apps and set a 48-hour rule: an item stays in the cart for two days. In that time, two thirds of his urges simply passed.",
+  ch: ["Unsubscribe from emails and influencers that make you want to buy", "Pause for 48 hours before any purchase above a set amount", "Remove saved cards from online shops", "Set a small budget for little treats — you'll slip less often", "Review your purchases calmly, without blaming yourself"] }
+],
+uz: [
+{ t: "Birinchi maosh va stresssiz byudjet", tag: "Byudjet", min: 6,
+  intro: "Birinchi maosh bilan xato qilish oson: hammasini ikki haftada sarflab qo‘yish yoki qattiq tejab, tez charchab qolish mumkin. Eng yaxshi yo‘l — pulni taqsimlashning oddiy qoidasi.",
+  ex: "22 yoshli kichik tahlilchi Dilnoza qo‘liga [[6000000]] oladi. U daromadni «50/20/30» qoidasi bo‘yicha bo‘ladi: [[3000000]] — majburiy xarajatlarga (xona ijarasi, ovqat, yo‘l), [[1200000]] — yostiqcha va maqsadlarga, [[1800000]] — o‘zini ayblamasdan yashashga. Uch oydan keyin unda ilk zaxira paydo bo‘ldi.",
+  ch: ["Maosh tushgan kuni maqsadlar ulushini darhol alohida hisobga o‘tkazing", "Faqat 5–7 ta majburiy to‘lovni yozing — mayda xarajatlarsiz", "Hisobot berish shart bo‘lmagan «cho‘ntak puli» qoldiring", "Haftada bir marta 5 daqiqa ajratib, xarajatlarni reja bilan solishtiring"] },
+{ t: "Xavfsizlik yostiqchasi: qancha kerak va qayerda saqlash", tag: "Jamg‘arma", min: 7,
+  intro: "Yostiqcha — investitsiya emas, sug‘urta. U doim qo‘l ostida bo‘lishi va tez qadrsizlanmasligi kerak. Uning miqdori daromaddan emas, majburiy xarajatlardan hisoblanadi.",
+  ex: "24 yoshli Jasur har oy majburiy xarajatlarga [[3500000]] sarflaydi. 3 oylik yostiqcha — [[10500000]], 6 oylik — [[21000000]]. U pulni foizini yo‘qotmasdan to‘ldirish va yechib olish mumkin bo‘lgan omonatda saqlaydi: daromadi biroz past, lekin pul o‘sha kuniyoq qo‘lida bo‘ladi.",
+  ch: ["Bir oylik majburiy xarajatlarni hisoblang va 3 ga ko‘paytiring", "Kundalik kartaga bog‘lanmagan alohida hisob oching", "Pulni 1–2 kunda yechib olish mumkin bo‘lgan omonat yoki hisobni tanlang", "Avval yostiqchani yig‘ing, keyin investitsiya qiling", "Daromadsiz talaba bo‘lsangiz — bir oylik zaxiradan boshlang"] },
+{ t: "Kreditlar, muddatli to‘lovlar va «hozir ol — keyin to‘la» tuzog‘i", tag: "Qarzlar", min: 7,
+  intro: "«Ortiqcha to‘lovsiz» muddatli to‘lov qulay ko‘rinadi, lekin kelajakdagi daromadni sezdirmay olib qo‘yadi. Eng muhimi — qarz yuki: daromadning qancha qismi qarz to‘lovlariga ketishi. 30% gacha — maqbul, 15–20% gacha — qulay. To‘lovni «Maqsad va kredit» kalkulyatorida hisoblash mumkin.",
+  ex: "21 yoshli talaba Madina narxi [[9000000]] bo‘lgan smartfonni 12 oyga muddatli to‘lovga oldi — oyiga [[750000]] dan. Keyin quloqchin va noutbuk ham qo‘shildi. [[4000000]] daromadda oylik to‘lovlar [[1900000]] ga yetdi — deyarli yarmi. Endi yostiqchaga pul qolmayapti.",
+  ch: ["Faqat kattalarini emas, barcha oylik to‘lovlarni qo‘shib hisoblang", "Qarz to‘lovlari daromadning 30% idan oshmasin", "Yakuniy narx va kechiktirish jarimalarini tekshiring", "O‘zingizdan so‘rang: butun summani hozir to‘lashim kerak bo‘lsa, buni olarmidim?", "Avvalgisini yopmaguncha yangi muddatli to‘lov olmang"] },
+{ t: "Investitsiya va inflyatsiya oddiy tilda", tag: "Investitsiya", min: 8,
+  intro: "Inflyatsiya — narxlarning o‘sishi: vaqt o‘tib, o‘sha pulga kamroq narsa olish mumkin bo‘ladi. Jamg‘arma shunchaki yotsa, asta-sekin qadrsizlanadi. Investitsiya bunga qarshi yordam beradi, lekin daromad kafolatlanmagan — doim xavf bor.",
+  ex: "Kamola har oy [[1000000]] jamg‘aradi. Agar narxlar yiliga 8% oshsa-yu, pul daromadsiz yotsa, 5 yildan keyin unga ancha kam narsa olish mumkin bo‘ladi. Shuning uchun u pulni bo‘ladi: yostiqcha omonatda, uzoq muddatli jamg‘arma esa bitta «moda» g‘oyada emas, turli vositalarda.",
+  ch: ["Avval yostiqcha, keyin investitsiya", "Yaqin 2–3 yilda kerak bo‘ladigan pulni investitsiya qilmang", "Hamma pulni bitta aktivga emas, turli aktivlarga taqsimlang", "«Oyiga kafolatlangan +50%» kabi va’dalarga ishonmang", "Muntazam ravishda oz-ozdan qo‘yish qulay paytni topishga urinishdan yaxshiroq"] },
+{ t: "Xarajatlar psixologiyasi: o‘ylamay qilingan xaridlar va ijtimoiy tarmoqlar", tag: "Odatlar", min: 6,
+  intro: "O‘ylamay qilingan xaridlar — zaif iroda emas, puxta o‘ylangan hiylalar natijasi: taymerli chegirmalar, «2 dona qoldi», chiroyli blogerlar. O‘zingiz bilan kurashgandan ko‘ra, xaridga undaydigan narsalarni olib tashlash osonroq.",
+  ex: "25 yoshli Temur kechqurun lentani varaqlagandan keyin ovqat yetkazib berish va marketpleyslarga oyiga [[1500000]] sarflayotganini payqadi. U ilovalarni telefondan o‘chirdi va 48 soat qoidasini joriy qildi: tovar ikki kun savatda turadi. Shu vaqt ichida istaklarning uchdan ikki qismi o‘z-o‘zidan o‘tib ketdi.",
+  ch: ["Xarid qilishga undaydigan reklama va blogerlardan obunani bekor qiling", "Belgilangan summadan qimmat xarid oldidan 48 soat kuting", "Marketpleyslarda saqlangan kartalarni o‘chiring", "Yoqimli mayda xaridlar uchun kichik byudjet ajrating — shunda reja kamroq buziladi", "Xaridlarni o‘zingizni ayblamasdan, xotirjam tahlil qiling"] }
+]
+};
+
+function chkArr(i) { return Array.isArray(store["c" + i]) ? store["c" + i] : []; }
+function chkDone(i) { const a = chkArr(i); return LESSONS[lang][i].ch.filter((_, j) => a[j]).length; }
+function excerpt(t, n) { if (t.length <= n) return t; const c = t.slice(0, n), sp = c.lastIndexOf(" "); return c.slice(0, sp > 60 ? sp : n).replace(/[,.;:—–\s]+$/, "") + "…"; }
+function lessons() {
+  const list = LESSONS[lang];
+  $("lessons").innerHTML = list.map((l, i) => {
+    const done = !!store["l" + i], cD = chkDone(i), cT = l.ch.length;
+    const badge = done ? `<svg class="ic"><use href="#i-check"/></svg>${esc(tr("l_done"))}` : esc(cD > 0 ? tr("l_steps")(cD, cT) : tr("l_todo"));
+    return `<div class="card lesson" tabindex="0" role="button" data-i="${i}"><div class="meta"><span class="l-ic"><svg class="ic"><use href="#${L_ICONS[i]}"/></svg>${esc(l.tag)} · ${l.min} ${esc(tr("l_min"))}</span><span class="chip ${done ? "" : "no"}">${badge}</span></div><h3>${esc(l.t)}</h3><p class="hint big">${esc(excerpt(l.intro, 115))}</p><span class="go">${esc(tr("l_open"))}<svg class="ic"><use href="#i-down"/></svg></span></div>`;
+  }).join("");
+  $$("#lessons .lesson").forEach(c => { const f = () => openL(+c.dataset.i); c.addEventListener("click", f); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); });
+  const d = list.filter((_, i) => store["l" + i]).length;
+  $("pb").style.width = d / list.length * 100 + "%";
+  $("pbT").textContent = tr("l_prog")(d, list.length);
 }
-function applyLang(){
-  document.documentElement.lang=lang;
-  document.title=tr("page_title");
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    el.textContent=tr(el.dataset.i18n);
-  });
-  $("homeTitle").innerHTML=tr("home_title");
-  $("gs").placeholder=tr("gloss_ph");
-  $("revName").placeholder=tr("rev_name_ph");
-  $("revText").placeholder=tr("rev_text_ph");
-  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
-  updateUnits();
+
+/* Окно урока */
+const dlg = $("dlg");
+let openIdx = -1;
+function showDlg() {
+  if (dlg.open) return;
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  root.classList.add("modal-open");
 }
-document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{
-  lang=b.dataset.l;store.lang=lang;save();
-  applyLang();renderAll();quiz();renderReviews();
-});
+function closeDlg() {
+  if (!dlg.open) return;
+  const done = () => { dlg.classList.remove("closing"); if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); root.classList.remove("modal-open"); openIdx = -1; };
+  if (RM) { done(); return; }
+  dlg.classList.add("closing"); setTimeout(done, 210);
+}
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeDlg(); });
+dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+dlg.addEventListener("close", () => { root.classList.remove("modal-open"); openIdx = -1; });
 
-/* ===== Навигация с живым переходом и пролистыванием всей цепочки разделов ===== */
-const views=["home","calc","learn","quiz","gloss","reviews","team"];
-let currentView="home";
-let isTransitioning=false;
-
-function triggerCurtain(){
-  const c=$("viewCurtain");
-  c.classList.remove("flash");
-  void c.offsetWidth;
-  c.classList.add("flash");
+function openL(i) {
+  openIdx = i;
+  const l = LESSONS[lang][i], d = !!store["l" + i], chk = chkArr(i);
+  $("dbody").innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button><div class="hint">${esc(l.tag)} · ${l.min} ${esc(tr("l_read"))}</div><h2>${esc(l.t)}</h2><p>${money(esc(l.intro))}</p><div class="ex"><b>${esc(tr("l_ex"))}</b> ${money(esc(l.ex))}</div><h3 id="chkH">${esc(tr("l_chk_h")(chkDone(i), l.ch.length))}</h3><div class="checklist">${l.ch.map((c, j) => `<label class="chk-item ${chk[j] ? "done" : ""}"><input type="checkbox" data-ci="${j}" ${chk[j] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}</div><div class="row" style="margin:20px 0 0"><button type="button" class="btn" id="ldone"><svg class="ic"><use href="#i-check"/></svg><span>${esc(d ? tr("l_btn_unmark") : tr("l_btn_mark"))}</span></button><button type="button" class="btn ghost" id="lcl">${esc(tr("l_btn_close"))}</button></div>`;
+  $$("#dbody input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
+    const a = chkArr(i).slice(); a[+cb.dataset.ci] = cb.checked; store["c" + i] = a;
+    cb.parentNode.classList.toggle("done", cb.checked);
+    const cD = chkDone(i);
+    $("chkH").textContent = tr("l_chk_h")(cD, l.ch.length);
+    if (cD === l.ch.length && !store["l" + i]) { store["l" + i] = true; $("ldone").lastChild.textContent = tr("l_btn_unmark"); celebrate($("ldone")); }
+    save(); lessons();
+  }));
+  $("ldone").addEventListener("click", () => { store["l" + i] = !store["l" + i]; save(); lessons(); $("ldone").lastChild.textContent = store["l" + i] ? tr("l_btn_unmark") : tr("l_btn_mark"); if (store["l" + i]) celebrate($("ldone")); });
+  $("lcl").addEventListener("click", closeDlg);
+  $("dx").addEventListener("click", closeDlg);
+  showDlg();
+}
+function celebrate(el) {
+  if (RM || !el.animate) return;
+  el.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], { duration: 450, easing: "cubic-bezier(.34,1.56,.64,1)" });
+  const r = el.getBoundingClientRect(), box = dlg.getBoundingClientRect();
+  for (let k = 0; k < 14; k++) {
+    const s = document.createElement("span"), a = Math.PI * 2 * k / 14, dist = 40 + Math.random() * 40;
+    s.style.cssText = `position:absolute;left:${r.left + r.width / 2 - box.left}px;top:${r.top + r.height / 2 - box.top}px;width:7px;height:7px;border-radius:2px;pointer-events:none;background:${k % 2 ? "var(--am)" : "var(--em)"};z-index:5`;
+    dlg.appendChild(s);
+    s.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist}px) rotate(${180 + k * 20}deg) scale(.4)`, opacity: 0 }], { duration: 750, easing: "cubic-bezier(.2,.7,.2,1)" }).onfinish = () => s.remove();
+  }
 }
 
-function show(smoothTransition=true){
-  const h=location.hash.slice(1);
-  const next=views.includes(h)?h:"home";
-  document.querySelectorAll("#nav button").forEach(b=>{
-    const on=b.dataset.v===next;
-    b.classList.toggle("on",on);
-    if(on)b.setAttribute("aria-current","page");
-    else b.removeAttribute("aria-current");
-  });
-  if(!smoothTransition||currentView===next){
-    views.forEach(x=>{$(x).classList.remove("leaving");$(x).classList.toggle("on",x===next)});
-    currentView=next;
-    window.scrollTo({top:0,behavior:"smooth"});
+/* ===== Квиз ===== */
+const QUIZ_DATA = {
+ru: {
+  profiles: {
+    high: ["Спокойный стратег", "У вас уже есть здоровые привычки: сначала думаете, потом платите. Следующий шаг — довести подушку до 6 месяцев и начать понемногу инвестировать."],
+    mid: ["Осторожный экспериментатор", "Основа верная, но иногда вы поддаётесь эмоциям или слишком себя ограничиваете. Начните с автоматического перевода части дохода и паузы перед покупками."],
+    low: ["Живу сегодняшним днём", "Для начала пути это нормально. Сделайте один шаг: откройте отдельный счёт и переводите туда 10% в день зарплаты. Через пару месяцев почувствуете разницу."]
+  },
+  items: [
+    { lesson: 0, q: "Пришла первая зарплата. Что сделаете в первую очередь?", o: [["Куплю то, о чём давно мечтал(а), остальное — потом", 0, "Мечты важны, но без плана деньги закончатся раньше, чем придёт следующая зарплата."], ["Сразу отложу часть на отдельный счёт, остальное распределю", 2, "Принцип «сначала заплати себе» работает: накопления не зависят от силы воли."], ["Отложу почти всё и буду жить на минимуме", 1, "Дисциплина — это хорошо, но слишком жёсткая экономия быстро приводит к срыву."]] },
+    { lesson: 0, q: "Друзья зовут в дорогое кафе, а денег на развлечения осталось мало.", o: [["Пойду и не буду думать о цене", 0, "Один раз — не страшно, но если так делать постоянно, бюджет развалится."], ["Предложу место попроще или пойду, но закажу что-то недорогое", 2, "Так вы сохраните и общение, и план."], ["Откажусь и останусь дома", 1, "Если всё время отказываться от встреч ради экономии, можно быстро устать."]] },
+    { lesson: 2, q: "Магазин предлагает телефон в рассрочку на 24 месяца «без переплат».", o: [["Возьму: платёж ведь небольшой", 0, "Маленький платёж — ещё не повод брать. Посчитайте все свои долги и подумайте, нужна ли покупка."], ["Посчитаю, какую часть дохода займёт платёж и есть ли у меня подушка", 2, "Верно: рассрочка — это тоже долг, и он должен помещаться в бюджет."], ["Возьму кредит побольше, чтобы купить модель получше", 0, "Покупка в долг на эмоциях — самая дорогая ловушка."]] },
+    { lesson: 1, q: "Вам срочно нужно [[3000000]] на поездку.", o: [["Займу или возьму кредит", 0, "Без подушки любая неожиданность превращается в долг."], ["Возьму из подушки безопасности, а потом восполню", 2, "Именно для этого подушка и нужна."], ["Продам вещи или откажусь от всех планов", 1, "Выход есть, но подушка избавила бы от лишнего стресса."]] },
+    { lesson: 3, q: "Вы увидели рекламу: «Вложи [[5000000]] — получай +30% в месяц».", o: [["Вложу: такой шанс нельзя упускать", 0, "Обещание гарантированного высокого дохода — главный признак мошенничества."], ["Проверю лицензию и условия — скорее всего, откажусь", 2, "Здоровое недоверие — лучшая защита ваших денег."], ["Спрошу друзей и почитаю отзывы в соцсетях", 1, "Отзывы легко подделать. Проверяйте официальные источники."]] },
+    { lesson: 4, q: "Вечером в соцсетях вы видите вещь со скидкой «только сегодня».", o: [["Куплю сразу, пока не закончилась", 0, "Таймер и «осталось мало» — уловки, которые подталкивают к импульсивной покупке."], ["Отложу решение на 48 часов", 2, "За два дня большинство таких желаний проходит."], ["Не обращу внимания и удалю приложение", 1, "Радикально, но кому-то это помогает."]] }
+  ]
+},
+en: {
+  profiles: {
+    high: ["Calm Strategist", "You already have healthy habits: you think first and pay second. Next step — grow your cushion to 6 months and start investing small amounts."],
+    mid: ["Careful Experimenter", "Your basics are right, but sometimes emotions win or you limit yourself too much. Start with an automatic payday transfer and a pause before buying."],
+    low: ["Living for Today", "That's normal at the start. Take one step: open a separate account and move 10% there on payday. You'll feel the difference in a couple of months."]
+  },
+  items: [
+    { lesson: 0, q: "Your first paycheck just arrived. What do you do first?", o: [["Buy what I've wanted for a long time, deal with the rest later", 0, "Dreams matter, but without a plan the money runs out before the next paycheck."], ["Move part of it to a separate account right away, then plan the rest", 2, "“Pay yourself first” works: your savings don't depend on willpower."], ["Save almost everything and live on the bare minimum", 1, "Discipline is good, but saving too hard quickly leads to a breakdown."]] },
+    { lesson: 0, q: "Friends invite you to an expensive café, but your fun money is almost gone.", o: [["Go and not think about the price", 0, "Once is fine, but if it happens all the time, your budget falls apart."], ["Suggest a cheaper place, or go and order something inexpensive", 2, "You keep both your friends and your plan."], ["Say no and stay home", 1, "Turning down every meetup to save money wears you out fast."]] },
+    { lesson: 2, q: "A store offers a phone on a 24-month “0% interest” plan.", o: [["Take it — the payment is small", 0, "A small payment isn't a reason to buy. Add up all your debts and ask if you really need it."], ["Work out what share of my income the payment takes and check my cushion", 2, "Right: an installment plan is still debt and has to fit your budget."], ["Take a bigger loan to get a better model", 0, "Buying on emotion with borrowed money is the most expensive trap."]] },
+    { lesson: 1, q: "You urgently need [[3000000]] for a trip.", o: [["Borrow or take a loan", 0, "Without a cushion, every surprise turns into debt."], ["Take it from my emergency fund and refill it later", 2, "That's exactly what the cushion is for."], ["Sell some things or cancel all my plans", 1, "It works, but a cushion would have saved you the stress."]] },
+    { lesson: 3, q: "You see an ad: “Invest [[5000000]] — get +30% a month”.", o: [["Invest — I can't miss a chance like this", 0, "A promise of guaranteed high returns is the main sign of a scam."], ["Check the license and terms — and most likely say no", 2, "Healthy doubt is the best protection for your money."], ["Ask friends and read comments on social media", 1, "Comments are easy to fake. Check official sources."]] },
+    { lesson: 4, q: "At night on social media you see an item on a “today only” sale.", o: [["Buy it now before it's gone", 0, "Timers and “only a few left” are tricks that push you to buy on impulse."], ["Put off the decision for 48 hours", 2, "Most of these urges pass within two days."], ["Ignore it and delete the app", 1, "Drastic, but it works for some people."]] }
+  ]
+},
+uz: {
+  profiles: {
+    high: ["Xotirjam strateg", "Sizda sog‘lom odatlar bor: avval o‘ylaysiz, keyin to‘laysiz. Keyingi qadam — yostiqchani 6 oyga yetkazish va oz-ozdan investitsiya qilishni boshlash."],
+    mid: ["Ehtiyotkor tajribachi", "Asos to‘g‘ri, lekin ba’zan hissiyotga berilasiz yoki o‘zingizni haddan tashqari cheklaysiz. Maosh kuni pulning bir qismini avtomatik o‘tkazish va xarid oldidan pauzadan boshlang."],
+    low: ["Bugun uchun yashovchi", "Yo‘l boshida bu tabiiy. Bitta qadam qiling: alohida hisob oching va har maosh kuni u yerga 10% o‘tkazing. Bir-ikki oydan keyin farqni sezasiz."]
+  },
+  items: [
+    { lesson: 0, q: "Birinchi maosh tushdi. Birinchi navbatda nima qilasiz?", o: [["Ko‘pdan beri orzu qilgan narsamni olaman, qolganini keyin o‘ylayman", 0, "Orzular muhim, lekin rejasiz pul keyingi maoshgacha yetmaydi."], ["Darhol bir qismini alohida hisobga o‘tkazaman, qolganini taqsimlayman", 2, "«Avval o‘zingga to‘la» qoidasi ishlaydi: jamg‘arma iroda kuchiga bog‘liq bo‘lmaydi."], ["Deyarli hammasini yig‘aman va eng kam pulda yashayman", 1, "Intizom yaxshi, lekin haddan tashqari tejash tez charchatadi va rejani buzadi."]] },
+    { lesson: 0, q: "Do‘stlar qimmat kafega chaqiryapti, ko‘ngilochar xarajatlar uchun esa pul kam qolgan.", o: [["Boraman va narxga qaramayman", 0, "Bir marta qo‘rqinchli emas, lekin doim shunday qilsangiz, byudjet buziladi."], ["Arzonroq joy taklif qilaman yoki borib, qimmat bo‘lmagan narsa buyurtma qilaman", 2, "Shunda ham do‘stlar bilan vaqt o‘tkazasiz, ham rejani saqlaysiz."], ["Rad etaman va uyda qolaman", 1, "Tejash uchun doim uchrashuvlardan voz kechsangiz, tez charchab qolasiz."]] },
+    { lesson: 2, q: "Do‘kon telefonni 24 oyga «ortiqcha to‘lovsiz» muddatli to‘lovga taklif qilyapti.", o: [["Olaman: oylik to‘lov kichkina-ku", 0, "Kichik to‘lov — olish uchun sabab emas. Barcha qarzlaringizni hisoblang va xarid kerakmi, o‘ylab ko‘ring."], ["To‘lov daromadimning qancha qismini olishini va yostiqcham bor-yo‘qligini hisoblayman", 2, "To‘g‘ri: muddatli to‘lov ham qarz, u byudjetga sig‘ishi kerak."], ["Yaxshiroq model olish uchun kattaroq kredit olaman", 0, "Hissiyotga berilib qarzga xarid qilish — eng qimmat tuzoq."]] },
+    { lesson: 1, q: "Sizga shoshilinch safar uchun [[3000000]] kerak bo‘lib qoldi.", o: [["Qarz yoki kredit olaman", 0, "Yostiqcha bo‘lmasa, har qanday kutilmagan holat qarzga aylanadi."], ["Yostiqchadan olaman, keyin o‘rnini to‘ldiraman", 2, "Yostiqcha aynan shu uchun kerak."], ["Narsalarimni sotaman yoki barcha rejalardan voz kechaman", 1, "Chiqish yo‘li bor, lekin yostiqcha sizni ortiqcha stressdan saqlardi."]] },
+    { lesson: 3, q: "Reklamani ko‘rdingiz: «[[5000000]] qo‘ying — oyiga +30% oling».", o: [["Qo‘yaman: bunday imkoniyatni boy berib bo‘lmaydi", 0, "Kafolatlangan yuqori daromad va’dasi — firibgarlikning asosiy belgisi."], ["Litsenziya va shartlarni tekshiraman — katta ehtimol bilan rad etaman", 2, "Sog‘lom shubha — pulingizning eng yaxshi himoyasi."], ["Do‘stlardan so‘rayman va ijtimoiy tarmoqlardagi izohlarni o‘qiyman", 1, "Izohlarni soxtalashtirish oson. Rasmiy manbalarni tekshiring."]] },
+    { lesson: 4, q: "Kechqurun ijtimoiy tarmoqda «faqat bugun» chegirmasidagi narsani ko‘rdingiz.", o: [["Tugab qolmasidan darhol olaman", 0, "Taymer va «oz qoldi» — o‘ylamay xarid qilishga undaydigan hiylalar."], ["Qarorni 48 soatga qoldiraman", 2, "Ikki kun ichida bunday istaklarning aksariyati o‘tib ketadi."], ["E’tibor bermayman va ilovani o‘chirib tashlayman", 1, "Keskin, lekin ba’zilarga yordam beradi."]] }
+  ]
+}
+};
+
+let qi = 0, qPick = [];
+const qScoreOf = i => qPick[i] == null ? 0 : QUIZ_DATA[lang].items[i].o[qPick[i]][1];
+function quiz(anim) {
+  const b = $("qbox"), qd = QUIZ_DATA[lang], items = qd.items, cls = anim && !RM ? " q-in" : "";
+  if (qi >= items.length) {
+    const mx = items.length * 2, qs = items.reduce((a, _, i) => a + qScoreOf(i), 0), p = qs / mx;
+    const r = p >= .8 ? qd.profiles.high : p >= .45 ? qd.profiles.mid : qd.profiles.low;
+    let weak = -1, ws = 3; items.forEach((_, i) => { const s = qScoreOf(i); if (s < 2 && s < ws) { ws = s; weak = i; } });
+    const recIdx = weak >= 0 ? items[weak].lesson : 3, rec = LESSONS[lang][recIdx];
+    b.innerHTML = `<div class="q-card${cls}"><div class="q-res"><div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle class="bgc" cx="55" cy="55" r="48"/><circle class="fgc" id="ringFg" cx="55" cy="55" r="48"/></svg><b>${qs}/${mx}</b></div><div class="q-res-t"><div class="eyebrow">${esc(tr("q_prof_eyebrow"))}</div><h2>${esc(r[0])}</h2><p>${esc(r[1])}</p><p class="hint">${esc(tr("q_score")(qs, mx))}</p></div></div><div class="rec-box"><div>${tr("q_rec")(esc(rec.t), esc(rec.tag), rec.min)}</div><button type="button" class="btn sm" id="goLesson"><svg class="ic"><use href="#i-book"/></svg><span>${esc(tr("q_go_lesson"))}</span></button></div><div class="q-actions"><button type="button" class="btn ghost" id="rs">${esc(tr("q_again"))}</button></div></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $("ringFg"); if (fg) fg.style.strokeDashoffset = String(302 * (1 - p)); }));
+    $("goLesson").addEventListener("click", () => { goTo("learn", true); setTimeout(() => openL(recIdx), RM ? 0 : 650); });
+    $("rs").addEventListener("click", restartQuiz);
     return;
   }
-  const prevEl=$(currentView);
-  const nextEl=$(next);
-  triggerCurtain();
-  prevEl.classList.add("leaving");
-  setTimeout(()=>{
-    prevEl.classList.remove("on","leaving");
-    nextEl.classList.add("on");
-    currentView=next;
-    window.scrollTo({top:0,behavior:"smooth"});
-  },180);
+  const q = items[qi];
+  b.innerHTML = `<div class="q-card${cls}"><div class="q-head"><div class="qn">${esc(tr("q_step")(qi + 1, items.length))}</div>${qi > 0 ? `<button type="button" class="btn ghost sm" id="qReset">${esc(tr("q_restart"))}</button>` : ""}</div><div class="q-dots" aria-hidden="true">${items.map((_, i) => `<span class="${i < qi ? "d" : i === qi ? "c" : ""}"></span>`).join("")}</div><h3 class="q-title">${money(esc(q.q))}</h3><div class="q-opts">${q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="opt-l">${"ABC"[i]}</span><span>${esc(o[0])}</span></button>`).join("")}</div><div id="ex"></div></div>`;
+  if ($("qReset")) $("qReset").addEventListener("click", restartQuiz);
+  $$("#qbox .opt").forEach(btn => btn.addEventListener("click", () => { if (qPick[qi] != null) return; qPick[qi] = +btn.dataset.i; markAnswered(true); }));
+  if (qPick[qi] != null) markAnswered(false);
 }
-
-$("logoBtn").onclick=()=>{location.hash="home"};
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
-$("scrollNextBtn").onclick=()=>{location.hash="calc"};
-window.addEventListener("hashchange",()=>show(true));
-
-/* Пролистывание всего сайта колесом/свайпом начиная с главной (и дальше по порядку) */
-let wheelCooldown=0;
-let touchStartY=0;
-function stepSection(dir){
-  const now=Date.now();
-  if(now-wheelCooldown<750||$("dlg").open)return;
-  const idx=views.indexOf(currentView);
-  const nextIdx=idx+dir;
-  if(nextIdx<0||nextIdx>=views.length)return;
-  wheelCooldown=now;
-  location.hash=views[nextIdx];
-}
-window.addEventListener("wheel",e=>{
-  if($("dlg").open)return;
-  const activeTag=document.activeElement?document.activeElement.tagName:"";
-  if(activeTag==="INPUT"||activeTag==="TEXTAREA")return;
-  if(e.target&&e.target.closest&&e.target.closest(".rev-list"))return;
-  const atBottom=(window.innerHeight+window.scrollY)>=(document.documentElement.scrollHeight-6);
-  const atTop=window.scrollY<=4;
-  if(e.deltaY>38&&atBottom)stepSection(1);
-  else if(e.deltaY<-38&&atTop&&currentView!=="home")stepSection(-1);
-},{passive:true});
-
-window.addEventListener("touchstart",e=>{
-  if(e.touches&&e.touches[0])touchStartY=e.touches[0].clientY;
-},{passive:true});
-window.addEventListener("touchend",e=>{
-  if($("dlg").open||!e.changedTouches||!e.changedTouches[0])return;
-  if(e.target&&e.target.closest&&e.target.closest(".rev-list"))return;
-  const dy=touchStartY-e.changedTouches[0].clientY;
-  const atBottom=(window.innerHeight+window.scrollY)>=(document.documentElement.scrollHeight-10);
-  const atTop=window.scrollY<=6;
-  if(dy>65&&atBottom)stepSection(1);
-  else if(dy<-65&&atTop&&currentView!=="home")stepSection(-1);
-},{passive:true});
-
-/* ===== Валюта и курс ===== */
-function formatInputWithSpaces(val){
-  const digits=String(val).replace(/\D/g,"");
-  if(!digits)return "";
-  return Number(digits).toLocaleString("ru-RU");
-}
-function parseCleanNumber(str,allowFloat=false){
-  if(allowFloat){
-    const cleaned=String(str).replace(/,/g,".").replace(/[^0-9.]/g,"");
-    const parts=cleaned.split(".");
-    const normalized=parts.length>1?parts[0]+"."+parts.slice(1).join(""):cleaned;
-    const num=parseFloat(normalized);
-    return isFinite(num)&&num>=0?num:0;
-  }
-  const digits=String(str).replace(/\D/g,"");
-  return digits?parseInt(digits,10):0;
-}
-
-document.querySelectorAll("#cur button").forEach(b=>b.onclick=()=>{
-  const prevCur=cur;
-  cur=b.dataset.c;store.cur=cur;save();
-  document.querySelectorAll("#cur button").forEach(x=>x.classList.toggle("on",x===b));
-  const rt=rate();
-  ["nS","nM","nI","nE","nGT"].forEach(id=>{
-    const el=$(id);
-    const raw=parseCleanNumber(el.value,false);
-    if(prevCur==="UZS"&&cur==="USD"){
-      el.value=formatInputWithSpaces(Math.round(raw/rt));
-    }else if(prevCur==="USD"&&cur==="UZS"){
-      el.value=formatInputWithSpaces(Math.round(raw*rt));
-    }
+function markAnswered(animate) {
+  const q = QUIZ_DATA[lang].items[qi], pick = qPick[qi], o = q.o[pick], last = qi === QUIZ_DATA[lang].items.length - 1;
+  $$("#qbox .opt").forEach(x => {
+    const i = +x.dataset.i, s = q.o[i][1]; x.disabled = true;
+    if (i === pick || s === 2) x.classList.add(s === 2 ? "good" : s === 1 ? "mid" : "bad"); else x.classList.add("dim");
+    if (animate && i === pick && !RM) x.classList.add(s === 2 ? "hit-good" : "hit-bad");
   });
-  updateUnits();
-  renderAll();
-});
-
-$("rate").oninput=()=>{
-  $("rate").value=$("rate").value.replace(/\D/g,"");
-  renderAll();
-};
-
-/* Связка поля ручного ввода (без верхних ограничений) и ползунка */
-function bindPair(numId,rangeId,opts={}){
-  const numEl=$(numId),rngEl=$(rangeId);
-  const {isMoney=false,isFloat=false,minVal=0,onUpdate=()=>{}}=opts;
-  if(isMoney){
-    numEl.value=formatInputWithSpaces(numEl.value);
-  }
-  numEl.oninput=()=>{
-    if(isMoney){
-      const raw=parseCleanNumber(numEl.value,false);
-      numEl.value=raw===0&&numEl.value===""?"":formatInputWithSpaces(raw);
-      const uzsVal=cur==="USD"?raw*rate():raw;
-      rngEl.value=Math.min(+rngEl.max,Math.max(+rngEl.min,uzsVal));
-    }else if(isFloat){
-      let cleaned=numEl.value.replace(/,/g,".").replace(/[^0-9.]/g,"");
-      const dotIdx=cleaned.indexOf(".");
-      if(dotIdx!==-1)cleaned=cleaned.slice(0,dotIdx+1)+cleaned.slice(dotIdx+1).replace(/\./g,"");
-      numEl.value=cleaned;
-      const v=parseFloat(cleaned);
-      if(isFinite(v))rngEl.value=Math.min(+rngEl.max,Math.max(+rngEl.min,v));
-    }else{
-      const raw=parseCleanNumber(numEl.value,false);
-      numEl.value=raw===0&&numEl.value===""?"":String(raw);
-      rngEl.value=Math.min(+rngEl.max,Math.max(+rngEl.min,Math.max(minVal,raw)));
-    }
-    onUpdate();
-  };
-  rngEl.oninput=()=>{
-    const rv=parseFloat(rngEl.value);
-    if(isMoney){
-      const disp=cur==="USD"?Math.round(rv/rate()):Math.round(rv);
-      numEl.value=formatInputWithSpaces(disp);
-    }else{
-      numEl.value=String(rv);
-    }
-    onUpdate();
-  };
+  $("ex").innerHTML = `<div class="note ${o[1] === 2 ? "ok" : o[1] === 0 ? "warn" : ""}">${esc(o[2])}</div><div class="q-actions"><button type="button" class="btn" id="nx"><span>${esc(last ? tr("q_res") : tr("q_next"))}</span><svg class="ic"><use href="#i-up"/></svg></button><button type="button" class="btn ghost" id="qReset2">${esc(tr("q_restart"))}</button></div>`;
+  $("nx").querySelector(".ic").style.transform = "rotate(90deg)";
+  $("nx").addEventListener("click", nextQ);
+  $("qReset2").addEventListener("click", restartQuiz);
+  if (animate) $("nx").focus({ preventScroll: true });
 }
-
-function getMoneyUzs(numId){
-  const raw=parseCleanNumber($(numId).value,false);
-  return cur==="USD"?raw*rate():raw;
+function nextQ() {
+  const c = $("qbox").firstElementChild;
+  if (RM || !c) { qi++; quiz(true); return; }
+  c.classList.remove("q-in"); c.classList.add("q-out");
+  setTimeout(() => { qi++; quiz(true); }, 220);
 }
-function getNumVal(numId,minVal=0,isFloat=false){
-  const v=parseCleanNumber($(numId).value,isFloat);
-  return Math.max(minVal,v);
-}
+function restartQuiz() { qi = 0; qPick = []; quiz(true); }
 
-/* ===== Калькулятор 1: Сложный процент ===== */
-let lastPts=[];
-function setChartTip(i){
-  const p=lastPts[i];
-  if(!p)return;
-  $("chartTip").innerHTML=tr("chart_tip")(i+1,fmt(p.tot),fmt(p.own),fmt(p.tot-p.own));
-}
-function calc1(){
-  const s=getMoneyUzs("nS");
-  const m=getMoneyUzs("nM");
-  const y=Math.min(100,Math.max(1,getNumVal("nY",1,false)));
-  const rAnn=getNumVal("nR",0,true);
-  const infAnn=getNumVal("nInf",0,true);
-  $("uY").textContent=yrWord(y);
-
-  const r=rAnn/100/12;
-  const inf=infAnn/100;
-  let b=s,pts=[];
-  for(let i=1;i<=y*12;i++){b=b*(1+r)+m;if(i%12==0)pts.push({own:s+m*i,tot:b})}
-  lastPts=pts;
-  const L=pts[pts.length-1];
-  $("oT").textContent=fmt(L.tot);$("oO").textContent=fmt(L.own);$("oI").textContent=fmt(L.tot-L.own);
-  const realBox=$("oReal");
-  if(inf>0){
-    const real=L.tot/Math.pow(1+inf,y);
-    realBox.style.display="block";
-    realBox.innerHTML=tr("inf_msg")(rAnn===infAnn?infAnn:infAnn,y+" "+yrWord(y),fmt(real));
-  }else{
-    realBox.style.display="none";
-  }
-  const W=640,H=250,px=54,pb=26,pt=14,max=L.tot||1,bw=(W-px-8)/pts.length;
-  let g="";
-  for(let k=0;k<=3;k++){const yy=pt+(H-pb-pt)*(1-k/3);g+=`<line x1="${px}" x2="${W-4}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${px-6}" y="${yy+4}" text-anchor="end">${fmt(max*k/3)}</text>`}
-  pts.forEach((p,i)=>{
-    const h1=(H-pb-pt)*p.own/max,h2=(H-pb-pt)*(p.tot-p.own)/max,x=px+i*bw+bw*.12,w=Math.max(2,bw*.76),yb=H-pb;
-    g+=`<g class="bar-col" data-idx="${i}" tabindex="0" role="button"><rect x="${x}" y="${yb-h1}" width="${w}" height="${h1}" fill="var(--em)" rx="2"></rect><rect x="${x}" y="${yb-h1-h2}" width="${w}" height="${h2}" fill="var(--am)" rx="2"></rect><rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="transparent"></rect></g>`;
-    if(pts.length<=15||i%Math.ceil(pts.length/10)==0||i===pts.length-1)g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`;
-  });
-  $("chart").innerHTML=g;
-  setChartTip(pts.length-1);
-  document.querySelectorAll("#chart .bar-col").forEach(el=>{
-    const idx=+el.dataset.idx;
-    el.onmouseenter=()=>setChartTip(idx);
-    el.onclick=()=>setChartTip(idx);
-    el.onfocus=()=>setChartTip(idx);
-  });
-}
-
-/* ===== Калькулятор 2: Бюджет и подушка ===== */
-function calc2(){
-  const inc=getMoneyUzs("nI");
-  const ess=getMoneyUzs("nE");
-  const pctVal=getNumVal("nP",0,true);
-  const p=pctVal/100;
-  const goal=inc*p,free=inc-ess-goal;
-
-  $("bE").textContent=fmt(ess);$("bG").textContent=fmt(goal);$("bF").textContent=fmt(Math.max(free,0));
-  const safeInc=inc>0?inc:1;
-  const sh=x=>Math.max(0,Math.min(100,x/safeInc*100))+"%";
-  $("a1").style.width=sh(ess);$("a2").style.width=sh(Math.min(goal,Math.max(inc-ess,0)));$("a3").style.width=sh(Math.max(free,0));
-  [3,6].forEach(k=>{const t=ess*k;$("c"+k).textContent=fmt(t);
-    $("t"+k).textContent=goal>0?tr("save_in")(Math.ceil(t/goal)):tr("save_need")});
-  const n=$("bn");n.className="note";
-  if(inc<=0||free<0){n.classList.add("warn");n.textContent=tr("b_warn")}
-  else if(ess/inc>.6)n.textContent=tr("b_high")
-  else if(free/inc<.15)n.textContent=tr("b_low_free")
-  else n.textContent=tr("b_good")
-}
-
-/* ===== Калькулятор 3: Обратный планировщик цели ===== */
-function calc3(){
-  const target=getMoneyUzs("nGT");
-  const months=Math.min(600,Math.max(1,getNumVal("nGM",1,false)));
-  const annRate=getNumVal("nGR",0,true);
-  const mr=annRate/100/12;
-
-  const plainMonthly=target/months;
-  let monthlyNeed=plainMonthly;
-  if(mr>0){
-    const factor=(Math.pow(1+mr,months)-1)/mr;
-    monthlyNeed=factor>0?target/factor:plainMonthly;
-  }
-  const ownTotal=monthlyNeed*months;
-  const bonus=Math.max(0,target-ownTotal);
-
-  $("gSave").textContent=fmt(monthlyNeed);
-  $("gPlain").textContent=fmt(plainMonthly);
-  $("gBonus").textContent=fmt(bonus);
-}
-
-bindPair("nS","s",{isMoney:true,onUpdate:calc1});
-bindPair("nM","m",{isMoney:true,onUpdate:calc1});
-bindPair("nY","y",{minVal:1,onUpdate:calc1});
-bindPair("nR","r",{isFloat:true,onUpdate:calc1});
-bindPair("nInf","inf",{isFloat:true,onUpdate:calc1});
-
-bindPair("nI","inc",{isMoney:true,onUpdate:calc2});
-bindPair("nE","ess",{isMoney:true,onUpdate:calc2});
-bindPair("nP","pct",{isFloat:true,onUpdate:calc2});
-
-bindPair("nGT","gT",{isMoney:true,onUpdate:calc3});
-bindPair("nGM","gM",{minVal:1,onUpdate:calc3});
-bindPair("nGR","gR",{isFloat:true,onUpdate:calc3});
-
-/* ===== Уроки (упрощённая и ясная лексика на 3 языках) ===== */
-const LESSONS={
-ru:[
-{t:"Первая зарплата и бюджет без стресса",tag:"Бюджет",min:6,
- intro:"Первая зарплата — момент, когда легко либо потратить всё за две недели, либо уйти в жёсткую экономию и быстро устать. Лучший выход — простое правило распределения денег.",
- ex:"Дилноза, 22 года, работает младшим аналитиком и получает [[6000000]] на руки. Она делит доход по правилу «50/20/30»: [[3000000]] — на обязательное (жильё, еда, проезд), [[1200000]] — в подушку и на цели, [[1800000]] — на отдых и покупки без чувства вины. Через три месяца у неё уже есть первый запас.",
- ch:["В день зарплаты сразу переводите долю на накопления на отдельный счёт","Запишите 5–7 главных ежемесячных платежей — без мелочей","Оставьте сумму на личные радости, за которую не нужно отчитываться","Раз в неделю тратьте 5 минут, чтобы сверить расходы с планом"]},
-{t:"Финансовая подушка: где хранить и как рассчитать",tag:"Накопления",min:7,
- intro:"Подушка безопасности — это не способ заработать, а ваша страховка. Она должна быть под рукой и не терять ценность. Её размер считают от обязательных трат в месяц, а не от всей зарплаты.",
- ex:"Жасур, 24 года, тратит на обязательные дела [[3500000]] в месяц. Его цель на 3 месяца — [[10500000]], на 6 месяцев — [[21000000]]. Он хранит деньги на накопительном счёте с пополнением и снятием: процент чуть ниже, зато деньги можно забрать в тот же день.",
- ch:["Посчитайте обязательные расходы за месяц и умножьте на 3","Откройте отдельный счёт, не привязанный к основной карте","Выбирайте вклад, с которого можно снять деньги за 1–2 дня","Сначала соберите подушку, и только потом переходите к вложениям","Если вы студент без постоянной зарплаты — начните с запаса на один месяц"]},
-{t:"Кредиты, рассрочки и ловушка «оплаты частями»",tag:"Долги",min:7,
- intro:"Рассрочка «без переплат» кажется удобной, но незаметно забирает будущую зарплату. Главный ориентир — долговая нагрузка: какая часть дохода уходит на выплаты. Безопасно — до 30%, спокойно — до 15–20%.",
- ex:"Мадина, 21 год, студентка, взяла телефон в рассрочку за [[9000000]] на год — по [[750000]] в месяц. Позже добавила наушники и ноутбук. При доходе [[4000000]] платежи выросли до [[1900000]] — почти половина дохода. Откладывать стало нечего.",
- ch:["Сложите все ежемесячные платежи по долгам — не только самый крупный","Следите, чтобы выплаты не превышали 30% от дохода","Проверяйте итоговую цену товара и штрафы за просрочку","Спросите себя: купил бы я эту вещь, если бы платил всю сумму сразу?","Не оформляйте новую рассрочку, пока не закрыли старую"]},
-{t:"Первые вложения и инфляция простыми словами",tag:"Инвестиции",min:8,
- intro:"Инфляция — это постепенный рост цен: со временем на ту же сумму можно купить меньше товаров. Если деньги просто лежат дома, они теряют покупательную силу. Вложения помогают защитить сбережения, но доход здесь не гарантирован.",
- ex:"Камола откладывает [[1000000]] в месяц. При росте цен на 8% в год деньги без процента через 5 лет потеряют заметную часть силы. Поэтому она делит накопления: подушку держит на надёжном вкладе, а деньги на долгий срок распределяет по разным инструментам.",
- ch:["Сначала соберите подушку безопасности, потом начинайте вложения","Не вкладывайте деньги, которые понадобятся в ближайшие 2–3 года","Не держите все сбережения в одном месте — распределяйте их","Не верьте обещаниям «гарантированного дохода +50% в месяц»","Регулярные небольшие взносы надёжнее попыток угадать удачный день"]},
-{t:"Привычки трат: импульсивные покупки и реклама",tag:"Привычки",min:6,
- intro:"Спонтанные покупки — не слабость характера, а реакция на уловки магазинов: таймеры скидок, надписи «осталось 2 штуки» и обзоры блогеров. Проще убрать лишние соблазны, чем постоянно бороться с собой.",
- ex:"Тимур, 25 лет, заметил, что тратит [[1500000]] в месяц на доставку еды и маркетплейсы после вечернего просмотра ленты. Он удалил лишние приложения и ввёл правило 48 часов: товар лежит в корзине двое суток. Две трети покупок за это время расхотелось делать.",
- ch:["Отпишитесь от рассылок и каналов, после которых хочется сразу купить","Включите правило паузы: 48 часов на любую незапланированную покупку","Удалите привязанные карты из онлайн-магазинов","Выделите небольшую сумму на приятные мелочи, чтобы не срываться","Оценивайте свои траты спокойно, без самокритики"]}
+/* ===== Глоссарий ===== */
+const GLOSS_NEW = 4; // последние термины (новые функции) отмечаются бейджем
+const GLOSS_DATA = {
+ru: [
+  ["Инфляция", "Рост цен со временем. Из-за неё на те же деньги можно купить всё меньше."],
+  ["Сложный процент", "Проценты начисляются не только на вложенную сумму, но и на уже полученные проценты. Чем дольше срок, тем сильнее эффект."],
+  ["Ликвидность", "Как быстро вещь или вложение можно превратить в деньги без потерь. Наличные и счёт в банке — высоколиквидны, квартира — нет."],
+  ["Диверсификация", "Распределение денег между разными вложениями, чтобы падение одного не обрушило всё."],
+  ["Кэшбэк", "Возврат части потраченных денег. Выгоден, только если вы и так собирались это купить, — иначе это повод потратить больше."],
+  ["Долговая нагрузка", "Доля дохода, которая уходит на платежи по долгам. Больше 30% — тревожный сигнал."],
+  ["Подушка безопасности", "Запас денег на 3–6 месяцев обязательных расходов — на случай потери дохода или срочных трат."],
+  ["Депозит (вклад)", "Деньги, которые вы кладёте в банк под процент на определённый срок. Надёжно, но доход ограничен."],
+  ["BNPL", "«Купи сейчас — плати потом». Рассрочка, которая подталкивает покупать больше, чем позволяет бюджет."],
+  ["Финансовая цель", "Конкретная сумма и срок: «накопить [[12000000]] за 12 месяцев». Без суммы и даты цель остаётся мечтой. Посчитать взнос поможет калькулятор «Цель и кредит»."],
+  ["Капитализация процентов", "Начисленные проценты добавляются к вкладу, и дальше проценты считаются уже на бо́льшую сумму. Чем чаще капитализация, тем больше итог."],
+  ["Реальная доходность", "Доходность за вычетом инфляции. Если вклад приносит 14% в год, а цены растут на 9%, на самом деле ваши деньги растут примерно на 4,6%."],
+  ["Аннуитетный платёж", "Одинаковый ежемесячный платёж по кредиту на весь срок. В начале в нём больше процентов, в конце — больше основного долга."],
+  ["Переплата", "Сколько вы отдадите банку сверх взятой суммы. Это и есть настоящая цена кредита."]
 ],
-en:[
-{t:"First Paycheck & Stress-Free Budgeting",tag:"Budget",min:6,
- intro:"Your first paycheck is a moment when it is easy to either spend everything in two weeks or cut all fun and burn out. The best path is a simple money split rule.",
- ex:"Dilnoza, 22, works as a junior analyst and earns [[6000000]] net. She uses the 50/20/30 rule: [[3000000]] for essentials (rent, food, transit), [[1200000]] for her buffer and goals, and [[1800000]] for leisure without guilt. Three months later, she already has her first reserve.",
- ch:["Move your savings share to a separate account on payday","Write down only 5–7 key monthly bills — skip tiny details","Keep a personal fun allowance with no tracking required","Spend 5 minutes once a week checking your plan against real spending"]},
-{t:"Emergency Fund: Where to Keep It & How Much",tag:"Savings",min:7,
- intro:"An emergency fund is personal insurance, not a way to get rich. It must stay easy to reach and hold its value. Calculate its size from monthly essential bills, not your full salary.",
- ex:"Jasur, 24, spends [[3500000]] a month on essential needs. His 3-month goal is [[10500000]], and 6 months is [[21000000]]. He keeps it in a flexible savings account with free deposits and withdrawals: the rate is slightly lower, but cash is ready the same day.",
- ch:["Add up your monthly essential expenses and multiply by 3","Open a separate account unlinked from your daily spending card","Choose a safe deposit where you can withdraw cash within 1–2 days","Build your emergency buffer first before making any investments","If you are a student without steady pay, start with 1 month of essentials"]},
-{t:"Loans, Installments & Buy-Now-Pay-Later Traps",tag:"Debt",min:7,
- intro:"“Zero-interest” installments feel easy, yet they quietly take away your future paychecks. Watch your debt load: the share of monthly income going to debt payments. Safe is under 30%; comfortable is 15–20%.",
- ex:"Madina, 21, a student, bought a phone on a 12-month plan for [[9000000]] — [[750000]] per month. Later she added headphones and a laptop. On a [[4000000]] income, payments reached [[1900000]] — almost half her money, leaving nothing to save.",
- ch:["Add together all monthly debt payments, not just the biggest one","Keep total debt payments below 30% of your monthly income","Check the final full price and late-payment fees before signing","Ask yourself: would I buy this today if I had to pay cash upfront?","Never start a new installment plan before paying off the current one"]},
-{t:"First Investments & Inflation in Plain Words",tag:"Investing",min:8,
- intro:"Inflation is the steady rise in prices: over time, the same cash buys fewer goods. Money sitting idle slowly loses buying power. Investing helps protect your savings, though returns are never guaranteed.",
- ex:"Kamola saves [[1000000]] every month. With 8% yearly price growth, cash earning zero interest loses noticeable power over 5 years. So she splits her money: her safety buffer stays in a bank deposit, while long-term funds go into several different assets.",
- ch:["Build your emergency fund before starting to invest","Do not invest money you will need within the next 2–3 years","Spread your savings across different assets instead of just one","Ignore promises like “guaranteed +50% profit every month”","Steady small monthly deposits beat trying to guess the best day"]},
-{t:"Spending Habits: Impulse Buys & Ads",tag:"Habits",min:6,
- intro:"Impulse buying is not weak willpower — it is a reaction to store tricks like countdown timers, “only 2 left” tags, and influencer ads. Removing triggers works better than fighting yourself.",
- ex:"Timur, 25, noticed he spent [[1500000]] a month on food delivery and shopping apps after late-night scrolling. He deleted extra apps and set a 48-hour cart rule: items wait two days before checkout. Two-thirds of his urges faded away.",
- ch:["Unsubscribe from promo emails and channels that trigger instant buying","Use a 48-hour pause rule for any unplanned purchase","Remove saved bank cards from online shopping apps","Set aside a small fun budget so you do not feel deprived","Review your spending calmly without blaming yourself"]}
+en: [
+  ["Inflation", "Prices rising over time, so the same money buys less and less."],
+  ["Compound Interest", "Interest is earned not only on the money you put in, but also on interest you already received. The longer the period, the stronger the effect."],
+  ["Liquidity", "How quickly something can be turned into cash without losing value. Cash and a bank account are highly liquid; an apartment is not."],
+  ["Diversification", "Spreading money across different investments so that a drop in one doesn't sink everything."],
+  ["Cashback", "Getting part of your spending back. Useful only if you were going to buy anyway — otherwise it's an excuse to spend more."],
+  ["Debt Load", "The share of your income that goes to debt payments. Over 30% is a warning sign."],
+  ["Emergency Fund", "Savings for 3–6 months of essential costs — in case you lose income or face an urgent expense."],
+  ["Bank Deposit", "Money you put in a bank at an interest rate for a set period. Safe, but the return is limited."],
+  ["BNPL", "“Buy Now, Pay Later”. Installment plans that push you to buy more than your budget allows."],
+  ["Financial Goal", "A specific amount and deadline: “save [[12000000]] in 12 months”. Without an amount and a date, a goal is just a dream. The Goal & Loan calculator will work out the monthly amount."],
+  ["Interest Capitalization", "Earned interest is added to the deposit, so next time interest is paid on a bigger amount. The more often it happens, the bigger the result."],
+  ["Real Return", "Your return minus inflation. If a deposit pays 14% a year and prices rise 9%, your money really grows by about 4.6%."],
+  ["Annuity Payment", "The same monthly loan payment for the whole period. Early payments are mostly interest; later ones are mostly the loan itself."],
+  ["Total Interest (Overpayment)", "How much you pay the bank on top of the amount you borrowed. This is the real price of a loan."]
 ],
-uz:[
-{t:"Birinchi maosh va stressiz byudjet",tag:"Byudjet",min:6,
- intro:"Birinchi maosh — ikki haftada hamma pulni sarflab yuborish yoki haddan tashqari tejamkorlikka o‘tib tez charchab qolish oson bo‘lgan payt. Eng yaxshi yo‘l — pulni taqsimlashning oddiy qoidasi.",
- ex:"22 yoshli kichik tahlilchi Dilnoza qo‘liga [[6000000]] oladi. U daromadni «50/20/30» qoidasi bo‘yicha bo‘ladi: [[3000000]] — majburiy xarajatlar (ijara, ovqat, yo‘l), [[1200000]] — zaxira va maqsadlarga, [[1800000]] — aybdorlik hissisiz hordiq va xaridlarga. Uch oyda unda ilk zaxira yig‘ildi.",
- ch:["Maosh tushgan kuni darhol jamg‘arma ulushini alohida hisobga o‘tkazing","Faqat 5–7 ta asosiy oylik to‘lovni yozing — mayda-chuydalarsiz","Hisobot berilmaydigan shaxsiy xarajatlar uchun mablag‘ ajrating","Haftasiga 5 daqiqa vaqt ajratib xarajatlarni reja bilan solishtiring"]},
-{t:"Xavfsizlik yostiqchasi: qayerda saqlash va qanday hisoblash",tag:"Jamg‘arma",min:7,
- intro:"Xavfsizlik yostiqchasi — boyish usuli emas, balki shaxsiy sug‘urta. U qo‘l ostida bo‘lishi va qadrini yo‘qotmasligi kerak. Miqdori butun maoshdan emas, oylik majburiy xarajatlardan hisoblanadi.",
- ex:"24 yoshli Jasur oyiga majburiy ishlarga [[3500000]] sarflaydi. Uning 3 oylik maqsadi — [[10500000]], 6 oylik maqsadi — [[21000000]]. U pulni to‘ldirish va yechib olish mumkin bo‘lgan jamg‘arma hisobida saqlaydi: foizi biroz pastroq, lekin pulni o‘sha kuniyoq olish mumkin.",
- ch:["Bir oylik majburiy xarajatlarni hisoblang va 3 ga ko‘paytiring","Asosiy kartaga ulanmagan alohida hisob oching","Pulni 1–2 kunda yechib olish mumkin bo‘lgan omonatni tanlang","Avval yostiqchani yig‘ing, shundan keyingina investitsiyaga o‘ting","Agar doimiy maoshi yo‘q talaba bo‘lsangiz — bir oylik xarajat zaxirasidan boshlang"]},
-{t:"Kreditlar, muddatli to‘lov va «bo‘lib to‘lash» tuzog‘i",tag:"Qarzlar",min:7,
- intro:"«Ortiqcha to‘lovsiz» muddatli to‘lov qulay ko‘rinadi, lekin kelajakdagi maoshni sezdirmay olib qo‘yadi. Asosiy mezon — qarz yuki: daromadning qancha qismi to‘lovlarga ketmoqda. Xavfsiz daraja — 30% gacha, qulay daraja — 15–20%.",
- ex:"21 yoshli talaba Madina 1 yilga [[9000000]] ga telefon oldi — oyiga [[750000]] dan. Keyin quloqchin va noutbuk qo‘shdi. [[4000000]] daromadda oylik to‘lovlar [[1900000]] ga yetdi — daromadning deyarli yarmi. Jamg‘arishga pul qolmadi.",
- ch:["Faqat eng kattasini emas, barcha oylik qarz to‘lovlarini qo‘shib hisoblang","To‘lovlar oylik daromadning 30% idan oshmasligini nazorat qiling","Tovarning yakuniy narxi va kechikish jarimalarini tekshiring","O‘zingizdan so‘rang: hamma pulni hozir to‘lash kerak bo‘lsa, buni olarmidim?","Eskisi yopilmaguncha yangi muddatli to‘lov rasmiylashtirmang"]},
-{t:"Ilk investitsiyalar va inflyatsiya oddiy tilda",tag:"Investitsiya",min:8,
- intro:"Inflyatsiya — narxlarning asta-sekin o‘sishi: vaqt o‘tishi bilan o‘sha pulga kamroq narsa sotib olish mumkin. Pul uyda shunchaki yotsa, xarid kuchini yo‘qotadi. Investitsiya jamg‘armani himoya qilishga yordam beradi, lekin daromad kafolatlanmagan.",
- ex:"Kamola oyiga [[1000000]] yig‘adi. Narxlar yiliga 8% o‘ssa, foizsiz yotgan pul 5 yilda sezilarli kuchini yo‘qotadi. Shuning uchun u pulni bo‘ladi: yostiqchani ishonchli omonatda saqlaydi, uzoq muddatli pulni esa bir nechta vositaga taqsimlaydi.",
- ch:["Avval xavfsizlik yostiqchasini yig‘ing, keyin investitsiyani boshlang","Yaqin 2–3 yilda kerak bo‘ladigan pulni investitsiyaga tikmang","Hamma jamg‘armani bitta joyda saqlamang — ularni taqsimlang","«Oyiga +50% kafolatlangan foyda» degan va’dalarga ishonmang","Qulay kunni kutishdan ko‘ra muntazam kichik badallar ishonchliroq"]},
-{t:"Xarajat odatlari: impulsiv xaridlar va reklama",tag:"Odatlar",min:6,
- intro:"Kutilmagan xaridlar — iroda kuchsizligi emas, do‘kon hiylalariga javob: chegirma taymerlari, «2 dona qoldi» yozuvlari va blogerlar reklamasi. O‘zingiz bilan kurashishdan ko‘ra ortiqcha vasvasalarni olib tashlash osonroq.",
- ex:"25 yoshli Temur kechqurun tasma ko‘rgandan keyin ovqat yetkazib berish va marketpleyslarga oyiga [[1500000]] sarflayotganini sezdi. U ortiqcha ilovalarni o‘chirdi va 48 soat qoidasini kiritdi: tovar savatda ikki kun turadi. Xaridlarning uchdan ikki qismini qilish istagi o‘z-o‘zidan yo‘qoldi.",
- ch:["Darhol sotib olishga undaydigan reklama va kanallardan chiqing","Rejalanmagan har qanday xarid uchun 48 soatlik kutish qoidasini yoqing","Onlayn do‘konlardan saqlangan bank kartalarini o‘chiring","Rejadan chiqmaslik uchun yoqimli mayda narsalarga kichik summa ajrating","Xarajatlaringizni o‘zingizni ayblamay, xotirjam baholang"]}
+uz: [
+  ["Inflyatsiya", "Vaqt o‘tishi bilan narxlarning o‘sishi. Shu sababli o‘sha pulga tobora kamroq narsa olish mumkin."],
+  ["Murakkab foiz", "Foiz nafaqat qo‘yilgan summaga, balki avval olingan foizlarga ham hisoblanadi. Muddat qancha uzun bo‘lsa, samara shuncha kuchli."],
+  ["Likvidlik", "Narsani yoki mablag‘ni yo‘qotishsiz qanchalik tez pulga aylantirish mumkinligi. Naqd pul va bank hisobi — yuqori likvidli, kvartira — yo‘q."],
+  ["Diversifikatsiya", "Bittasi arzonlashsa, hammasi yo‘qolmasligi uchun pulni turli vositalarga taqsimlash."],
+  ["Keshbek", "Sarflangan pulning bir qismini qaytarish. Faqat baribir olmoqchi bo‘lgan narsangizda foydali — aks holda ko‘proq sarflashga undaydi."],
+  ["Qarz yuki", "Daromadning qarz to‘lovlariga ketadigan qismi. 30% dan ko‘pi — xavotirli belgi."],
+  ["Xavfsizlik yostiqchasi", "3–6 oylik majburiy xarajatlarga yetadigan pul zaxirasi — daromad yo‘qolganda yoki shoshilinch xarajat chiqqanda."],
+  ["Depozit (omonat)", "Ma’lum muddatga foiz evaziga bankka qo‘yilgan pul. Ishonchli, lekin daromadi cheklangan."],
+  ["BNPL", "«Hozir ol — keyin to‘la». Byudjetdan ko‘proq xarid qilishga undaydigan muddatli to‘lov."],
+  ["Moliyaviy maqsad", "Aniq summa va muddat: «12 oyda [[12000000]] yig‘ish». Summa va sanasiz maqsad shunchaki orzu bo‘lib qoladi. Oylik badalni «Maqsad va kredit» kalkulyatori hisoblab beradi."],
+  ["Foizlarni kapitallashtirish", "Hisoblangan foizlar omonatga qo‘shiladi va keyingi foizlar kattaroq summaga hisoblanadi. Bu qancha tez-tez bo‘lsa, natija shuncha katta."],
+  ["Real daromadlilik", "Inflyatsiya chegirilgandagi daromad. Omonat yiliga 14% bersa-yu, narxlar 9% oshsa, aslida pulingiz taxminan 4,6% ga ko‘payadi."],
+  ["Annuitet to‘lov", "Butun muddat davomida bir xil oylik kredit to‘lovi. Boshida unda foiz ko‘proq, oxirida esa asosiy qarz ko‘proq bo‘ladi."],
+  ["Ortiqcha to‘lov", "Olingan summadan tashqari bankka qancha to‘lashingiz. Bu kreditning haqiqiy narxi."]
 ]
 };
+function hl(text, q) {
+  if (!q) return esc(text);
+  const lo = text.toLowerCase(); let out = "", i = 0, j;
+  while ((j = lo.indexOf(q, i)) >= 0) { out += esc(text.slice(i, j)) + "<mark>" + esc(text.slice(j, j + q.length)) + "</mark>"; i = j + q.length; }
+  return out + esc(text.slice(i));
+}
+function gloss() {
+  const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang], firstNew = list.length - GLOSS_NEW;
+  const items = list.map((g, i) => ({ t: g[0], d: moneyPlain(g[1]), n: i >= firstNew }));
+  const f = items.filter(g => (g.t + " " + g.d).toLowerCase().includes(q));
+  $("gl").innerHTML = f.length ? f.map(g => `<div class="card gl-card"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3><p class="hint">${hl(g.d, q)}</p></div>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
+  $("gCount").textContent = tr("gloss_count")(f.length, list.length);
+}
+$("gs").addEventListener("input", gloss);
 
-function getChkDone(i){
-  const arr=store["c"+i]||[];
-  return LESSONS[lang][i].ch.filter((_,j)=>arr[j]).length;
+/* ===== Отзывы ===== */
+const RV = { list: [], shown: 6, remote: false, busy: false, loaded: false, err: false, fresh: "" };
+RV.remote = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(REVIEWS_CFG.url || "") && typeof REVIEWS_CFG.key === "string" && REVIEWS_CFG.key.length > 20;
+const rvBase = () => REVIEWS_CFG.url.replace(/\/$/, "") + "/rest/v1/reviews";
+function rvHeaders(extra) { const h = Object.assign({ apikey: REVIEWS_CFG.key, "Content-Type": "application/json" }, extra || {}); if (/^eyJ/.test(REVIEWS_CFG.key)) h.Authorization = "Bearer " + REVIEWS_CFG.key; return h; }
+const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim().slice(0, n);
+function cleanRow(r) {
+  if (!r || typeof r !== "object") return null;
+  const rating = Math.round(+r.rating); if (!(rating >= 1 && rating <= 5)) return null;
+  const at = Date.parse(r.created_at);
+  return { id: String(r.id == null ? "" : r.id).slice(0, 40), name: clean(r.name, 40), rating, text: clean(r.text, 500), at: Number.isFinite(at) ? at : Date.now() };
 }
-function lessons(){
-  const list=LESSONS[lang];
-  $("lessons").innerHTML=list.map((l,i)=>{
-    const done=!!store["l"+i],cDone=getChkDone(i),cTot=l.ch.length;
-    const badge=done?tr("l_done"):(cDone>0?tr("l_steps")(cDone,cTot):tr("l_todo"));
-    return `<div class="card lesson" tabindex="0" role="button" data-i="${i}"><div class="meta"><span>${esc(l.tag)} · ${l.min} ${tr("l_min")} · ${tr("l_chk")} ${cDone}/${cTot}</span><span class="chip ${done?"":"no"}">${badge}</span></div><h3>${esc(l.t)}</h3><p class="hint" style="font-size:15px">${esc(l.intro.slice(0,110))}…</p></div>`;
-  }).join("");
-  document.querySelectorAll(".lesson").forEach(c=>{const f=()=>openL(+c.dataset.i);c.onclick=f;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
-  $("pb").style.width=list.filter((_,i)=>store["l"+i]).length/list.length*100+"%";
+function withTimeout(ms) { if (typeof AbortController !== "function") return {}; const c = new AbortController(); setTimeout(() => c.abort(), ms); return { signal: c.signal }; }
+async function rvLoad() {
+  if (!RV.remote) { RV.list = (Array.isArray(store.reviews) ? store.reviews : []).map(cleanRow).filter(Boolean); RV.loaded = true; rvRender(); return; }
+  RV.loaded = false; RV.err = false; rvRender();
+  try {
+    const res = await fetch(rvBase() + "?select=id,name,rating,text,created_at&order=created_at.desc&limit=300", Object.assign({ headers: rvHeaders(), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" }, withTimeout(12000)));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    RV.list = (Array.isArray(data) ? data : []).map(cleanRow).filter(Boolean);
+  } catch (e) { RV.err = true; }
+  RV.loaded = true; rvRender();
 }
-let open_=-1;
-function openL(i){
-  open_=i;const l=LESSONS[lang][i],d=!!store["l"+i],chk=store["c"+i]||[];
-  $("dbody").innerHTML=`<div class="meta hint">${esc(l.tag)} · ${l.min} ${tr("l_read")}</div><h2>${esc(l.t)}</h2><p>${money(esc(l.intro))}</p><div class="ex"><b>${tr("l_ex")}</b> ${money(esc(l.ex))}</div><h3>${tr("l_chk_h")(getChkDone(i),l.ch.length)}</h3><div class="checklist">${l.ch.map((c,j)=>`<label class="chk-item ${chk[j]?"done":""}"><input type="checkbox" data-ci="${j}" ${chk[j]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div><div class="row" style="margin:20px 0 0"><button class="btn" id="done">${d?tr("l_btn_unmark"):tr("l_btn_mark")}</button><button class="btn ghost" id="cl">${tr("l_btn_close")}</button></div>`;
-  $("dbody").querySelectorAll("input[type=checkbox]").forEach(cb=>cb.onchange=()=>{
-    if(!Array.isArray(store["c"+i]))store["c"+i]=[];
-    store["c"+i][+cb.dataset.ci]=cb.checked;
-    save();lessons();openL(i);
-  });
-  $("done").onclick=()=>{store["l"+i]=!store["l"+i];save();lessons();openL(i)};
-  $("cl").onclick=()=>$("dlg").close();
-  if(!$("dlg").open)$("dlg").showModal();
+function starsHTML(n) { let s = ""; for (let i = 1; i <= 5; i++) s += `<svg class="${i <= n ? "" : "off"}" aria-hidden="true"><use href="#i-star"/></svg>`; return s; }
+function rvDate(t) {
+  const d = new Date(t);
+  try { return lang === "uz" ? d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" }) : d.toLocaleDateString(LOC(), { day: "numeric", month: "short", year: "numeric" }); }
+  catch (e) { return d.toISOString().slice(0, 10); }
 }
-$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-
-/* ===== Квиз (RU / EN / UZ) ===== */
-const QUIZ_DATA={
-ru:{
-  profiles:{
-    high:["Спокойный стратег","У вас уже есть здоровые денежные привычки: вы сначала думаете, потом платите. Следующий шаг — довести подушку до 6 месяцев и начать регулярно вкладывать небольшие суммы."],
-    mid:["Осторожный эксперимент","Основные привычки у вас верные, но иногда мешают эмоции или слишком жёсткие рамки. Начните с автоперевода части зарплаты и паузы перед покупками."],
-    low:["Живу сегодняшним днём","Это нормально для начала пути. Сделайте один простой шаг: откройте отдельный счёт и переводите туда 10% в день зарплаты. Через пару месяцев заметите разницу."]
-  },
-  items:[
-    {lesson:0,q:"Пришла первая зарплата. Что сделаете в первую очередь?",o:[["Куплю то, о чём давно мечтал(а), остальное — потом",0,"Мечты важны, но без плана деньги закончатся раньше следующей зарплаты."],["Сразу отложу часть на отдельный счёт, остальное распределю",2,"Правило «заплати сначала себе» работает: накопления не зависят от силы воли."],["Отложу почти всё и буду жить на минимуме",1,"Дисциплина радует, но жёсткие ограничения быстро приводят к срыву."]]},
-    {lesson:0,q:"Друзья зовут в дорогое кафе, а в бюджете на отдых осталось немного.",o:[["Пойду и не буду смотреть на цены",0,"Один поход не страшен, но если так делать постоянно — бюджет развалится."],["Предложу место попроще или закажу что-то недорогое",2,"Вы сохраняете и общение с друзьями, и свой финансовый план."],["Откажусь и останусь дома",1,"Постоянный отказ от общения ради экономии быстро утомляет."]]},
-    {lesson:2,q:"Магазин предлагает телефон в рассрочку на 24 месяца «без переплат».",o:[["Беру: ежемесячный платёж небольшой",0,"Малый платёж — не повод покупать. Посчитайте общую нагрузку на бюджет."],["Посчитаю, какую долю дохода займёт платёж и есть ли у меня подушка",2,"Верно: рассрочка — это тоже долг, и его нужно вписать в бюджет."],["Возьму кредит побольше, чтобы купить модель подороже",0,"Покупка на эмоциях — самая дорогая ошибка."]]},
-    {lesson:1,q:"Вам срочно нужно оплатить незапланированную поездку на [[3000000]].",o:[["Возьму в долг или оформлю кредит",0,"Без подушки безопасности любая неожиданность превращается в долг."],["Возьму деньги из подушки безопасности, а потом пополню её",2,"Именно для таких случаев подушка и создаётся."],["Продам вещи или отменю все планы",1,"Выход есть, но подушка избавила бы вас от лишнего стресса."]]},
-    {lesson:3,q:"Увидели рекламу: «Вложи [[5000000]] — получай +30% каждый месяц».",o:[["Вложу: такой шанс нельзя упускать",0,"Обещания гарантированного высокого дохода — главный признак обмана."],["Проверю документы и лицензию, но скорее всего откажусь",2,"Здоровая осторожность — лучшая защита ваших денег."],["Спрошу совета у друзей и почитаю отзывы в соцсетях",1,"Отзывы легко подделать. Проверяйте только официальные реестры."]]},
-    {lesson:4,q:"Вечером в ленте видите вещь со скидкой «только сегодня».",o:[["Куплю сразу, пока не закончилась",0,"Таймер и спешка — уловки магазинов, которые толкают на лишние траты."],["Отложу решение на 48 часов",2,"Большинство спонтанных желаний за два дня проходит само."],["Закрою приложение и удалю его с телефона",1,"Радикальный шаг, но многим он помогает убрать лишние соблазны."]]}
-  ]
-},
-en:{
-  profiles:{
-    high:["Calm Strategist","You already have healthy money habits: you think before you pay. Next step — build your emergency buffer to 6 months and start investing small amounts regularly."],
-    mid:["Cautious Experimenter","Your core instincts are solid, though emotions or strict limits sometimes get in the way. Start with an automatic payday transfer and a 48-hour pause rule."],
-    low:["Living in the Moment","Totally normal at the start of your journey. Take one simple step: open a separate account and move 10% on payday. You will feel the difference in two months."]
-  },
-  items:[
-    {lesson:0,q:"Your first paycheck just arrived. What do you do first?",o:[["Buy what I wanted for a long time, then see what is left",0,"Wishes matter, but without a plan the money runs out before next payday."],["Move a share to a separate savings account first, then plan the rest",2,"Paying yourself first works because saving does not depend on daily willpower."],["Save almost everything and live on bare minimum",1,"Discipline is good, but strict deprivation quickly leads to burnout."]]},
-    {lesson:0,q:"Friends invite you to an expensive café, and your leisure budget is low.",o:[["Go anyway and ignore the prices",0,"One night out is fine, but making it a habit breaks your budget."],["Suggest a cheaper spot or order something modest",2,"You protect both your social life and your money plan."],["Say no and stay home alone",1,"Constantly skipping social life just to save money drains your energy."]]},
-    {lesson:2,q:"A store offers a phone on a 24-month “zero-interest” installment plan.",o:[["Take it — the monthly payment looks small",0,"A small monthly payment is not a reason to buy. Check total debt load first."],["Check its share of my income and make sure I have an emergency buffer",2,"Right: an installment plan is still debt and must fit your budget."],["Take a bigger loan to buy a more expensive model",0,"Emotional upgrading is one of the costliest mistakes."]]},
-    {lesson:1,q:"You suddenly need [[3000000]] for an urgent, unplanned trip.",o:[["Borrow money or take a quick loan",0,"Without a safety buffer, every surprise turns into debt."],["Use my emergency fund and refill it afterward",2,"That is exactly what an emergency fund is built for."],["Sell personal items or cancel everything",1,"It works in a pinch, but a buffer would save you the stress."]]},
-    {lesson:3,q:"You see an ad: “Invest [[5000000]] — earn +30% every month!”",o:[["Jump in — cannot miss this chance",0,"Guaranteed sky-high profits are the #1 sign of a scam."],["Check official licensing and terms — and likely walk away",2,"Healthy caution is the best protection for your money."],["Ask friends and read social media comments",1,"Online reviews are easy to fake. Check official regulators only."]]},
-    {lesson:4,q:"Late at night, you spot an item on a “today only” flash sale.",o:[["Buy right away before it sells out",0,"Timers and urgency are store tricks designed to push extra spending."],["Wait 48 hours before deciding",2,"Most impulse urges fade away on their own within two days."],["Close and delete the shopping app",1,"A bold step, though removing temptations works well for many people."]]}
-  ]
-},
-uz:{
-  profiles:{
-    high:["Xotirjam strateg","Sizda sog‘lom moliyaviy odatlar allaqachon bor: avval o‘ylaysiz, keyin to‘laysiz. Keyingi qadam — yostiqchani 6 oygacha yetkazish va muntazam kichik summalarni investitsiya qilish."],
-    mid:["Ehtiyotkor tajribachi","Asosiy odatlaringiz to‘g‘ri, lekin ba’zan hissiyot yoki haddan tashqari qattiq cheklov xalaqit beradi. Maosh kuni avtomatik pul o‘tkazish va 48 soatlik kutish qoidasidan boshlang."],
-    low:["Bugungi kun bilan yashovchi","Yo‘l boshida bu tabiiy holat. Bitta oddiy qadam tashlang: alohida hisob oching va maosh kuni 10% o‘tkazing. Ikki oyda farqni sezasiz."]
-  },
-  items:[
-    {lesson:0,q:"Birinchi maosh tushdi. Birinchi navbatda nima qilasiz?",o:[["Anchadan beri orzu qilgan narsamni olaman, qolganini keyin ko‘ramiz",0,"Orzular muhim, lekin rejasiz pul keyingi maoshgacha yetmay tugaydi."],["Darhol bir qismini alohida hisobga o‘tkazaman, qolganini taqsimlayman",2,"«Avval o‘zingga to‘la» qoidasi ishlaydi: jamg‘arma iroda kuchiga bog‘liq bo‘lmaydi."],["Deyarli hammasini yig‘aman va eng minimumda yashayman",1,"Intizom yaxshi, lekin qattiq cheklov tez charchashga olib keladi."]]},
-    {lesson:0,q:"Do‘stlaringiz qimmat kafega chaqiryapti, hordiq byudjetida esa kam pul qolgan.",o:[["Boraman va narxlarga qaramayman",0,"Bir martalik chiqish qo‘rqinchli emas, lekin doimiy bo‘lsa byudjetni buzadi."],["Oddiyroq joy taklif qilaman yoki arzonroq narsa buyurtma qilaman",2,"Siz ham do‘stlar bilan muloqotni, ham moliyaviy rejangizni saqlab qolasiz."],["Rad etaman va uyda qolaman",1,"Tejash uchun doim muloqotdan voz kechish tez charchatadi."]]},
-    {lesson:2,q:"Do‘kon telefonni 24 oyga «ortiqcha to‘lovsiz» muddatli to‘lovga taklif qilyapti.",o:[["Olaman: oylik to‘lovi kichkina ekan",0,"Kichik to‘lov sotib olishga sabab emas. Avval umumiy qarz yukini hisoblang."],["To‘lov daromadimning necha foizini olishini va yostiqcham borligini tekshiraman",2,"To‘g‘ri: muddatli to‘lov ham qarz va uni byudjetga sig‘dirish kerak."],["Qimmatroq model olish uchun kattaroq kredit olaman",0,"Hissiyotga berilib xarid qilish — eng qimmat xato."]]},
-    {lesson:1,q:"Sizga kutilmagan safar uchun zudlik bilan [[3000000]] to‘lash kerak bo‘lib qoldi.",o:[["Qarz olaman yoki kredit rasmiylashtiraman",0,"Xavfsizlik yostiqchasisiz har qanday kutilmagan holat qarzga aylanadi."],["Xavfsizlik yostiqchasidan olaman, keyin yana to‘ldirib qo‘yaman",2,"Yostiqcha aynan shunday vaziyatlar uchun yaratiladi."],["Narsalarimni sotaman yoki hamma rejalarni bekor qilaman",1,"Chiqish yo‘li bor, lekin yostiqcha sizni ortiqcha stressdan asrardi."]]},
-    {lesson:3,q:"Reklama ko‘rdingiz: «[[5000000]] tik — har oy +30% daromad ol».",o:[["Tikaman: bunday imkoniyatni qo‘ldan boy berib bo‘lmaydi",0,"Kafolatlangan yuqori daromad va’dasi — aldashning asosiy belgisi."],["Hujjat va litsenziyani tekshiraman, lekin katta ehtimol bilan rad etaman",2,"Sog‘lom ehtiyotkorlik — pulingizning eng yaxshi himoyasi."],["Do‘stlardan maslahat so‘rayman va izohlarni o‘qiyman",1,"Izohlarni soxtalashtirish oson. Faqat rasmiy ro‘yxatlarni tekshiring."]]},
-    {lesson:4,q:"Kechqurun tasmada «faqat bugun» chegirmali narsani ko‘rib qoldingiz.",o:[["Tugab qolmasidan darhol sotib olaman",0,"Taymer va shoshirish — ortiqcha xarajatga undaydigan do‘kon hiylalari."],["Qarorni 48 soatga kechiktiraman",2,"Kutilmagan istaklarning aksariyati ikki kunda o‘z-o‘zidan o‘tib ketadi."],["Ilovani yopaman va telefondan o‘chirib tashlayman",1,"Keskin qadam, lekin ko‘pchilikka ortiqcha vasvasalardan qutulishga yordam beradi."]]}
-  ]
-}
-};
-
-let qi=0,qs=0,qAns=[];
-function restartQuiz(){qi=0;qs=0;qAns=[];quiz()}
-function quiz(){
-  const b=$("qbox"),qd=QUIZ_DATA[lang],items=qd.items;
-  if(qi>=items.length){
-    const mx=items.length*2,p=qs/mx;
-    const r=p>=.8?qd.profiles.high:p>=.45?qd.profiles.mid:qd.profiles.low;
-    const weakIdx=qAns.findIndex(x=>x<2);
-    const recLessonIdx=weakIdx>=0?items[weakIdx].lesson:3;
-    const recLesson=LESSONS[lang][recLessonIdx];
-    b.innerHTML=`<div class="card"><div class="eyebrow">${tr("q_prof_eyebrow")}</div><h2>${esc(r[0])}</h2><p>${esc(r[1])}</p><p class="hint">${tr("q_score")(qs,mx)}</p><div class="rec-box"><div>${tr("q_rec")(esc(recLesson.t),esc(recLesson.tag),recLesson.min)}</div><button class="btn sm" id="goLesson">${tr("q_go_lesson")}</button></div><div class="row" style="margin:18px 0 0"><button class="btn ghost" id="rs">${tr("q_again")}</button></div></div>`;
-    $("goLesson").onclick=()=>{location.hash="learn";setTimeout(()=>openL(recLessonIdx),220)};
-    $("rs").onclick=restartQuiz;return;
+function rvRender() {
+  const L = RV.list, n = L.length, avg = n ? L.reduce((a, r) => a + r.rating, 0) / n : 0;
+  $("rvAvg").textContent = n ? avg.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "—";
+  $("rvAvg").classList.toggle("empty", !n);
+  $("rvStarsFill").style.width = (avg / 5 * 100) + "%";
+  $("rvCount").textContent = tr("rv_count")(n);
+  const dist = [0, 0, 0, 0, 0, 0]; L.forEach(r => dist[r.rating]++);
+  $("rvDist").innerHTML = [5, 4, 3, 2, 1].map(k => `<div class="dr"><span>${k}★</span><div class="db"><span style="width:${n ? dist[k] / n * 100 : 0}%"></span></div><span>${dist[k]}</span></div>`).join("");
+  $("rvDemo").hidden = RV.remote;
+  const box = $("rvList"); box.textContent = "";
+  if (!RV.loaded) { for (let i = 0; i < 3; i++) { const s = document.createElement("div"); s.className = "skel"; box.appendChild(s); } $("rvMore").hidden = true; return; }
+  if (RV.err || !n) {
+    const e = document.createElement("div"); e.className = "rv-empty"; e.textContent = RV.err ? tr("rv_load_err") : tr("rv_empty"); box.appendChild(e);
+    $("rvMore").hidden = true; return;
   }
-  const q=items[qi];
-  b.innerHTML=`<div class="q-head"><div class="qn">${tr("q_step")(qi+1,items.length)}</div>${qi>0?`<button class="btn ghost sm" id="qReset">${tr("q_restart")}</button>`:""}</div><h3 style="font-size:21px;margin:8px 0 16px">${money(esc(q.q))}</h3>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")+`<div id="ex"></div>`;
-  if($("qReset"))$("qReset").onclick=restartQuiz;
-  b.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
-    const o=q.o[+btn.dataset.i];qs+=o[1];qAns[qi]=o[1];
-    b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const s=q.o[+x.dataset.i][1];if(x===btn||s==2)x.classList.add(s==2?"good":s==1?"mid":"bad")});
-    $("ex").innerHTML=`<div class="note">${esc(o[2])}</div><div class="row" style="margin:16px 0 0"><button class="btn" id="nx">${qi==items.length-1?tr("q_res"):tr("q_next")}</button><button class="btn ghost" id="qReset2">${tr("q_restart")}</button></div>`;
-    $("nx").onclick=()=>{qi++;quiz()};
-    $("qReset2").onclick=restartQuiz;
+  L.slice(0, RV.shown).forEach((r, idx) => {
+    const it = document.createElement("article"); it.className = "rv-item" + (RV.fresh && r.id === RV.fresh && idx === 0 ? " fresh" : "");
+    const name = r.name || tr("rv_guest");
+    const av = document.createElement("span"); av.className = "rv-av c" + (Math.abs(hash(name)) % 4); av.textContent = Array.from(name)[0].toUpperCase(); av.setAttribute("aria-hidden", "true");
+    const body = document.createElement("div"); body.className = "rv-body";
+    const meta = document.createElement("div"); meta.className = "rv-meta";
+    const b = document.createElement("b"); b.textContent = name;
+    const st = document.createElement("span"); st.className = "rv-st"; st.innerHTML = starsHTML(r.rating); st.setAttribute("aria-label", r.rating + " / 5"); st.setAttribute("role", "img");
+    const dt = document.createElement("time"); dt.dateTime = new Date(r.at).toISOString(); dt.textContent = rvDate(r.at);
+    meta.append(b, st, dt); body.appendChild(meta);
+    if (r.text) { const p = document.createElement("p"); p.className = "rv-txt"; p.textContent = r.text; body.appendChild(p); }
+    it.append(av, body); box.appendChild(it);
   });
+  RV.fresh = "";
+  $("rvMore").hidden = n <= RV.shown;
 }
-
-/* ===== Глоссарий (включая новые термины из функционала) ===== */
-const GLOSS_DATA={
-ru:[
-  ["Инфляция","Рост цен со временем. Из-за неё на ту же сумму через год можно купить меньше товаров."],
-  ["Реальная покупательная способность","Сколько реальных товаров и услуг можно купить на ваши накопления с учётом роста цен (инфляции)."],
-  ["Сложный процент","Начисление процентов не только на вложенную сумму, но и на уже накопленные проценты. Чем дольше срок, тем быстрее растёт капитал."],
-  ["Капитализация процентов","Присоединение начисленных процентов к основной сумме вклада, чтобы в следующем месяце процент считался уже от большей суммы."],
-  ["Финансовая цель","Конкретная покупка или запас с точной суммой и сроком: например, «накопить [[15000000]] за 12 месяцев»."],
-  ["Обратный расчёт цели","Способ планирования, когда вы сначала задаёте нужную сумму и дату, а калькулятор считает, сколько откладывать каждый месяц."],
-  ["Ликвидность","Насколько быстро накопления можно превратить в обычные деньги без потери суммы. Наличные и счёт — быстрые, квартира — нет."],
-  ["Диверсификация","Распределение денег по разным инструментам, чтобы падение одного не затронуло все сбережения."],
-  ["Кэшбэк","Возврат части потраченных денег. Полезен только для запланированных покупок, иначе провоцирует тратить лишнее."],
-  ["Долговая нагрузка","Доля ежемесячного дохода, которая уходит на выплаты по кредитам и рассрочкам. Выше 30% — опасный уровень."],
-  ["Подушка безопасности","Денежный запас на 3–6 месяцев обязательных расходов на случай потери работы или срочных трат."],
-  ["Депозит (вклад)","Деньги, которые вы передаёте банку на хранение под процент на определённый срок."],
-  ["BNPL (оплата частями)","Покупка в рассрочку на несколько платежей. Удобна, но легко незаметно перегрузить бюджет."]
-],
-en:[
-  ["Inflation","The steady rise in prices over time, meaning the same money buys fewer goods later."],
-  ["Real Purchasing Power","How many actual goods and services your savings can buy after accounting for price growth (inflation)."],
-  ["Compound Interest","Earning interest not only on your initial deposit, but also on past interest. The longer you save, the faster it grows."],
-  ["Interest Compounding","Adding earned interest back into your main balance so future interest is calculated on a larger sum."],
-  ["Financial Goal","A clear purchase or reserve with an exact price and deadline: e.g., “save [[15000000]] in 12 months.”"],
-  ["Reverse Goal Planning","Working backward from a target amount and deadline to find the exact monthly saving step required."],
-  ["Liquidity","How fast an asset can be turned into usable cash without losing value. Cash and bank accounts are fast; real estate is slow."],
-  ["Diversification","Spreading money across several assets so a drop in one does not wipe out all your savings."],
-  ["Cashback","A partial refund on purchases. Helpful only on planned buys — otherwise it tempts you to spend extra."],
-  ["Debt Load","The share of your monthly income spent on loans and installments. Above 30% is a warning zone."],
-  ["Emergency Fund","A cash reserve covering 3–6 months of essential bills for job loss or sudden emergencies."],
-  ["Bank Deposit","Money placed in a bank for a set period to earn predictable interest."],
-  ["BNPL (Buy Now, Pay Later)","Splitting a purchase into short-term installments. Convenient, yet easy to overload your monthly budget."]
-],
-uz:[
-  ["Inflyatsiya","Vaqt o‘tishi bilan narxlarning o‘sishi. Shu sababli bir xil pulga keyinchalik kamroq narsa sotib olish mumkin."],
-  ["Haqiqiy xarid qobiliyati","Narxlar o‘sishi (inflyatsiya) hisobga olinganda jamg‘armangizga qancha real tovar va xizmat sotib olish mumkinligi."],
-  ["Murakkab foiz","Foizlarning nafaqat kiritilgan asosiy summaga, balki avval yig‘ilgan foizlarga ham qo‘shilishi. Muddat uzoq bo‘lsa, mablag‘ tezroq o‘sadi."],
-  ["Foizlarni kapitallash","Hisoblangan foizlarni asosiy omonat summasiga qo‘shish — keyingi oyda foiz kattaroq summadan hisoblanadi."],
-  ["Moliyaviy maqsad","Aniq summasi va muddati belgilangan xarid yoki zaxira: masalan, «12 oyda [[15000000]] yig‘ish»."],
-  ["Maqsadni teskari hisoblash","Avval kerakli summa va muddatni belgilab, har oy qancha pul ajratish kerakligini aniqlash usuli."],
-  ["Likvidlik","Jamg‘armani qiymatini yo‘qotmasdan qanchalik tez naqd pulga aylantirish mumkinligi. Naqd pul va hisob — tez, uy-joy — sekin."],
-  ["Diversifikatsiya","Bitta vosita pasayganda hamma jamg‘arma zarar ko‘rmasligi uchun pulni turli joylarga taqsimlash."],
-  ["Keshbek","Xariddan sarflangan pulning bir qismini qaytarish. Faqat rejalashtirilgan xaridlarda foydali — aks holda ortiqcha xarajatga undaydi."],
-  ["Qarz yuki","Oylik daromadning kredit va muddatli to‘lovlarga ketadigan qismi. 30% dan yuqorisi — xavfli daraja."],
-  ["Xavfsizlik yostiqchasi","Ish yo‘qotilganda yoki shoshilinch chiqimlarda 3–6 oylik majburiy xarajatlarni qoplaydigan pul zaxirasi."],
-  ["Depozit (omonat)","Ma’lum muddatga foiz daromadi olish uchun bankka qo‘yilgan pul mablag‘i."],
-  ["BNPL (bo‘lib to‘lash)","Xarid pulini bir nechta to‘lovga bo‘lish. Qulay, lekin byudjetni sezdirmay og‘irlashtirishi mumkin."]
-]
-};
-
-function gloss(){
-  const q=$("gs").value.trim().toLowerCase(),list=GLOSS_DATA[lang];
-  const f=list.filter(g=>(g[0]+g[1]).toLowerCase().includes(q));
-  $("gl").innerHTML=f.length?f.map(g=>`<div class="card"><h3>${esc(g[0])}</h3><p class="hint" style="font-size:15px;margin:0">${money(esc(g[1]))}</p></div>`).join(""):`<p class="hint">${tr("gloss_empty")}</p>`;
-}
-$("gs").oninput=gloss;
-
-/* ===== Отзывы и оценка (хранение и отображение общей ленты) ===== */
-const DEFAULT_REVIEWS=[
-  {name:"Сардор",stars:5,text:"Очень спокойный и понятный сайт без сложных графиков. Калькулятор цели помог рассчитать, сколько откладывать на ноутбук.",date:"28.11.2026"},
-  {name:"Нилуфар",stars:5,text:"Понравились уроки с чек-листами и переход на узбекский язык. Удобно пользоваться прямо с телефона.",date:"30.11.2026"}
-];
-let selectedStars=5;
-function getReviews(){
-  if(!Array.isArray(store.reviews)||!store.reviews.length){
-    store.reviews=[...DEFAULT_REVIEWS];
-    save();
-  }
-  return store.reviews;
-}
-function paintStars(val){
-  document.querySelectorAll("#starPicker button").forEach(btn=>{
-    btn.classList.toggle("on",+btn.dataset.v<=val);
-  });
-}
-document.querySelectorAll("#starPicker button").forEach(btn=>{
-  btn.onmouseenter=()=>paintStars(+btn.dataset.v);
-  btn.onclick=()=>{selectedStars=+btn.dataset.v;paintStars(selectedStars)};
-});
-$("starPicker").onmouseleave=()=>paintStars(selectedStars);
-
-function renderReviews(){
-  const list=getReviews();
-  const avg=(list.reduce((s,x)=>s+(+x.stars||5),0)/list.length).toFixed(1);
-  const rounded=Math.round(+avg);
-  $("revAvgVal").textContent=avg;
-  $("revAvgStars").textContent="★".repeat(rounded)+"☆".repeat(5-rounded);
-  $("revCountText").textContent=tr("rev_count")(list.length);
-  $("revList").innerHTML=list.map(item=>{
-    const st=Math.min(5,Math.max(1,+item.stars||5));
-    return `<div class="card rev-item"><div class="rev-item-head"><span class="rev-author">${esc(item.name)}</span><span class="rev-stars" aria-label="${st} из 5">${"★".repeat(st)}${"☆".repeat(5-st)}</span></div><p class="rev-body">${esc(item.text)}</p><div class="rev-date">${esc(item.date||"")}</div></div>`;
-  }).join("");
-}
-
-$("revForm").onsubmit=e=>{
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+$("rvMore").addEventListener("click", () => { RV.shown += 6; rvRender(); });
+function rvMsg(t, cls) { const m = $("rvMsg"); m.hidden = false; setNote(m, t, cls, false); clearTimeout(m._t); m._t = setTimeout(() => { m.hidden = true; m._k = undefined; }, 6000); }
+function updChars() { $("rvChars").textContent = $("rvText").value.length + " / 500"; }
+$("rvText").addEventListener("input", updChars);
+$("rvForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const name=$("revName").value.trim();
-  const text=$("revText").value.trim();
-  const st=$("revStatus");
-  if(!name||!text){
-    st.style.color="var(--bad)";
-    st.textContent=tr("rev_err");
-    return;
-  }
-  const now=new Date();
-  const dd=String(now.getDate()).padStart(2,"0");
-  const mm=String(now.getMonth()+1).padStart(2,"0");
-  const yyyy=now.getFullYear();
-  const list=getReviews();
-  list.unshift({name:name.slice(0,40),stars:selectedStars,text:text.slice(0,320),date:`${dd}.${mm}.${yyyy}`});
-  store.reviews=list.slice(0,50);
-  save();
-  $("revName").value="";
-  $("revText").value="";
-  selectedStars=5;
-  paintStars(5);
-  st.style.color="var(--em)";
-  st.textContent=tr("rev_ok");
-  renderReviews();
-  setTimeout(()=>{st.textContent=""},3000);
-};
+  if (RV.busy) return;
+  if ($("rvHp").value) { rvMsg(tr("rv_sent"), "ok"); $("rvForm").reset(); return; } // ловушка для ботов
+  const chk = document.querySelector('#rvStars input:checked'), rating = chk ? +chk.value : 0;
+  if (!rating) { rvMsg(tr("rv_need"), "warn"); const s = $("rvStars"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); return; }
+  const wait = 60000 - (Date.now() - (+store.rvLast || 0));
+  if (wait > 0) { rvMsg(tr("rv_wait")(Math.ceil(wait / 1000)), "warn"); return; }
+  const row = { name: clean($("rvName").value, 40), rating, text: clean($("rvText").value, 500), lang };
+  const btn = $("rvSubmit"), lbl = btn.querySelector("span");
+  RV.busy = true; btn.disabled = true; lbl.textContent = tr("rv_sending");
+  try {
+    let added;
+    if (RV.remote) {
+      const res = await fetch(rvBase(), Object.assign({ method: "POST", headers: rvHeaders({ Prefer: "return=representation" }), body: JSON.stringify(row), credentials: "omit", referrerPolicy: "no-referrer" }, withTimeout(12000)));
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json(); added = cleanRow(Array.isArray(d) ? d[0] : d);
+    } else {
+      const c = Object.assign({ id: "l" + Date.now(), created_at: new Date().toISOString() }, row);
+      store.reviews = [c].concat(Array.isArray(store.reviews) ? store.reviews : []).slice(0, 50);
+      added = cleanRow(c);
+    }
+    if (added) { RV.list.unshift(added); RV.fresh = added.id; }
+    store.rvLast = Date.now(); save();
+    $("rvForm").reset(); updChars(); rvMsg(tr("rv_sent"), "ok"); rvRender();
+  } catch (err) { rvMsg(tr("rv_err"), "warn"); }
+  finally { RV.busy = false; btn.disabled = false; lbl.textContent = tr("rv_send"); }
+});
 
-function renderAll(){
-  document.querySelectorAll("#cur button").forEach(x=>x.classList.toggle("on",x.dataset.c===cur));
-  calc1();calc2();calc3();lessons();gloss();
-  if($("dlg").open&&open_>=0)openL(open_);
-  quizRefresh();
+/* ===== Навигация и прокрутка ===== */
+const SECS = ["home", "calc", "learn", "quiz", "gloss", "team", "reviews"];
+let active = "", userScrolled = false;
+const hh = () => $("hdr").offsetHeight;
+function setHash(id) {
+  const h = id === "home" ? "" : "#" + id;
+  if (location.hash === h || (!h && !location.hash)) return;
+  try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
 }
-function quizRefresh(){if(qi<QUIZ_DATA[lang].items.length&&!document.querySelector(".opt:disabled"))quiz()}
+function goTo(id, smooth) {
+  const el = $(id); if (!el) return;
+  const head = el.querySelector(".sec-head") || el;
+  const y = id === "home" ? 0 : Math.max(0, head.getBoundingClientRect().top + window.pageYOffset - hh() - 18);
+  try { window.scrollTo({ top: y, behavior: smooth && !RM ? "smooth" : "auto" }); } catch (e) { window.scrollTo(0, y); }
+  setHash(id); replayHead(id);
+}
+function replayHead(id) {
+  const h = $(id) && $(id).querySelector(".sec-head");
+  if (!h || !h.classList.contains("in") || RM) return;
+  h.classList.remove("in"); void h.offsetWidth; h.classList.add("in");
+}
+function moveInd() {
+  const ind = $("navInd"), nav = $("nav"), b = $$("#nav button").find(x => x.dataset.v === active);
+  $$("#nav button").forEach(x => { const on = x === b; x.classList.toggle("on", on); if (on) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+  if (!b) { ind.style.opacity = "0"; return; }
+  ind.style.opacity = "1"; ind.style.width = b.offsetWidth + "px"; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (nav.scrollWidth > nav.clientWidth + 2) {
+    const l = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
+    try { nav.scrollTo({ left: l, behavior: RM ? "auto" : "smooth" }); } catch (e) { nav.scrollLeft = l; }
+  }
+}
+const decs = $$(".dec");
+let scRaf = 0;
+function onScroll() {
+  scRaf = 0;
+  const y = window.pageYOffset, dh = document.documentElement.scrollHeight - innerHeight;
+  $("prog").style.transform = `scaleX(${dh > 0 ? Math.min(1, y / dh) : 0})`;
+  $("hdr").classList.toggle("scrolled", y > 8);
+  $("toTop").classList.toggle("show", y > innerHeight * .9);
+  if (!RM) decs.forEach(d => d.style.setProperty("--py", (y * (+d.dataset.p || 0)).toFixed(1) + "px"));
+  const lim = hh() + innerHeight * .35;
+  let a = "home";
+  SECS.forEach(id => { const el = $(id); if (el && el.getBoundingClientRect().top <= lim) a = id; });
+  if (dh > 0 && y >= dh - 4) a = SECS[SECS.length - 1];
+  if (a !== active) { active = a; moveInd(); if (userScrolled) setHash(a); }
+}
+window.addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFrame(onScroll); }, { passive: true });
+["wheel", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, () => { userScrolled = true; }, { passive: true, once: true }));
+let rzT = 0;
+let lastW = innerWidth;
+window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { root.style.setProperty("--hh", hh() + "px"); moveInd(); allSegs(); onScroll(); if (innerWidth !== lastW) { lastW = innerWidth; calc1(); } }, 120); }, { passive: true });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECS.includes(h)) goTo(h, true); });
+$$("#nav button").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.v, true); }));
+$$("[data-go]").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.go, true); }));
+$("logoBtn").addEventListener("click", () => goTo("home", true));
+$("toTop").addEventListener("click", () => goTo("home", true));
 
-applyLang();show(false);renderAll();quiz();renderReviews();
+/* ===== Появление блоков при прокрутке ===== */
+const ON_IN = { calc: growChart };
+function setupReveal() {
+  const sh = $$(".sec-head"), rv = $$(".rv"), rg = $$(".rv-g");
+  rv.forEach(el => { const sib = $$(":scope > .rv", el.parentNode); const i = sib.indexOf(el); if (i > 0) el.style.setProperty("--d", Math.min(i, 4) * 90 + "ms"); });
+  const reveal = t => {
+    t.classList.add("in");
+    if (t.classList.contains("rv-g")) { Array.prototype.forEach.call(t.children, (c, i) => c.style.setProperty("--i", Math.min(i, 8))); setTimeout(() => t.classList.add("settled"), 1500); }
+    if (t.classList.contains("rv")) setTimeout(() => { t.classList.remove("rv", "in"); t.style.removeProperty("--d"); }, 1300);
+    if (t.classList.contains("sec-head")) { const s = t.closest(".view"); if (s && ON_IN[s.id]) ON_IN[s.id](); }
+  };
+  if (RM || !("IntersectionObserver" in window)) { sh.concat(rv, rg).forEach(reveal); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); reveal(en.target); } }), { threshold: .1, rootMargin: "0px 0px -6% 0px" });
+  sh.concat(rv, rg).forEach(el => io.observe(el));
+}
+
+/* ===== Отклик интерфейса: «волна» при нажатии и подсветка карточек ===== */
+const RIPPLE = ".btn,.opt,.seg button,nav button,.tech-contact,.lesson,.to-top";
+document.addEventListener("pointerdown", e => {
+  if (RM || e.button > 0) return;
+  const host = e.target.closest && e.target.closest(RIPPLE); if (!host || host.disabled) return;
+  const r = host.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement("span");
+  s.className = "rp"; s.style.width = s.style.height = d + "px"; s.style.left = (e.clientX - r.left - d / 2) + "px"; s.style.top = (e.clientY - r.top - d / 2) + "px";
+  if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  host.appendChild(s); setTimeout(() => s.remove(), 700);
+}, { passive: true });
+if (FINE && !RM) {
+  let pmRaf = 0, last = null;
+  document.addEventListener("pointermove", e => {
+    last = e; if (pmRaf) return;
+    pmRaf = requestAnimationFrame(() => {
+      pmRaf = 0; const c = last.target.closest && last.target.closest(".card"); if (!c) return;
+      const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (last.clientX - r.left) + "px"); c.style.setProperty("--my", (last.clientY - r.top) + "px");
+    });
+  }, { passive: true });
+}
+
+/* ===== Общая перерисовка ===== */
+function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); if (openIdx >= 0 && dlg.open) openL(openIdx); quiz(false); gloss(); }
+function renderAll() {
+  $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+  renderMoney(); lessons(); rvRender(); updChars();
+  requestAnimationFrame(() => { allSegs(); moveInd(); });
+}
+$$("#cur button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.c === cur) return;
+  cur = b.dataset.c; store.cur = cur; save(); renderAll();
+}));
+
+/* ===== Запуск ===== */
+applyTheme(store.theme || "auto");
+bindFields();
+applyLang();
+setTab(store.tab);
+renderAll();
+quiz(false);
+rvLoad();
+root.style.setProperty("--hh", hh() + "px");
+setupReveal();
+onScroll();
+(function initialHash() {
+  const h = location.hash.slice(1);
+  if (SECS.includes(h) && h !== "home") { requestAnimationFrame(() => goTo(h, false)); window.addEventListener("load", () => { if (!userScrolled) goTo(h, false); }, { once: true }); }
+})();
+root.classList.add("ready");
+setTimeout(() => $("home").classList.add("settled"), 2600);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { allSegs(); moveInd(); root.style.setProperty("--hh", hh() + "px"); });
