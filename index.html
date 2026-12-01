@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="init.js"></script>
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="init.js?v=3"></script>
+<script src="script.js?v=3" defer></script>
 </head>
 <body>
 <!-- ===== Набор иконок ===== -->
@@ -71,6 +71,7 @@
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M8 8.5H6.5A1.5 1.5 0 0 0 5 10v9.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V10a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
 </svg>
 
@@ -129,7 +130,9 @@
   <div class="row hero-in">
     <button type="button" class="btn" data-go="calc"><svg class="ic"><use href="#i-calc"/></svg><span data-i18n="home_btn1">Открыть калькуляторы</span></button>
     <button type="button" class="btn ghost" data-go="learn"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="home_btn2">Начать с урока</span></button>
+    <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
   </div>
+  <div class="ios-hint" id="iosHint" hidden><svg class="ic"><use href="#i-ios-share"/></svg><span data-i18n="ios_hint"></span></div>
   <div class="grid g4 rv-g">
     <div class="card principle"><div class="p-top"><b>01</b><svg class="ic"><use href="#i-shield"/></svg></div><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint big" data-i18n="p1_d"></p></div>
     <div class="card principle"><div class="p-top"><b>02</b><svg class="ic"><use href="#i-wallet"/></svg></div><h3 data-i18n="p2_t">Учёт без самокритики</h3><p class="hint big" data-i18n="p2_d"></p></div>
@@ -401,7 +404,7 @@
   </div>
 </section>
 </main>
-<footer><button type="button" class="btn ghost sm" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button><p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p></footer>
+<footer><p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p></footer>
 
 <button type="button" class="to-top" id="toTop" data-i18n-title="a_top"><svg class="ic"><use href="#i-up"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

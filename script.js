@@ -127,6 +127,7 @@ ru: {
   ach_goal: ["Есть цель", "Цель рассчитана в калькуляторе"], ach_share: ["Делюсь знанием", "Вы поделились расчётом"], ach_review: ["Голос", "Вы оставили отзыв"], ach_tour: ["Исследователь", "Вы заглянули во все разделы"],
   ach_locked: "Пока не открыто",
   rv_reply: "Ответ команды", install: "Установить приложение",
+  ios_hint: "На iPhone и iPad: нажмите «Поделиться» внизу экрана, затем «На экран „Домой“». Сайт появится среди приложений.",
   footer: "Материалы созданы для обучения и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные."
 },
 en: {
@@ -226,6 +227,7 @@ en: {
   ach_goal: ["Got a goal", "Calculated a goal"], ach_share: ["Sharing knowledge", "Shared a calculation"], ach_review: ["Your voice", "Left a review"], ach_tour: ["Explorer", "Visited every section"],
   ach_locked: "Not unlocked yet",
   rv_reply: "Team reply", install: "Install app",
+  ios_hint: "On iPhone and iPad: tap Share at the bottom of the screen, then “Add to Home Screen”. The site will appear with your apps.",
   footer: "Educational content only; not investment advice. Exchange rates and returns in the examples are illustrative."
 },
 uz: {
@@ -325,6 +327,7 @@ uz: {
   ach_goal: ["Maqsad bor", "Kalkulyatorda maqsad hisoblandi"], ach_share: ["Bilim ulashish", "Hisob-kitob ulashildi"], ach_review: ["Fikr egasi", "Sharh qoldirildi"], ach_tour: ["Tadqiqotchi", "Barcha bo‘limlar ko‘rib chiqildi"],
   ach_locked: "Hali ochilmagan",
   rv_reply: "Jamoa javobi", install: "Ilovani o‘rnatish",
+  ios_hint: "iPhone va iPad’da: ekran pastidagi «Ulashish» tugmasini, so‘ng «Bosh ekranga qo‘shish» (Add to Home Screen) bandini bosing. Sayt ilovalar qatorida paydo bo‘ladi.",
   footer: "Materiallar o‘quv maqsadida tayyorlangan va investitsiya tavsiyasi emas. Misollardagi kurs va stavkalar shartli."
 }
 };
@@ -1333,13 +1336,23 @@ function startRender() {
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
 }
+/* Кнопка «Установить приложение» на главной:
+   Chrome / Edge / Android — системное окно установки; iPhone / iPad — подсказка, как добавить на экран «Домой». */
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("installBtn").hidden = false; });
-window.addEventListener("appinstalled", () => { $("installBtn").hidden = true; installEvt = null; });
+const IS_STANDALONE = mq("(display-mode: standalone)") || window.navigator.standalone === true;
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function showInstall() { const b = $("installBtn"); if (!b.hidden) return; b.hidden = false; if (!RM) b.classList.add("appear"); }
+if (!IS_STANDALONE && IS_IOS) showInstall();
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (!IS_STANDALONE) showInstall(); });
+window.addEventListener("appinstalled", () => { $("installBtn").hidden = true; $("iosHint").hidden = true; installEvt = null; });
 $("installBtn").addEventListener("click", async () => {
-  if (!installEvt) return;
-  installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {}
-  installEvt = null; $("installBtn").hidden = true;
+  if (installEvt) {
+    installEvt.prompt(); let ok = false;
+    try { ok = (await installEvt.userChoice).outcome === "accepted"; } catch (e) {}
+    installEvt = null; if (ok) $("installBtn").hidden = true;
+    return;
+  }
+  if (IS_IOS) $("iosHint").hidden = !$("iosHint").hidden;
 });
 
 /* ===== Общая перерисовка ===== */

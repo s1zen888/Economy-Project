@@ -544,7 +544,16 @@ textarea.inp{min-height:104px;line-height:1.5}
 .rv-reply b{display:block;font-size:12px;color:var(--em);margin-bottom:2px}
 .rv-reply p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 
-#installBtn{margin-bottom:12px}
+/* ===== Кнопка установки приложения ===== */
+.install-btn{background:var(--am);color:var(--on-em);box-shadow:0 0 0 0 var(--am-b),0 8px 20px -10px var(--am-sh);animation:installGlow 2.6s ease-in-out infinite}
+.install-btn:hover{box-shadow:0 0 0 4px var(--am-sh),0 14px 28px -12px var(--am-sh)}
+.install-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+.install-btn.appear{animation:installIn .7s var(--spring),installGlow 2.6s ease-in-out .7s infinite}
+@keyframes installGlow{0%,100%{box-shadow:0 0 0 0 var(--am-b),0 8px 20px -10px var(--am-sh)}50%{box-shadow:0 0 0 7px transparent,0 8px 20px -10px var(--am-sh)}}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes installIn{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.ios-hint{display:flex;align-items:center;gap:10px;max-width:520px;margin:-24px 0 32px;padding:12px 14px;border-radius:13px;background:var(--am2);border:1px solid var(--am-b);font-size:14px;line-height:1.5;animation:noteIn .45s var(--ease)}
+.ios-hint .ic{width:22px;height:22px;color:var(--am);flex-shrink:0}
 
 /* ===== Подвал и кнопка «наверх» ===== */
 footer{max-width:1200px;margin:0 auto;padding:30px 20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
