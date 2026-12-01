@@ -7,7 +7,7 @@
    Чтобы отзывы видели все посетители, впишите сюда адрес проекта и публичный ключ
    (anon / publishable key) — пошаговая инструкция в README, раздел «Отзывы».
    Пока поля пустые, раздел работает в демо-режиме: отзывы хранятся только в этом браузере. */
-const REVIEWS_CFG = { url: "", key: "" };
+const REVIEWS_CFG = { url: "https://eyrtigxbehaoycyqvqbz.supabase.co", key: "sb_publishable_QV0jCSBgmcE6fQ8-0syhkA_DKfAvSrZ" };
 
 /* ===== Утилиты ===== */
 const $ = id => document.getElementById(id);
