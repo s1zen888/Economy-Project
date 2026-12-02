@@ -10,6 +10,7 @@ import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js
 const box = document.getElementById('sceneBox');
 const canvas = document.getElementById('gl');
 const loadEl = document.getElementById('load');
+if (!box || !canvas) throw new Error('tree3d: no scene');
 
 const MOBILE = matchMedia('(max-width: 900px)').matches || Math.min(screen.width, screen.height) < 600;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -675,7 +676,7 @@ function updateTree(p, time) {
   const pk = seg(p, 0.15, 0.3);
   pulse.visible = pk > 0 && pk < 1;
   pulse.scale.setScalar(lerp(0.12, 1.25, eout(pk)));
-  pulse.material.opacity = (1 - pk) * 0.75;
+  pulse.material.opacity = (1 - pk) * (isDark() ? 0.5 : 0.75);
   warm.position.set(coinLand.x, coinLand.y + 0.12, coinLand.z);
   warm.intensity = Math.sin(Math.PI * seg(p, 0.14, 0.26)) * 2.2;
 
@@ -702,9 +703,10 @@ function updateCamera(p, time) {
   const el = lerp(v.el, vEnd.el, k) + (REDUCE ? 0 : mouse.sy * 0.06);
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
   const portrait = camera.aspect < 0.9;
-  const dist = portrait
+  let dist = portrait
     ? Math.max(halfH / Math.tan(vf), (halfW * 0.72) / Math.tan(hf)) * 0.97
     : Math.max(halfH / Math.tan(vf), halfW / Math.tan(hf)) * 1.1 + halfW * 0.5;
+  dist *= window.treeFrame || 1;
   camera.position.set(Math.sin(az) * Math.cos(el) * dist, cy + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
   camera.lookAt(0, cy, 0);
 }
@@ -725,8 +727,6 @@ function applyTheme() {
     m.blending = d ? THREE.AdditiveBlending : THREE.NormalBlending;
     m.needsUpdate = true;
   }
-  pulse.material.blending = d ? THREE.AdditiveBlending : THREE.NormalBlending;
-  pulse.material.needsUpdate = true;
   dirty = true; loop();
 }
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -759,7 +759,8 @@ function frame() {
   }
   if (visible && !document.hidden) loop();
 }
-function loop() { if (!raf) raf = requestAnimationFrame(frame); }
+let stopped = false;
+function loop() { if (!raf && !stopped) raf = requestAnimationFrame(frame); }
 
 new ResizeObserver(resize).observe(canvas);
 new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) loop(); }).observe(box);
@@ -774,4 +775,12 @@ renderer.render(scene, camera);
 box.classList.add('ready');
 if (loadEl) loadEl.classList.add('done');
 window.tree3dReady = true;
+// остановить и освободить видеопамять (заставка на главной закрывается)
+window.tree3dStop = () => {
+  stopped = true; visible = false;
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0;
+  renderer.dispose();
+  renderer.forceContextLoss();
+};
 loop();

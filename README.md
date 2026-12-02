@@ -36,6 +36,7 @@
 | `script.js` | вся логика сайта |
 | `sw.js`, `manifest.webmanifest` | установка как приложения и работа без интернета |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | иконки приложения |
+| `intro.js` | заставка с 3D-деревом при каждой загрузке главной |
 | `tree.html`, `tree.js`, `tree-init.js`, `tree3d.js` | страница «Дерево капитала»: 3D-сцена и история сложного процента |
 | `vendor/` | библиотека Three.js r170 (лицензия MIT, файл `vendor/three-LICENSE.txt`). Папку загружайте целиком, со всеми вложенными папками |
 | `og.png` | картинка для превью ссылки в Telegram и соцсетях |

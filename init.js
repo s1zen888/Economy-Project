@@ -8,6 +8,9 @@
     if (s.lang === "ru" || s.lang === "en" || s.lang === "uz") d.lang = s.lang;
     // страницу прячем до запуска скрипта только если выбран не русский язык — чтобы не мелькал русский текст
     if (s.lang === "en" || s.lang === "uz") d.className += " lang-wait";
+    // Заставка с 3D-деревом: при каждой загрузке, если страница открыта без ссылки на раздел или расчёт
+    var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!rm && !location.hash && !location.search && s.intro !== false) d.className += " intro";
   } catch (e) {}
   // Шрифт подключаем без блокировки отрисовки: текст сразу виден системным шрифтом, потом плавно сменяется
   var f = document.createElement("link"); f.rel = "stylesheet";

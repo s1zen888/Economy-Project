@@ -1643,6 +1643,7 @@ later(() => {
     });
   });
 });
-setTimeout(() => $("home").classList.add("settled"), 2600);
+{ const settle = () => setTimeout(() => $("home").classList.add("settled"), 2600);
+  if (root.classList.contains("intro")) window.addEventListener("kbs:intro-done", settle, { once: true }); else settle(); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { allSegs(); moveInd(); buildVine(); root.style.setProperty("--hh", hh() + "px"); });
 window.addEventListener("load", buildVine);
