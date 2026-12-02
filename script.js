@@ -86,7 +86,7 @@ ru: {
   l_prog: (a, b) => `Изучено ${a} из ${b}`,
   l_read: "мин чтения", l_ex: "Пример из жизни.", l_chk_h: (a, b) => `Чек-лист действий (${a} из ${b})`,
   l_btn_unmark: "Снять отметку «Изучено»", l_btn_mark: "Отметить как изученное", l_btn_close: "Закрыть",
-  quiz_title: "Проверьте свои привычки", quiz_lead: "Шесть жизненных ситуаций. Здесь нет плохих оценок — только разбор.",
+  quiz_title: "Проверьте свои привычки", quiz_lead: "Десять жизненных ситуаций в случайном порядке. Здесь нет плохих оценок — только разбор.",
   q_step: (a, b) => `Ситуация ${a} из ${b}`, q_restart: "Начать заново", q_next: "Дальше", q_res: "Показать результат",
   q_prof_eyebrow: "Ваш профиль", q_score: (a, b) => `Результат: ${a} из ${b}`,
   q_rec: (t, tag, m) => `<b>С чего начать:</b> откройте урок «${t}» (${tag} · ${m} мин).`,
@@ -134,16 +134,29 @@ ru: {
   inst_safari: "В Safari на Mac: меню «Файл» → «Добавить в Dock».",
   inst_gen: "Откройте меню браузера (⋮ или …) и выберите «Установить приложение» или «Добавить на главный экран». В Chrome и Edge на компьютере есть ещё значок установки справа в адресной строке. Если такого пункта нет, приложение уже установлено.",
   gloss_tap: "Нажмите, чтобы увидеть значение", gloss_in_def: "найдено в описании", gl_prev: "Предыдущий", gl_next: "Следующий",
-  ts_aria: "Дерево капитала: как растут деньги за 10 лет", ts_hero_eb: "Дерево капитала", ts_hero_t: "Десять лет за одну прокрутку",
-  ts_hero_s: "Листайте — и смотрите, как [[300000]] в месяц превращаются в капитал, если не торопиться.", ts_cue: "Листайте вниз",
-  ts_c1e: "01 · Старт", ts_c1t: "Всё начинается с одной монеты", ts_c1s: "[[300000]] в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.",
-  ts_c2e: "02 · Корни", ts_c2t: "Первые годы рост почти не виден", ts_c2s: "Зато крепнут корни: подушка, дисциплина, понимание. Большинство бросает именно здесь.",
-  ts_c3e: "03 · Ствол", ts_c3t: "Процент начинает работать на процент", ts_c3s: "Доход начисляется уже не только на ваши взносы, но и на прошлый доход. Кривая выгибается вверх.",
-  ts_c4e: "04 · Крона", ts_c4t: "Самый быстрый рост — в последние годы", ts_c4s: "За последние три года капитал прибавляет больше, чем за первые пять. Поэтому так важно начать рано.",
-  ts_c5e: "05 · Плоды", ts_c5t: "Год 10: дерево плодоносит само", ts_c5s: "Вложено [[36000000]], капитал — [[61453494]]. Ещё [[25453494]] вырастил процент.",
-  ts_y: "Год", ts_in: "Вложено", ts_cap: "Капитал", ts_lg_in: "Ваши взносы", ts_lg_pct: "Доход от процентов",
-  ts_note: "Пример: [[300000]] в месяц, условно 10% годовых, без инфляции и налогов. Не инвестиционная рекомендация.",
-  ts_loading: "3D-дерево загружается", ts_nogl: "Этот браузер не показывает 3D-графику, но цифры ниже работают.",
+  a_skip: "Перейти к содержанию", p_title: "Четыре принципа",
+  src_title: "Источники и методика", src_checked: "Проверено: декабрь 2026", src_link: "источники",
+  src_m_h: "Как мы считаем", src_s_h: "Источники", src_note: "Ориентиры 50/20/30, подушка на 3–6 месяцев и долговая нагрузка до 30% — общепринятые правила личных финансов, а не требования закона. Налоги, комиссии и изменения ставок в калькуляторах не учитываются.",
+  src_m: ["Сложный процент: каждый месяц к сумме добавляются проценты (годовая ставка ÷ 12) и ваш взнос. С учётом инфляции итог делится на (1 + инфляция) в степени числа лет.", "Цель: взнос в месяц = (цель − накопленное × (1 + i)ⁿ) × i ÷ ((1 + i)ⁿ − 1), где i — ставка в месяц, n — число месяцев.", "Кредит: аннуитетный платёж = сумма × i ÷ (1 − (1 + i)⁻ⁿ). Переплата = платёж × n − сумма кредита."],
+  src_s: [["Налог на доходы физических лиц — портал госуслуг gov.uz", "https://gov.uz/en/advice/70/document/1320"], ["Ставка налога на доходы физических лиц — 12% (advice.uz)", "https://advice.uz/ru/documents/1325"], ["Лицензирование банков — Центральный банк Республики Узбекистан", "https://cbu.uz/ru/credit-organizations/licensing/721690/"], ["Обзор рынка банковских вкладов — Центральный банк", "https://cbu.uz/upload/iblock/41b/49r5pkklew1nqdkzkzy8buu28xo9uvip/rus.pdf"], ["Реформы лицензирования в 2025 году: слово «банк» в интернете — только для зарегистрированных организаций (ЦБ)", "https://cbu.uz/en/press_center/releases/3269111/"]],
+  plan_btn: "Мой финансовый план", plan_title: "Мой финансовый план", plan_date: d => `Составлено ${d} на сайте «Капитал Без Суеты»`,
+  plan_s_budget: "Бюджет на месяц", plan_income: "Доход", plan_ess: "Обязательные траты", plan_goals: "На цели", plan_free: "Свободные деньги",
+  plan_s_cushion: "Подушка безопасности", plan_c3: "На 3 месяца", plan_c6: "На 6 месяцев", plan_c_time: m => `при текущей доле на цели — за ${m} мес.`, plan_c_none: "пока нет отчислений на цели",
+  plan_s_save: "Накопления", plan_save_line: (m, y, r) => `Взнос ${m} в месяц, срок ${y}, доходность ${r}% в год`, plan_total: "Итог", plan_real: "В сегодняшних ценах",
+  plan_s_goal: "Цель", plan_goal_line: (t, n) => `Накопить ${t} за ${n}`, plan_goal_pm: "Откладывать в месяц", plan_goal_done: "Цель уже достигнута с текущими накоплениями",
+  plan_s_loan: "Кредит или рассрочка", plan_loan_line: (s, r, n) => `${s} под ${r}% на ${n}`, plan_pay: "Платёж в месяц", plan_over: "Переплата", plan_load: "Долговая нагрузка",
+  plan_s_recs: "Что сделать в первую очередь",
+  rec_over: "Обязательные траты и цели больше дохода. Временно уменьшите долю на цели и пересмотрите самую крупную статью расходов.",
+  rec_ess: "Обязательные траты занимают больше 60% дохода. Поищите, какой постоянный платёж можно снизить: связь, подписки, жильё.",
+  rec_cushion: v => `Первая цель — подушка на 3 месяца: ${v}. Держите её на отдельном счёте с быстрым доступом.`,
+  rec_start: "Начните откладывать хотя бы 5–10% дохода в день зарплаты — так появится подушка.",
+  rec_loan_bad: "Платёж по кредиту больше 30% дохода — это опасно. Уменьшите сумму или выберите срок подлиннее.",
+  rec_loan_mid: "Платёж по кредиту — 20–30% дохода. Не берите новых долгов, пока этот не станет меньше.",
+  rec_goal_hard: "Цель забирает больше половины дохода. Продлите срок или уменьшите сумму, чтобы план был реальным.",
+  rec_goal_ok: "Цель выглядит реальной. Настройте автоматический перевод нужной суммы в день зарплаты.",
+  rec_invest: "Когда подушка собрана, вкладывайте понемногу, но регулярно: время работает на вас.",
+  plan_note: "Это учебный расчёт по цифрам, которые вы ввели на сайте, а не финансовая рекомендация.",
+  plan_print: "Сохранить в PDF / распечатать", plan_hint: "В окне печати выберите «Сохранить как PDF».",
   footer: "Материалы созданы для обучения и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные."
 },
 en: {
@@ -202,7 +215,7 @@ en: {
   l_prog: (a, b) => `${a} of ${b} completed`,
   l_read: "min read", l_ex: "Real-life example.", l_chk_h: (a, b) => `Action checklist (${a} of ${b})`,
   l_btn_unmark: "Unmark as completed", l_btn_mark: "Mark as completed", l_btn_close: "Close",
-  quiz_title: "Check your money habits", quiz_lead: "Six everyday situations. No bad grades — just helpful feedback.",
+  quiz_title: "Check your money habits", quiz_lead: "Ten everyday situations in random order. No bad grades — just helpful feedback.",
   q_step: (a, b) => `Situation ${a} of ${b}`, q_restart: "Start over", q_next: "Next", q_res: "See results",
   q_prof_eyebrow: "Your profile", q_score: (a, b) => `Score: ${a} of ${b}`,
   q_rec: (t, tag, m) => `<b>Where to start:</b> open the lesson “${t}” (${tag} · ${m} min).`,
@@ -250,16 +263,29 @@ en: {
   inst_safari: "In Safari on Mac: File menu → “Add to Dock”.",
   inst_gen: "Open the browser menu (⋮ or …) and choose “Install app” or “Add to Home screen”. Chrome and Edge on desktop also show an install icon on the right of the address bar. If there's no such option, the app is already installed.",
   gloss_tap: "Tap to see the meaning", gloss_in_def: "found in the meaning", gl_prev: "Previous", gl_next: "Next",
-  ts_aria: "Capital tree: how money grows over 10 years", ts_hero_eb: "The capital tree", ts_hero_t: "Ten years in a single scroll",
-  ts_hero_s: "Scroll and watch [[300000]] a month grow into capital when you don’t rush it.", ts_cue: "Scroll down",
-  ts_c1e: "01 · Start", ts_c1t: "It all starts with a single coin", ts_c1s: "[[300000]] a month. Not heroics, a habit: set it aside on payday.",
-  ts_c2e: "02 · Roots", ts_c2t: "In the first years growth is barely visible", ts_c2s: "But the roots get stronger: a safety net, discipline, understanding. Most people quit right here.",
-  ts_c3e: "03 · Trunk", ts_c3t: "Interest starts earning interest", ts_c3s: "Returns now accrue not only on your deposits but on past returns too. The curve bends upward.",
-  ts_c4e: "04 · Crown", ts_c4t: "The fastest growth comes last", ts_c4s: "In the final three years capital adds more than in the first five. That’s why starting early matters.",
-  ts_c5e: "05 · Fruit", ts_c5t: "Year 10: the tree bears fruit on its own", ts_c5s: "[[36000000]] put in, [[61453494]] in capital. Interest grew the other [[25453494]].",
-  ts_y: "Year", ts_in: "Put in", ts_cap: "Capital", ts_lg_in: "Your deposits", ts_lg_pct: "Interest earned",
-  ts_note: "Example: [[300000]] a month at an assumed 10% a year, before inflation and taxes. Not investment advice.",
-  ts_loading: "Loading the 3D tree", ts_nogl: "This browser can’t show 3D graphics, but the numbers below still work.",
+  a_skip: "Skip to content", p_title: "Four principles",
+  src_title: "Sources & methodology", src_checked: "Checked: December 2026", src_link: "sources",
+  src_m_h: "How we calculate", src_s_h: "Sources", src_note: "The 50/20/30 split, a 3–6 month cushion and a debt load under 30% are common personal-finance rules of thumb, not legal requirements. The calculators don't include taxes, fees or rate changes.",
+  src_m: ["Compound interest: each month, interest (annual rate ÷ 12) and your contribution are added. With inflation, the total is divided by (1 + inflation) to the power of the number of years.", "Goal: monthly saving = (goal − savings × (1 + i)ⁿ) × i ÷ ((1 + i)ⁿ − 1), where i is the monthly rate and n the number of months.", "Loan: annuity payment = amount × i ÷ (1 − (1 + i)⁻ⁿ). Total interest = payment × n − loan amount."],
+  src_s: [["Personal income tax — gov.uz public services portal", "https://gov.uz/en/advice/70/document/1320"], ["Personal income tax rate — 12% (advice.uz)", "https://advice.uz/ru/documents/1325"], ["Bank licensing — Central Bank of the Republic of Uzbekistan", "https://cbu.uz/ru/credit-organizations/licensing/721690/"], ["Bank deposit market review — Central Bank", "https://cbu.uz/upload/iblock/41b/49r5pkklew1nqdkzkzy8buu28xo9uvip/rus.pdf"], ["Licensing reforms in 2025: only registered entities may use the word “bank” online (Central Bank)", "https://cbu.uz/en/press_center/releases/3269111/"]],
+  plan_btn: "My financial plan", plan_title: "My financial plan", plan_date: d => `Made on ${d} with Calm Capital`,
+  plan_s_budget: "Monthly budget", plan_income: "Income", plan_ess: "Essential costs", plan_goals: "For goals", plan_free: "Free to spend",
+  plan_s_cushion: "Emergency fund", plan_c3: "For 3 months", plan_c6: "For 6 months", plan_c_time: m => `at your current goals share — in ${m} mo.`, plan_c_none: "no goals share set yet",
+  plan_s_save: "Savings", plan_save_line: (m, y, r) => `${m} a month for ${y} at ${r}% a year`, plan_total: "Total", plan_real: "In today's prices",
+  plan_s_goal: "Goal", plan_goal_line: (t, n) => `Save ${t} in ${n}`, plan_goal_pm: "Save per month", plan_goal_done: "Already reached with your current savings",
+  plan_s_loan: "Loan or installments", plan_loan_line: (s, r, n) => `${s} at ${r}% for ${n}`, plan_pay: "Monthly payment", plan_over: "Total interest", plan_load: "Debt load",
+  plan_s_recs: "What to do first",
+  rec_over: "Essentials and goals exceed your income. Lower your goals share for now and review your biggest expense.",
+  rec_ess: "Essentials take over 60% of your income. Look for a fixed cost you can cut: phone, subscriptions, housing.",
+  rec_cushion: v => `First goal — a 3-month cushion: ${v}. Keep it in a separate account you can reach quickly.`,
+  rec_start: "Start saving at least 5–10% of income on payday — that's how a cushion appears.",
+  rec_loan_bad: "Your loan payment is over 30% of income — that's risky. Borrow less or choose a longer term.",
+  rec_loan_mid: "Your loan payment is 20–30% of income. Avoid new debt until this one gets smaller.",
+  rec_goal_hard: "The goal takes more than half your income. Extend the deadline or lower the amount to make it realistic.",
+  rec_goal_ok: "The goal looks realistic. Set up an automatic transfer of that amount on payday.",
+  rec_invest: "Once your cushion is ready, invest small amounts regularly — time works for you.",
+  plan_note: "This is a learning estimate based on the numbers you entered, not financial advice.",
+  plan_print: "Save as PDF / print", plan_hint: "In the print window, choose “Save as PDF”.",
   footer: "Educational content only; not investment advice. Exchange rates and returns in the examples are illustrative."
 },
 uz: {
@@ -318,7 +344,7 @@ uz: {
   l_prog: (a, b) => `${b} tadan ${a} tasi o‘rganildi`,
   l_read: "daqiqa o‘qish", l_ex: "Hayotiy misol.", l_chk_h: (a, b) => `Harakatlar ro‘yxati (${b} tadan ${a} tasi)`,
   l_btn_unmark: "Belgini olib tashlash", l_btn_mark: "O‘rganildi deb belgilash", l_btn_close: "Yopish",
-  quiz_title: "Odatlaringizni tekshiring", quiz_lead: "Oltita hayotiy vaziyat. Bu yerda yomon baho yo‘q — faqat tahlil.",
+  quiz_title: "Odatlaringizni tekshiring", quiz_lead: "O‘nta hayotiy vaziyat, tasodifiy tartibda. Bu yerda yomon baho yo‘q — faqat tahlil.",
   q_step: (a, b) => `${a}-vaziyat (${b} tadan)`, q_restart: "Qaytadan boshlash", q_next: "Keyingisi", q_res: "Natijani ko‘rish",
   q_prof_eyebrow: "Sizning profilingiz", q_score: (a, b) => `Natija: ${b} balldan ${a}`,
   q_rec: (t, tag, m) => `<b>Nimadan boshlash kerak:</b> «${t}» darsini oching (${tag} · ${m} daq).`,
@@ -366,16 +392,29 @@ uz: {
   inst_safari: "Mac’dagi Safari’da: «Fayl» menyusi → «Dock’ga qo‘shish».",
   inst_gen: "Brauzer menyusini (⋮ yoki …) oching va «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish» bandini tanlang. Kompyuterdagi Chrome va Edge’da manzil satrining o‘ng tomonida o‘rnatish belgisi ham bor. Bunday band bo‘lmasa, ilova allaqachon o‘rnatilgan.",
   gloss_tap: "Ma’nosini ko‘rish uchun bosing", gloss_in_def: "izohda topildi", gl_prev: "Oldingisi", gl_next: "Keyingisi",
-  ts_aria: "Kapital daraxti: pul 10 yilda qanday o‘sadi", ts_hero_eb: "Kapital daraxti", ts_hero_t: "O‘n yil — bitta aylantirishda",
-  ts_hero_s: "Aylantiring va oyiga [[300000]] shoshilmasdan qanday kapitalga aylanishini ko‘ring.", ts_cue: "Pastga aylantiring",
-  ts_c1e: "01 · Boshlanish", ts_c1t: "Hammasi bitta tangadan boshlanadi", ts_c1s: "Oyiga [[300000]]. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.",
-  ts_c2e: "02 · Ildizlar", ts_c2t: "Dastlabki yillarda o‘sish deyarli sezilmaydi", ts_c2s: "Lekin ildizlar mustahkamlanadi: zaxira, intizom, tushunish. Ko‘pchilik aynan shu yerda to‘xtaydi.",
-  ts_c3e: "03 · Tana", ts_c3t: "Foiz foiz uchun ishlay boshlaydi", ts_c3s: "Daromad endi faqat badallaringizga emas, oldingi daromadga ham hisoblanadi. Egri chiziq yuqoriga egiladi.",
-  ts_c4e: "04 · Shox-shabba", ts_c4t: "Eng tez o‘sish — so‘nggi yillarda", ts_c4s: "So‘nggi uch yilda kapital dastlabki besh yildagidan ko‘proq o‘sadi. Shuning uchun erta boshlash muhim.",
-  ts_c5e: "05 · Mevalar", ts_c5t: "10-yil: daraxt o‘zi meva beradi", ts_c5s: "[[36000000]] qo‘yildi, kapital — [[61453494]]. Yana [[25453494]] ni foiz o‘stirdi.",
-  ts_y: "Yil", ts_in: "Qo‘yildi", ts_cap: "Kapital", ts_lg_in: "Badallaringiz", ts_lg_pct: "Foizdan daromad",
-  ts_note: "Misol: oyiga [[300000]], shartli yillik 10%, inflyatsiya va soliqlarsiz. Investitsiya tavsiyasi emas.",
-  ts_loading: "3D daraxt yuklanmoqda", ts_nogl: "Bu brauzer 3D grafikani ko‘rsatmaydi, lekin quyidagi raqamlar ishlaydi.",
+  a_skip: "Mazmunga o‘tish", p_title: "To‘rtta tamoyil",
+  src_title: "Manbalar va hisoblash usuli", src_checked: "Tekshirildi: 2026-yil dekabr", src_link: "manbalar",
+  src_m_h: "Qanday hisoblaymiz", src_s_h: "Manbalar", src_note: "50/20/30 nisbati, 3–6 oylik yostiqcha va 30% gacha qarz yuki — shaxsiy moliyaning umumqabul qilingan qoidalari, qonun talabi emas. Kalkulyatorlarda soliqlar, komissiyalar va stavka o‘zgarishlari hisobga olinmaydi.",
+  src_m: ["Murakkab foiz: har oy summaga foiz (yillik stavka ÷ 12) va badalingiz qo‘shiladi. Inflyatsiya hisobga olinganda natija (1 + inflyatsiya) ning yillar soni darajasiga bo‘linadi.", "Maqsad: oylik badal = (maqsad − jamg‘arma × (1 + i)ⁿ) × i ÷ ((1 + i)ⁿ − 1), bunda i — oylik stavka, n — oylar soni.", "Kredit: annuitet to‘lov = summa × i ÷ (1 − (1 + i)⁻ⁿ). Ortiqcha to‘lov = to‘lov × n − kredit summasi."],
+  src_s: [["Jismoniy shaxslardan olinadigan daromad solig‘i — gov.uz davlat xizmatlari portali", "https://gov.uz/en/advice/70/document/1320"], ["Daromad solig‘i stavkasi — 12% (advice.uz)", "https://advice.uz/ru/documents/1325"], ["Banklarni litsenziyalash — O‘zbekiston Respublikasi Markaziy banki", "https://cbu.uz/ru/credit-organizations/licensing/721690/"], ["Bank omonatlari bozori sharhi — Markaziy bank", "https://cbu.uz/upload/iblock/41b/49r5pkklew1nqdkzkzy8buu28xo9uvip/rus.pdf"], ["2025-yildagi litsenziyalash islohotlari: internetda «bank» so‘zini faqat ro‘yxatdan o‘tgan tashkilotlar ishlata oladi (Markaziy bank)", "https://cbu.uz/en/press_center/releases/3269111/"]],
+  plan_btn: "Moliyaviy rejam", plan_title: "Moliyaviy rejam", plan_date: d => `${d} da «Shoshmasdan Kapital» saytida tuzildi`,
+  plan_s_budget: "Oylik byudjet", plan_income: "Daromad", plan_ess: "Majburiy xarajatlar", plan_goals: "Maqsadlarga", plan_free: "Erkin pul",
+  plan_s_cushion: "Xavfsizlik yostiqchasi", plan_c3: "3 oyga", plan_c6: "6 oyga", plan_c_time: m => `maqsadlarga hozirgi ulush bilan — ${m} oyda`, plan_c_none: "maqsadlarga hali ulush ajratilmagan",
+  plan_s_save: "Jamg‘arma", plan_save_line: (m, y, r) => `Oyiga ${m}, muddat ${y}, yillik ${r}%`, plan_total: "Jami", plan_real: "Bugungi narxlarda",
+  plan_s_goal: "Maqsad", plan_goal_line: (t, n) => `${n} ichida ${t} yig‘ish`, plan_goal_pm: "Oyiga ajratish", plan_goal_done: "Hozirgi jamg‘arma bilan maqsadga erishilgan",
+  plan_s_loan: "Kredit yoki muddatli to‘lov", plan_loan_line: (s, r, n) => `${s}, yillik ${r}%, ${n}`, plan_pay: "Oylik to‘lov", plan_over: "Ortiqcha to‘lov", plan_load: "Qarz yuki",
+  plan_s_recs: "Birinchi navbatda nima qilish kerak",
+  rec_over: "Majburiy xarajatlar va maqsadlar daromaddan ko‘p. Vaqtincha maqsadlar ulushini kamaytiring va eng katta xarajatni qayta ko‘rib chiqing.",
+  rec_ess: "Majburiy xarajatlar daromadning 60% idan ko‘p. Qaysi doimiy to‘lovni kamaytirish mumkinligini qidiring: aloqa, obunalar, uy-joy.",
+  rec_cushion: v => `Birinchi maqsad — 3 oylik yostiqcha: ${v}. Uni tez foydalanish mumkin bo‘lgan alohida hisobda saqlang.`,
+  rec_start: "Maosh kuni daromadning kamida 5–10% ini ajratishni boshlang — shunda yostiqcha paydo bo‘ladi.",
+  rec_loan_bad: "Kredit to‘lovi daromadning 30% idan ko‘p — bu xavfli. Summani kamaytiring yoki uzoqroq muddat tanlang.",
+  rec_loan_mid: "Kredit to‘lovi daromadning 20–30% i. Bu qarz kamaymaguncha yangi qarz olmang.",
+  rec_goal_hard: "Maqsad daromadning yarmidan ko‘pini oladi. Reja real bo‘lishi uchun muddatni uzaytiring yoki summani kamaytiring.",
+  rec_goal_ok: "Maqsad real ko‘rinadi. Maosh kuni kerakli summani avtomatik o‘tkazishni sozlang.",
+  rec_invest: "Yostiqcha yig‘ilgach, oz-ozdan, lekin muntazam investitsiya qiling — vaqt siz tomonda.",
+  plan_note: "Bu saytga kiritgan raqamlaringiz asosidagi o‘quv hisobi, moliyaviy tavsiya emas.",
+  plan_print: "PDF qilib saqlash / chop etish", plan_hint: "Chop etish oynasida «PDF sifatida saqlash» ni tanlang.",
   footer: "Materiallar o‘quv maqsadida tayyorlangan va investitsiya tavsiyasi emas. Misollardagi kurs va stavkalar shartli."
 }
 };
@@ -857,6 +896,7 @@ function lessons() {
 const dlg = $("dlg");
 let openIdx = -1;
 function showDlg() {
+  const h2 = $("dbody").querySelector("h2"); if (h2) dlg.setAttribute("aria-label", h2.textContent);
   if (dlg.open) return;
   if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   root.classList.add("modal-open");
@@ -874,7 +914,7 @@ dlg.addEventListener("close", () => { root.classList.remove("modal-open"); openI
 function openL(i) {
   openIdx = i; openGl = -1; closeTerm();
   const l = LESSONS[lang][i], d = !!store["l" + i], chk = chkArr(i), used = new Set();
-  $("dbody").innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button><div class="hint">${esc(l.tag)} · ${l.min} ${esc(tr("l_read"))}</div><h2>${esc(l.t)}</h2><p>${money(linkTerms(l.intro, used))}</p><div class="ex"><b>${esc(tr("l_ex"))}</b> ${money(linkTerms(l.ex, used))}</div><h3 id="chkH">${esc(tr("l_chk_h")(chkDone(i), l.ch.length))}</h3><div class="checklist">${l.ch.map((c, j) => `<label class="chk-item ${chk[j] ? "done" : ""}"><input type="checkbox" data-ci="${j}" ${chk[j] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}</div><div class="row" style="margin:20px 0 0"><button type="button" class="btn" id="ldone"><svg class="ic"><use href="#i-check"/></svg><span>${esc(d ? tr("l_btn_unmark") : tr("l_btn_mark"))}</span></button><button type="button" class="btn ghost" id="lcl">${esc(tr("l_btn_close"))}</button></div>`;
+  $("dbody").innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button><div class="hint">${esc(l.tag)} · ${l.min} ${esc(tr("l_read"))}${SRC_LESSONS.includes(i) ? ` · <button type="button" class="src-link" id="srcLink">${esc(tr("src_checked"))}, ${esc(tr("src_link"))}</button>` : ""}</div><h2>${esc(l.t)}</h2><p>${money(linkTerms(l.intro, used))}</p><div class="ex"><b>${esc(tr("l_ex"))}</b> ${money(linkTerms(l.ex, used))}</div><h3 id="chkH">${esc(tr("l_chk_h")(chkDone(i), l.ch.length))}</h3><div class="checklist">${l.ch.map((c, j) => `<label class="chk-item ${chk[j] ? "done" : ""}"><input type="checkbox" data-ci="${j}" ${chk[j] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}</div><div class="row" style="margin:20px 0 0"><button type="button" class="btn" id="ldone"><svg class="ic"><use href="#i-check"/></svg><span>${esc(d ? tr("l_btn_unmark") : tr("l_btn_mark"))}</span></button><button type="button" class="btn ghost" id="lcl">${esc(tr("l_btn_close"))}</button></div>`;
   $$("#dbody input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
     const a = chkArr(i).slice(); a[+cb.dataset.ci] = cb.checked; store["c" + i] = a;
     cb.parentNode.classList.toggle("done", cb.checked);
@@ -886,6 +926,7 @@ function openL(i) {
   $("ldone").addEventListener("click", () => { store["l" + i] = !store["l" + i]; save(); lessons(); $("ldone").lastChild.textContent = store["l" + i] ? tr("l_btn_unmark") : tr("l_btn_mark"); if (store["l" + i]) celebrate($("ldone")); });
   $("lcl").addEventListener("click", closeDlg);
   $("dx").addEventListener("click", closeDlg);
+  if ($("srcLink")) $("srcLink").addEventListener("click", openSources);
   $$("#dbody .term").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); if (openTermBtn === b) closeTerm(); else showTerm(b); }));
   showDlg();
 }
@@ -954,7 +995,11 @@ ru: {
     { lesson: 2, q: "Магазин предлагает телефон в рассрочку на 24 месяца «без переплат».", o: [["Возьму: платёж ведь небольшой", 0, "Маленький платёж — ещё не повод брать. Посчитайте все свои долги и подумайте, нужна ли покупка."], ["Посчитаю, какую часть дохода займёт платёж и есть ли у меня подушка", 2, "Верно: рассрочка — это тоже долг, и он должен помещаться в бюджет."], ["Возьму кредит побольше, чтобы купить модель получше", 0, "Покупка в долг на эмоциях — самая дорогая ловушка."]] },
     { lesson: 1, q: "Вам срочно нужно [[3000000]] на поездку.", o: [["Займу или возьму кредит", 0, "Без подушки любая неожиданность превращается в долг."], ["Возьму из подушки безопасности, а потом восполню", 2, "Именно для этого подушка и нужна."], ["Продам вещи или откажусь от всех планов", 1, "Выход есть, но подушка избавила бы от лишнего стресса."]] },
     { lesson: 6, q: "Вы увидели рекламу: «Вложи [[5000000]] — получай +30% в месяц».", o: [["Вложу: такой шанс нельзя упускать", 0, "Обещание гарантированного высокого дохода — главный признак мошенничества."], ["Проверю лицензию и условия — скорее всего, откажусь", 2, "Здоровое недоверие — лучшая защита ваших денег."], ["Спрошу друзей и почитаю отзывы в соцсетях", 1, "Отзывы легко подделать. Проверяйте официальные источники."]] },
-    { lesson: 4, q: "Вечером в соцсетях вы видите вещь со скидкой «только сегодня».", o: [["Куплю сразу, пока не закончилась", 0, "Таймер и «осталось мало» — уловки, которые подталкивают к импульсивной покупке."], ["Отложу решение на 48 часов", 2, "За два дня большинство таких желаний проходит."], ["Не обращу внимания и удалю приложение", 1, "Радикально, но кому-то это помогает."]] }
+    { lesson: 4, q: "Вечером в соцсетях вы видите вещь со скидкой «только сегодня».", o: [["Куплю сразу, пока не закончилась", 0, "Таймер и «осталось мало» — уловки, которые подталкивают к импульсивной покупке."], ["Отложу решение на 48 часов", 2, "За два дня большинство таких желаний проходит."], ["Не обращу внимания и удалю приложение", 1, "Радикально, но кому-то это помогает."]] },
+    { lesson: 5, q: "Вам предлагают работу: «зарплата [[7000000]]». Как будете планировать бюджет?", o: [["Сразу рассчитываю на [[7000000]] в месяц", 0, "В объявлениях часто пишут сумму до налога. После налога 12% на руки придёт около [[6160000]]."], ["Уточню, это сумма до налога или «на руки», и посчитаю бюджет от суммы на руки", 2, "Верно: планировать стоит от того, что реально придёт на карту."], ["Не буду спрашивать — неудобно говорить о деньгах", 0, "Спрашивать о деньгах нормально — это обычная часть договорённости с работодателем."]] },
+    { lesson: 6, q: "Вам звонят «из банка» и просят назвать код из SMS, чтобы «отменить подозрительный перевод».", o: [["Назову код — это же банк", 0, "Банк никогда не просит коды из SMS. Код — это ключ к вашим деньгам."], ["Положу трубку и сам(а) позвоню в банк по номеру с карты", 2, "Правильно: так вы точно говорите с настоящим банком."], ["Спрошу имя сотрудника и тогда назову код", 0, "Мошенники легко называют любое имя и даже номер вашей карты."]] },
+    { lesson: 7, q: "Рассрочка на телефон: «0%, всего [[500000]] в месяц на 12 месяцев». В магазине он стоит [[5000000]].", o: [["Возьму — переплаты ведь нет", 0, "12 × [[500000]] = [[6000000]], то есть на [[1000000]] больше цены в магазине. «0%» оказался наценкой."], ["Посчитаю сумму всех платежей и сравню с ценой без рассрочки", 2, "Верно: сравнивать нужно итоговую сумму, а не размер одного платежа."], ["Посмотрю только, хватит ли денег на платёж в этом месяце", 1, "Важно, чтобы платёж помещался в бюджет, но переплату тоже стоит посчитать."]] },
+    { lesson: 3, q: "Вклад приносит 14% в год, а цены растут на 9% в год. Насколько на самом деле растут ваши деньги?", o: [["На 14%", 0, "14% — это номинальная ставка. Часть дохода «съедает» рост цен."], ["Примерно на 5% (точнее — около 4,6%)", 2, "Верно: это реальная доходность — доход за вычетом инфляции."], ["Совсем не растут — вклады не работают", 1, "Вклад всё же защищает от инфляции и даёт небольшой реальный доход."]] }
   ]
 },
 en: {
@@ -969,7 +1014,11 @@ en: {
     { lesson: 2, q: "A store offers a phone on a 24-month “0% interest” plan.", o: [["Take it — the payment is small", 0, "A small payment isn't a reason to buy. Add up all your debts and ask if you really need it."], ["Work out what share of my income the payment takes and check my cushion", 2, "Right: an installment plan is still debt and has to fit your budget."], ["Take a bigger loan to get a better model", 0, "Buying on emotion with borrowed money is the most expensive trap."]] },
     { lesson: 1, q: "You urgently need [[3000000]] for a trip.", o: [["Borrow or take a loan", 0, "Without a cushion, every surprise turns into debt."], ["Take it from my emergency fund and refill it later", 2, "That's exactly what the cushion is for."], ["Sell some things or cancel all my plans", 1, "It works, but a cushion would have saved you the stress."]] },
     { lesson: 6, q: "You see an ad: “Invest [[5000000]] — get +30% a month”.", o: [["Invest — I can't miss a chance like this", 0, "A promise of guaranteed high returns is the main sign of a scam."], ["Check the license and terms — and most likely say no", 2, "Healthy doubt is the best protection for your money."], ["Ask friends and read comments on social media", 1, "Comments are easy to fake. Check official sources."]] },
-    { lesson: 4, q: "At night on social media you see an item on a “today only” sale.", o: [["Buy it now before it's gone", 0, "Timers and “only a few left” are tricks that push you to buy on impulse."], ["Put off the decision for 48 hours", 2, "Most of these urges pass within two days."], ["Ignore it and delete the app", 1, "Drastic, but it works for some people."]] }
+    { lesson: 4, q: "At night on social media you see an item on a “today only” sale.", o: [["Buy it now before it's gone", 0, "Timers and “only a few left” are tricks that push you to buy on impulse."], ["Put off the decision for 48 hours", 2, "Most of these urges pass within two days."], ["Ignore it and delete the app", 1, "Drastic, but it works for some people."]] },
+    { lesson: 5, q: "You get a job offer: “salary [[7000000]]”. How do you plan your budget?", o: [["Count on [[7000000]] a month right away", 0, "Ads often show the amount before tax. After 12% tax you'll take home about [[6160000]]."], ["Ask whether it's before tax or take-home, and budget from take-home pay", 2, "Right: plan from what actually lands on your card."], ["Don't ask — talking about money feels awkward", 0, "Asking about pay is normal — it's an ordinary part of agreeing on a job."]] },
+    { lesson: 6, q: "Someone calls “from the bank” and asks for your SMS code to “cancel a suspicious transfer”.", o: [["Tell them the code — it's the bank", 0, "A bank never asks for SMS codes. The code is the key to your money."], ["Hang up and call the bank yourself using the number on your card", 2, "Right: that way you know you're talking to the real bank."], ["Ask for the employee's name, then give the code", 0, "Scammers can easily give any name — even your card number."]] },
+    { lesson: 7, q: "A phone on installments: “0%, only [[500000]] a month for 12 months”. In the store it costs [[5000000]].", o: [["Take it — there's no interest", 0, "12 × [[500000]] = [[6000000]], which is [[1000000]] more than the store price. The “0%” was a markup."], ["Add up all the payments and compare with the price without installments", 2, "Right: compare the total, not the size of one payment."], ["Just check whether I can afford this month's payment", 1, "The payment must fit your budget, but the extra cost is worth working out too."]] },
+    { lesson: 3, q: "A deposit pays 14% a year and prices rise 9% a year. How much does your money really grow?", o: [["By 14%", 0, "14% is the nominal rate. Rising prices eat part of that income."], ["By about 5% (more precisely, about 4.6%)", 2, "Right: that's the real return — income minus inflation."], ["Not at all — deposits don't work", 1, "A deposit still protects you from inflation and gives a small real return."]] }
   ]
 },
 uz: {
@@ -984,19 +1033,31 @@ uz: {
     { lesson: 2, q: "Do‘kon telefonni 24 oyga «ortiqcha to‘lovsiz» muddatli to‘lovga taklif qilyapti.", o: [["Olaman: oylik to‘lov kichkina-ku", 0, "Kichik to‘lov — olish uchun sabab emas. Barcha qarzlaringizni hisoblang va xarid kerakmi, o‘ylab ko‘ring."], ["To‘lov daromadimning qancha qismini olishini va yostiqcham bor-yo‘qligini hisoblayman", 2, "To‘g‘ri: muddatli to‘lov ham qarz, u byudjetga sig‘ishi kerak."], ["Yaxshiroq model olish uchun kattaroq kredit olaman", 0, "Hissiyotga berilib qarzga xarid qilish — eng qimmat tuzoq."]] },
     { lesson: 1, q: "Sizga shoshilinch safar uchun [[3000000]] kerak bo‘lib qoldi.", o: [["Qarz yoki kredit olaman", 0, "Yostiqcha bo‘lmasa, har qanday kutilmagan holat qarzga aylanadi."], ["Yostiqchadan olaman, keyin o‘rnini to‘ldiraman", 2, "Yostiqcha aynan shu uchun kerak."], ["Narsalarimni sotaman yoki barcha rejalardan voz kechaman", 1, "Chiqish yo‘li bor, lekin yostiqcha sizni ortiqcha stressdan saqlardi."]] },
     { lesson: 6, q: "Reklamani ko‘rdingiz: «[[5000000]] qo‘ying — oyiga +30% oling».", o: [["Qo‘yaman: bunday imkoniyatni boy berib bo‘lmaydi", 0, "Kafolatlangan yuqori daromad va’dasi — firibgarlikning asosiy belgisi."], ["Litsenziya va shartlarni tekshiraman — katta ehtimol bilan rad etaman", 2, "Sog‘lom shubha — pulingizning eng yaxshi himoyasi."], ["Do‘stlardan so‘rayman va ijtimoiy tarmoqlardagi izohlarni o‘qiyman", 1, "Izohlarni soxtalashtirish oson. Rasmiy manbalarni tekshiring."]] },
-    { lesson: 4, q: "Kechqurun ijtimoiy tarmoqda «faqat bugun» chegirmasidagi narsani ko‘rdingiz.", o: [["Tugab qolmasidan darhol olaman", 0, "Taymer va «oz qoldi» — o‘ylamay xarid qilishga undaydigan hiylalar."], ["Qarorni 48 soatga qoldiraman", 2, "Ikki kun ichida bunday istaklarning aksariyati o‘tib ketadi."], ["E’tibor bermayman va ilovani o‘chirib tashlayman", 1, "Keskin, lekin ba’zilarga yordam beradi."]] }
+    { lesson: 4, q: "Kechqurun ijtimoiy tarmoqda «faqat bugun» chegirmasidagi narsani ko‘rdingiz.", o: [["Tugab qolmasidan darhol olaman", 0, "Taymer va «oz qoldi» — o‘ylamay xarid qilishga undaydigan hiylalar."], ["Qarorni 48 soatga qoldiraman", 2, "Ikki kun ichida bunday istaklarning aksariyati o‘tib ketadi."], ["E’tibor bermayman va ilovani o‘chirib tashlayman", 1, "Keskin, lekin ba’zilarga yordam beradi."]] },
+    { lesson: 5, q: "Sizga ish taklif qilishdi: «maosh [[7000000]]». Byudjetni qanday rejalashtirasiz?", o: [["Darhol oyiga [[7000000]] ga tayanaman", 0, "E’lonlarda ko‘pincha soliqdan oldingi summa yoziladi. 12% soliqdan keyin qo‘lga taxminan [[6160000]] tegadi."], ["Bu soliqdan oldingi summami yoki «qo‘lga»mi — aniqlayman va byudjetni qo‘lga tegadigan summadan tuzaman", 2, "To‘g‘ri: kartaga haqiqatda tushadigan summadan rejalashtirish kerak."], ["So‘ramayman — pul haqida gapirish noqulay", 0, "Maosh haqida so‘rash — ish beruvchi bilan kelishuvning oddiy qismi."]] },
+    { lesson: 6, q: "Sizga «bankdan» qo‘ng‘iroq qilib, «shubhali o‘tkazmani bekor qilish» uchun SMS-kodni so‘rashyapti.", o: [["Kodni aytaman — axir bu bank", 0, "Bank hech qachon SMS-kodni so‘ramaydi. Kod — pulingiz kaliti."], ["Go‘shakni qo‘yaman va kartadagi raqam orqali bankka o‘zim qo‘ng‘iroq qilaman", 2, "To‘g‘ri: shunda haqiqiy bank bilan gaplashayotganingizga ishonasiz."], ["Xodimning ismini so‘rab, keyin kodni aytaman", 0, "Firibgarlar istalgan ismni, hatto kartangiz raqamini ham osongina aytadi."]] },
+    { lesson: 7, q: "Telefonga muddatli to‘lov: «0%, 12 oy davomida oyiga atigi [[500000]]». Do‘kondagi narxi — [[5000000]].", o: [["Olaman — ortiqcha to‘lov yo‘q-ku", 0, "12 × [[500000]] = [[6000000]], ya’ni do‘kondagi narxdan [[1000000]] ko‘p. «0%» narxga qo‘shilgan ustama bo‘lib chiqdi."], ["Barcha to‘lovlar summasini hisoblab, muddatli to‘lovsiz narx bilan solishtiraman", 2, "To‘g‘ri: bitta to‘lovni emas, yakuniy summani solishtirish kerak."], ["Faqat shu oydagi to‘lovga pul yetadimi — shuni qarayman", 1, "To‘lov byudjetga sig‘ishi muhim, lekin ortiqcha to‘lovni ham hisoblash kerak."]] },
+    { lesson: 3, q: "Omonat yiliga 14% beradi, narxlar esa yiliga 9% oshyapti. Pulingiz aslida qanchaga ko‘payadi?", o: [["14% ga", 0, "14% — nominal stavka. Daromadning bir qismini narxlar o‘sishi «yeb qo‘yadi»."], ["Taxminan 5% ga (aniqrog‘i, 4,6% atrofida)", 2, "To‘g‘ri: bu real daromadlilik — inflyatsiya chegirilgandagi daromad."], ["Umuman ko‘paymaydi — omonatlar ishlamaydi", 1, "Omonat baribir inflyatsiyadan himoya qiladi va kichik real daromad beradi."]] }
   ]
 }
 };
 
-let qi = 0, qPick = [];
-const qScoreOf = i => qPick[i] == null ? 0 : QUIZ_DATA[lang].items[i].o[qPick[i]][1];
+/* Вопросы и варианты ответов перемешиваются при каждом прохождении (порядок сохраняется при смене языка) */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let qi = 0, qPick = {}, qOrder = [], qOpt = {};
+function quizInit() {
+  const n = QUIZ_DATA.ru.items.length;
+  qOrder = shuffle([...Array(n).keys()]); qOpt = {}; qOrder.forEach(k => { qOpt[k] = shuffle([0, 1, 2]); });
+  qi = 0; qPick = {};
+}
+quizInit();
+const qScoreOf = k => qPick[k] == null ? 0 : QUIZ_DATA[lang].items[k].o[qPick[k]][1];
 function quiz(anim) {
-  const b = $("qbox"), qd = QUIZ_DATA[lang], items = qd.items, cls = anim && !RM ? " q-in" : "";
-  if (qi >= items.length) {
-    const mx = items.length * 2, qs = items.reduce((a, _, i) => a + qScoreOf(i), 0), p = qs / mx;
+  const b = $("qbox"), qd = QUIZ_DATA[lang], items = qd.items, N = qOrder.length, cls = anim && !RM ? " q-in" : "";
+  if (qi >= N) {
+    const mx = N * 2, qs = qOrder.reduce((a, k) => a + qScoreOf(k), 0), p = qs / mx;
     const r = p >= .8 ? qd.profiles.high : p >= .45 ? qd.profiles.mid : qd.profiles.low;
-    let weak = -1, ws = 3; items.forEach((_, i) => { const s = qScoreOf(i); if (s < 2 && s < ws) { ws = s; weak = i; } });
+    let weak = -1, ws = 3; qOrder.forEach(k => { const sc = qScoreOf(k); if (sc < 2 && sc < ws) { ws = sc; weak = k; } });
     const recIdx = weak >= 0 ? items[weak].lesson : 3, rec = LESSONS[lang][recIdx];
     b.innerHTML = `<div class="q-card${cls}"><div class="q-res"><div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle class="bgc" cx="55" cy="55" r="48"/><circle class="fgc" id="ringFg" cx="55" cy="55" r="48"/></svg><b>${qs}/${mx}</b></div><div class="q-res-t"><div class="eyebrow">${esc(tr("q_prof_eyebrow"))}</div><h2>${esc(r[0])}</h2><p>${esc(r[1])}</p><p class="hint">${esc(tr("q_score")(qs, mx))}</p></div></div><div class="rec-box"><div>${tr("q_rec")(esc(rec.t), esc(rec.tag), rec.min)}</div><button type="button" class="btn sm" id="goLesson"><svg class="ic"><use href="#i-book"/></svg><span>${esc(tr("q_go_lesson"))}</span></button></div><div class="q-actions"><button type="button" class="btn ghost" id="rs">${esc(tr("q_again"))}</button></div></div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $("ringFg"); if (fg) fg.style.strokeDashoffset = String(302 * (1 - p)); }));
@@ -1005,20 +1066,20 @@ function quiz(anim) {
     $("rs").addEventListener("click", restartQuiz);
     return;
   }
-  const q = items[qi];
-  b.innerHTML = `<div class="q-card${cls}"><div class="q-head"><div class="qn">${esc(tr("q_step")(qi + 1, items.length))}</div>${qi > 0 ? `<button type="button" class="btn ghost sm" id="qReset">${esc(tr("q_restart"))}</button>` : ""}</div><div class="q-dots" aria-hidden="true">${items.map((_, i) => `<span class="${i < qi ? "d" : i === qi ? "c" : ""}"></span>`).join("")}</div><h3 class="q-title">${money(esc(q.q))}</h3><div class="q-opts">${q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="opt-l">${"ABC"[i]}</span><span>${esc(o[0])}</span></button>`).join("")}</div><div id="ex"></div></div>`;
+  const k = qOrder[qi], q = items[k];
+  b.innerHTML = `<div class="q-card${cls}"><div class="q-head"><div class="qn">${esc(tr("q_step")(qi + 1, N))}</div>${qi > 0 ? `<button type="button" class="btn ghost sm" id="qReset">${esc(tr("q_restart"))}</button>` : ""}</div><div class="q-dots" aria-hidden="true">${qOrder.map((_, i) => `<span class="${i < qi ? "d" : i === qi ? "c" : ""}"></span>`).join("")}</div><h3 class="q-title">${money(esc(q.q))}</h3><div class="q-opts">${qOpt[k].map((oi, pos) => `<button type="button" class="opt" data-i="${oi}"><span class="opt-l">${"ABC"[pos]}</span><span>${money(esc(q.o[oi][0]))}</span></button>`).join("")}</div><div id="ex"></div></div>`;
   if ($("qReset")) $("qReset").addEventListener("click", restartQuiz);
-  $$("#qbox .opt").forEach(btn => btn.addEventListener("click", () => { if (qPick[qi] != null) return; qPick[qi] = +btn.dataset.i; markAnswered(true); }));
-  if (qPick[qi] != null) markAnswered(false);
+  $$("#qbox .opt").forEach(btn => btn.addEventListener("click", () => { if (qPick[k] != null) return; qPick[k] = +btn.dataset.i; markAnswered(true); }));
+  if (qPick[k] != null) markAnswered(false);
 }
 function markAnswered(animate) {
-  const q = QUIZ_DATA[lang].items[qi], pick = qPick[qi], o = q.o[pick], last = qi === QUIZ_DATA[lang].items.length - 1;
+  const k = qOrder[qi], q = QUIZ_DATA[lang].items[k], pick = qPick[k], o = q.o[pick], last = qi === qOrder.length - 1;
   $$("#qbox .opt").forEach(x => {
-    const i = +x.dataset.i, s = q.o[i][1]; x.disabled = true;
-    if (i === pick || s === 2) x.classList.add(s === 2 ? "good" : s === 1 ? "mid" : "bad"); else x.classList.add("dim");
-    if (animate && i === pick && !RM) x.classList.add(s === 2 ? "hit-good" : "hit-bad");
+    const i = +x.dataset.i, sc = q.o[i][1]; x.disabled = true;
+    if (i === pick || sc === 2) x.classList.add(sc === 2 ? "good" : sc === 1 ? "mid" : "bad"); else x.classList.add("dim");
+    if (animate && i === pick && !RM) x.classList.add(sc === 2 ? "hit-good" : "hit-bad");
   });
-  $("ex").innerHTML = `<div class="note ${o[1] === 2 ? "ok" : o[1] === 0 ? "warn" : ""}">${esc(o[2])}</div><div class="q-actions"><button type="button" class="btn" id="nx"><span>${esc(last ? tr("q_res") : tr("q_next"))}</span><svg class="ic"><use href="#i-up"/></svg></button><button type="button" class="btn ghost" id="qReset2">${esc(tr("q_restart"))}</button></div>`;
+  $("ex").innerHTML = `<div class="note ${o[1] === 2 ? "ok" : o[1] === 0 ? "warn" : ""}">${money(esc(o[2]))}</div><div class="q-actions"><button type="button" class="btn" id="nx"><span>${esc(last ? tr("q_res") : tr("q_next"))}</span><svg class="ic"><use href="#i-up"/></svg></button><button type="button" class="btn ghost" id="qReset2">${esc(tr("q_restart"))}</button></div>`;
   $("nx").querySelector(".ic").style.transform = "rotate(90deg)";
   $("nx").addEventListener("click", nextQ);
   $("qReset2").addEventListener("click", restartQuiz);
@@ -1030,7 +1091,7 @@ function nextQ() {
   c.classList.remove("q-in"); c.classList.add("q-out");
   setTimeout(() => { qi++; quiz(true); }, 220);
 }
-function restartQuiz() { qi = 0; qPick = []; quiz(true); }
+function restartQuiz() { quizInit(); quiz(true); }
 
 /* ===== Глоссарий ===== */
 const GLOSS_NEW_FROM = 10; // термины начиная с этого номера отмечаются бейджем «новое»
@@ -1475,12 +1536,80 @@ function growVine() {
   io.observe(art);
 })();
 
+/* ===== Источники и методика ===== */
+const SRC_LESSONS = [1, 2, 3, 5, 6, 7];
+function renderSources() {
+  const m = tr("src_m"), l = tr("src_s");
+  $("srcBody").innerHTML = `<div class="src-grid"><div><h3>${esc(tr("src_m_h"))}</h3><ul>${m.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="hint">${esc(tr("src_note"))}</p></div><div><h3>${esc(tr("src_s_h"))}</h3><ul class="src-links">${l.map(x => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a></li>`).join("")}</ul></div></div>`;
+}
+function openSources() {
+  closeDlg();
+  setTimeout(() => {
+    const d = $("sources"); d.open = true;
+    const y = d.getBoundingClientRect().top + window.pageYOffset - hh() - 16;
+    try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    flashEl(d);
+  }, RM ? 0 : 240);
+}
+
+/* ===== «Мой финансовый план»: сводка на одной странице, сохраняется в PDF через печать ===== */
+function planHTML() {
+  const e = x => esc(x), f = x => esc(fmt(x));
+  const inc = V.inc, ess = V.ess, goal = inc * V.pct / 100, free = inc - ess - goal;
+  // накопления
+  const r = V.r / 100 / 12; let b = V.s; for (let i = 0; i < V.y * 12; i++) b = b * (1 + r) + V.m;
+  const real = V.inf > 0 ? b / Math.pow(1 + V.inf / 100, V.y) : null;
+  // цель
+  const gi = V.gR / 100 / 12, gg = gi > 0 ? Math.pow(1 + gi, V.gN) : 1, fvP = V.gS * gg;
+  let gp = 0; if (fvP < V.gT) gp = gi > 0 ? (V.gT - fvP) * gi / (gg - 1) : (V.gT - V.gS) / V.gN; if (!Number.isFinite(gp)) gp = 0;
+  // кредит
+  const li = V.lR / 100 / 12; let lp = li > 0 ? V.lS * li / (1 - Math.pow(1 + li, -V.lN)) : V.lS / V.lN; if (!Number.isFinite(lp)) lp = 0;
+  const load = inc > 0 ? lp / inc * 100 : null;
+  // рекомендации (до трёх)
+  const recs = [];
+  if (inc > 0 && free < 0) recs.push(tr("rec_over")); else if (inc > 0 && ess / inc > .6) recs.push(tr("rec_ess"));
+  recs.push(goal > 0 ? tr("rec_cushion")(fmt(ess * 3)) : tr("rec_start"));
+  if (load !== null && V.lS > 0 && load > 30) recs.push(tr("rec_loan_bad")); else if (load !== null && V.lS > 0 && load > 20) recs.push(tr("rec_loan_mid"));
+  if (recs.length < 3 && gp > 0 && inc > 0) recs.push(gp / inc > .5 ? tr("rec_goal_hard") : tr("rec_goal_ok"));
+  if (recs.length < 3) recs.push(tr("rec_invest"));
+  const row = (k, v, cls) => `<div class="pl-row${cls ? " " + cls : ""}"><span>${e(k)}</span><b>${v}</b></div>`;
+  const pct = x => inc > 0 ? ` <small>(${e(pctStr(x / inc * 100))}%)</small>` : "";
+  const date = new Date().toLocaleDateString(LOC(), { day: "numeric", month: "long", year: "numeric" });
+  return `<div class="plan">
+    <div class="pl-head"><svg class="pl-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M9 11v12h14"/><path d="M13 19l4-4 3 3 4-5"/></svg><div><h2>${e(tr("plan_title"))}</h2><p class="hint">${e(tr("plan_date")(date))}</p></div></div>
+    <div class="pl-grid">
+      <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(Math.max(free, 0)) + pct(Math.max(free, 0)), free < 0 ? "bad" : "")}</section>
+      <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(ess * 3))}${row(tr("plan_c6"), f(ess * 6))}<p class="pl-sub">${e(goal > 0 ? tr("plan_c_time")(Math.ceil(ess * 3 / goal)) : tr("plan_c_none"))}</p></section>
+      <section><h3>${e(tr("plan_s_save"))}</h3><p class="pl-sub">${e(tr("plan_save_line")(fmt(V.m), yrStr(V.y), pctStr(V.r)))}</p>${row(tr("plan_total"), f(b), "hl")}${real !== null ? row(tr("plan_real"), f(real)) : ""}</section>
+      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(tr("plan_goal_done"))}</p>`}</section>
+      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(Math.max(0, lp * V.lN - V.lS)))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
+    </div>
+    <section class="pl-recs"><h3>${e(tr("plan_s_recs"))}</h3><ol>${recs.slice(0, 3).map(x => `<li>${e(x)}</li>`).join("")}</ol></section>
+    <p class="pl-foot">${e(tr("plan_note"))} · s1zen888.github.io/Economy-Project</p>
+  </div>`;
+}
+function openPlan() {
+  openIdx = -1; openGl = -1; closeTerm();
+  $("dbody").innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button>${planHTML()}<div class="gl-nav no-print"><button type="button" class="btn" id="planPrint"><svg class="ic"><use href="#i-doc"/></svg><span>${esc(tr("plan_print"))}</span></button><button type="button" class="btn ghost" id="planClose">${esc(tr("l_btn_close"))}</button></div><p class="hint no-print">${esc(tr("plan_hint"))}</p>`;
+  $("dx").addEventListener("click", closeDlg); $("planClose").addEventListener("click", closeDlg);
+  $("planPrint").addEventListener("click", printPlan);
+  dlg.classList.add("wide-dlg"); showDlg();
+}
+function printPlan() {
+  $("printArea").innerHTML = planHTML();
+  root.classList.add("printing");
+  const done = () => { root.classList.remove("printing"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(done, 1500); }, 60);
+}
+$("planBtn").addEventListener("click", openPlan);
+dlg.addEventListener("close", () => dlg.classList.remove("wide-dlg"));
+
 /* ===== Общая перерисовка ===== */
 function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
 function renderAll() {
   $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
-  renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender();
-  if (typeof window.storyRender === "function") window.storyRender();
+  renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender(); renderSources();
   requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
   if (!$("iosHint").hidden) renderInstallHint();
 }
@@ -1489,23 +1618,31 @@ $$("#cur button").forEach(b => b.addEventListener("click", () => {
   cur = b.dataset.c; store.cur = cur; save(); renderAll();
 }));
 
-/* ===== Запуск ===== */
+/* ===== Запуск =====
+   Работа разбита на короткие шаги, чтобы браузер успевал отрисовать страницу и не «подвисал» на слабых телефонах. */
+const later = f => setTimeout(f, 0);
 applyTheme(store.theme || "auto");
 bindFields();
 applyLang();
 setTab(store.tab);
-renderAll();
-quiz(false);
-rvLoad();
+$$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
 root.style.setProperty("--hh", hh() + "px");
-setupReveal();
-onScroll();
-(function initialHash() {
-  const h = location.hash.slice(1);
-  if (SECS.includes(h) && h !== "home") { requestAnimationFrame(() => goTo(h, false)); window.addEventListener("load", () => { if (!userScrolled) goTo(h, false); }, { once: true }); }
-})();
 root.classList.add("ready");
-initing = false;
+onScroll();
+later(() => {
+  refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); startRender(); achRender();
+  later(() => {
+    lessons(); gloss(); quiz(false); rvRender(); updChars(); renderSources();
+    initing = false;
+    later(() => {
+      setupReveal(); onScroll();
+      const h = location.hash.slice(1);
+      if (SECS.includes(h) && h !== "home") { goTo(h, false); window.addEventListener("load", () => { if (!userScrolled) goTo(h, false); }, { once: true }); }
+      requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
+      (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rvLoad());
+    });
+  });
+});
 setTimeout(() => $("home").classList.add("settled"), 2600);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { allSegs(); moveInd(); buildVine(); root.style.setProperty("--hh", hh() + "px"); });
 window.addEventListener("load", buildVine);
