@@ -30,9 +30,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="init.js?v=4"></script>
-<script src="script.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="init.js?v=5"></script>
+<script src="script.js?v=5" defer></script>
+<script src="story.js?v=5" defer></script>
 </head>
 <body>
 <!-- ===== Набор иконок ===== -->
@@ -156,7 +157,45 @@
     <div class="st-res" id="stRes" aria-live="polite" hidden></div>
   </div>
   </div>
-  <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
+  <button type="button" class="scroll-cue" data-go="tree" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
+</section>
+
+<!-- ===== Дерево капитала (3D-история на прокрутке) ===== -->
+<section class="ts" id="tree" data-i18n-aria="ts_aria">
+  <div class="ts-stage">
+    <div class="ts-copy">
+      <div class="ts-caps">
+        <div class="ts-cap on" data-from="0" data-to=".075">
+          <div class="ts-eb"><span class="dot"></span><span data-ts="ts_hero_eb"></span></div>
+          <h2 class="ts-h1" data-ts-split="ts_hero_t"></h2>
+          <p data-ts="ts_hero_s"></p>
+          <div class="ts-cue"><span class="ts-mouse" aria-hidden="true"></span><span data-ts="ts_cue"></span></div>
+        </div>
+        <div class="ts-cap" data-from=".075" data-to=".2"><div class="ts-eb" data-ts="ts_c1e"></div><h3 data-ts-split="ts_c1t"></h3><p data-ts="ts_c1s"></p></div>
+        <div class="ts-cap" data-from=".2" data-to=".38"><div class="ts-eb" data-ts="ts_c2e"></div><h3 data-ts-split="ts_c2t"></h3><p data-ts="ts_c2s"></p></div>
+        <div class="ts-cap" data-from=".38" data-to=".56"><div class="ts-eb" data-ts="ts_c3e"></div><h3 data-ts-split="ts_c3t"></h3><p data-ts="ts_c3s"></p></div>
+        <div class="ts-cap" data-from=".56" data-to=".78"><div class="ts-eb" data-ts="ts_c4e"></div><h3 data-ts-split="ts_c4t"></h3><p data-ts="ts_c4s"></p></div>
+        <div class="ts-cap" data-from=".78" data-to="1.01"><div class="ts-eb" data-ts="ts_c5e"></div><h3 data-ts-split="ts_c5t"></h3><p data-ts="ts_c5s"></p></div>
+      </div>
+      <div class="ts-meter off">
+        <div class="ts-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ts-tiles">
+          <div class="ts-tile"><span data-ts="ts_y"></span><b id="tsY">0,0</b></div>
+          <div class="ts-tile"><span data-ts="ts_in"></span><b id="tsIn">0</b></div>
+          <div class="ts-tile hl"><span data-ts="ts_cap"></span><b id="tsCap">0</b></div>
+        </div>
+        <svg class="ts-spark" id="tsSpark" aria-hidden="true"><line class="bl" id="tsSpB"/><path class="sa" id="tsSpA"/><path class="sv" id="tsSpI"/><path class="sc" id="tsSpC"/><circle class="sd" id="tsSpD" r="4"/></svg>
+        <div class="ts-split" aria-hidden="true"><i class="si" id="tsSI" style="width:100%"></i><i class="sp" id="tsSP" style="width:0"></i></div>
+        <div class="ts-lg"><span><i class="si"></i><span data-ts="ts_lg_in"></span></span><span><i class="sp"></i><span data-ts="ts_lg_pct"></span></span></div>
+      </div>
+    </div>
+    <div class="ts-scene" id="tsScene">
+      <canvas id="tsGl" aria-hidden="true"></canvas>
+      <div class="ts-load" aria-hidden="true"><span class="ts-spin"></span><span data-ts="ts_loading"></span></div>
+      <p class="ts-nogl" data-ts="ts_nogl"></p>
+    </div>
+    <p class="ts-note" data-ts="ts_note"></p>
+  </div>
 </section>
 
 <!-- ===== Калькуляторы ===== -->
