@@ -1,7 +1,7 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v5";
+const CACHE = "kbs-v6";
 const CORE = ["./", "index.html", "style.css?v=7", "script.js?v=7", "init.js?v=7", "intro.js?v=7", "tree.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -17,6 +17,12 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.hostname.endsWith("supabase.co")) return; // отзывы всегда берутся из сети
+
+  if (url.origin === self.location.origin && url.pathname.includes("/vendor/")) {
+    // Библиотека Three.js не меняется — сразу из копии, без ожидания сети
+    e.respondWith(caches.match(req).then(m => m || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })));
+    return;
+  }
 
   if (url.origin === self.location.origin) {
     // Сначала сеть (чтобы обновления сайта приходили сразу), без сети — копия

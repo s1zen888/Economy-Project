@@ -111,10 +111,12 @@ function run() {
   $('introSkip').addEventListener('click', close);
   $('introGo').addEventListener('click', close);
 
+  setCap(0);                         // первая подпись видна сразу, пока догружается 3D
+
   // 3D грузим только для заставки; если не вышло за 7 секунд — просто открываем сайт
-  const fail = setTimeout(close, 7000);
+  const fail = setTimeout(close, 9000);
   import('./tree3d.js?v=7').then(() => {
-    const wait = () => { if (window.tree3dReady) { clearTimeout(fail); setTimeout(start, 350); } else if (!closed) setTimeout(wait, 50); };
+    const wait = () => { if (window.tree3dReady) { clearTimeout(fail); start(); } else if (!closed) setTimeout(wait, 50); };
     wait();
   }).catch(() => { clearTimeout(fail); close(); });
 }

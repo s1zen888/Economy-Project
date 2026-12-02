@@ -24,7 +24,7 @@ try {
   if (loadEl) loadEl.classList.add('done');
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBILE ? 1.75 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBILE ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -78,6 +78,7 @@ function canvasTex(w, h, draw, color = true) {
   return t;
 }
 const dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const idle = () => new Promise(r => setTimeout(r, 0));
 
 /* общий таймер для шейдеров (ветер, мерцание) */
 const U = { uTime: { value: 0 } };
@@ -93,35 +94,36 @@ function addWind(mat, body) {
 const GR = 1.25, GH = 0.15;                                // радиус и высота холма
 const groundY = r => (r >= GR ? 0 : GH * (1 - (r / GR) ** 2) ** 1.6);
 const SOIL = 0.24;                                         // радиус земляного пятна
-const groundTex = canvasTex(1024, 1024, (g, w, h) => {
-  const c = w / 2, k = c / GR;
+const TS = MOBILE ? 512 : 1024;                            // на телефоне текстура поляны вдвое меньше
+const groundTex = canvasTex(TS, TS, (g, w, h) => {
+  const c = w / 2, k = c / GR, u = w / 1024;
   g.fillStyle = '#557f40'; g.fillRect(0, 0, w, h);
   const greens = ['#4a763a', '#628f48', '#6d9a50', '#3f6a33', '#7aa458', '#58853f'];
-  for (let i = 0; i < 1100; i++) {
-    const x = R() * w, y = R() * h, r = 8 + R() * 46;
+  for (let i = 0; i < (MOBILE ? 420 : 900); i++) {
+    const x = R() * w, y = R() * h, r = (8 + R() * 46) * u;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, greens[(R() * greens.length) | 0]); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.globalAlpha = 0.35; g.fillStyle = gr; dot(g, x, y, r);
   }
   g.globalAlpha = 0.55;
-  for (let i = 0; i < 14000; i++) { g.fillStyle = R() < 0.5 ? '#35592b' : '#8db86a'; g.fillRect(R() * w, R() * h, 1.4, 1.4); }
+  for (let i = 0; i < (MOBILE ? 3500 : 12000); i++) { g.fillStyle = R() < 0.5 ? '#35592b' : '#8db86a'; g.fillRect(R() * w, R() * h, 1.4, 1.4); }
   // земляное пятно с рваным краем
   g.globalAlpha = 1;
   for (let i = 0; i < 260; i++) {
     const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * SOIL * k * 1.05;
     g.fillStyle = ['#4b3527', '#5a4030', '#3f2c20', '#654936'][(R() * 4) | 0];
-    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, 6 + R() * 16);
+    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, (6 + R() * 16) * u);
   }
-  for (let i = 0; i < 2400; i++) {
+  for (let i = 0; i < (MOBILE ? 900 : 2400); i++) {
     const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * SOIL * k * 1.15;
     g.fillStyle = R() < 0.5 ? '#2c1f16' : '#7c6450'; g.globalAlpha = 0.5 + R() * 0.5;
-    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, 0.6 + R() * 2.2);
+    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, (0.6 + R() * 2.2) * Math.max(u, 0.7));
   }
   // мелкие цветы
   for (let i = 0; i < 140; i++) {
     const a = R() * Math.PI * 2, rr = (0.38 + R() * 0.55) * GR * k;
     g.globalAlpha = 0.9; g.fillStyle = R() < 0.6 ? '#f4f1e4' : '#efd27a';
-    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, 1.6 + R() * 1.4);
+    dot(g, c + Math.cos(a) * rr, c + Math.sin(a) * rr, (1.6 + R() * 1.4) * Math.max(u, 0.7));
   }
   // затемнение к краю
   g.globalAlpha = 1;
@@ -130,9 +132,9 @@ const groundTex = canvasTex(1024, 1024, (g, w, h) => {
   g.fillStyle = rg; g.fillRect(0, 0, w, h);
 });
 groundTex.wrapS = groundTex.wrapT = THREE.ClampToEdgeWrapping;
-const groundBump = canvasTex(512, 512, (g, w, h) => {
+const groundBump = canvasTex(MOBILE ? 256 : 512, MOBILE ? 256 : 512, (g, w, h) => {
   g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 9000; i++) { const v = (R() * 255) | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.globalAlpha = 0.5; dot(g, R() * w, R() * h, 0.6 + R() * 2.4); }
+  for (let i = 0; i < (MOBILE ? 2500 : 9000); i++) { const v = (R() * 255) | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.globalAlpha = 0.5; dot(g, R() * w, R() * h, 0.6 + R() * 2.4); }
 }, false);
 groundBump.repeat.set(2, 2);
 
@@ -212,6 +214,7 @@ const radialTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 }, false);
 
+await idle();                                              // отдаём поток браузеру между этапами
 /* ---------- материалы ---------- */
 const gold = new THREE.MeshStandardMaterial({ color: 0xf0c46c, metalness: 1, roughness: 0.2, bumpMap: reedBump, bumpScale: 1.2 });
 const goldFace = new THREE.MeshStandardMaterial({ color: 0xf3c873, metalness: 1, roughness: 0.24, bumpMap: emblemBump, bumpScale: 4 });
@@ -306,7 +309,7 @@ const contactMat = new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: radi
   transformed.x += (gust * 0.32 + 0.06) * position.y * position.y;
   transformed.z += sin(uTime * 2.1 + ip.z * 5.0 + ip.x * 3.0) * 0.08 * position.y;
 #endif`);
-  const GN = MOBILE ? 2600 : 5200;
+  const GN = MOBILE ? 1800 : 5200;
   const grass = new THREE.InstancedMesh(bg, grassMat, GN);
   const GC = ['#4f8a3a', '#5f9944', '#6aa64b', '#467d35', '#78ad55', '#8cb862'].map(c => new THREE.Color(c));
   const col1 = new THREE.Color();
@@ -326,6 +329,7 @@ const contactMat = new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: radi
   scene.add(grass);
 }
 
+await idle();
 /* ---------- дерево: изогнутые ветви из сегментов ---------- */
 const MAXD = MOBILE ? 6 : 7;
 const TAPER = 0.92;
@@ -470,6 +474,7 @@ const topY = bb.max.y + 0.12;
   });
 }
 
+await idle();
 /* ---------- плоды-монеты ---------- */
 const cGeo = new THREE.CylinderGeometry(1, 1, 0.14, 40);
 cGeo.rotateX(Math.PI / 2);
@@ -770,7 +775,8 @@ addEventListener('scroll', loop, { passive: true });
 resize();
 applyTheme();
 updateTree(0, 0); updateCamera(0, 0);
-renderer.compile(scene, camera);
+// шейдеры собираются параллельно и не замораживают страницу
+try { await renderer.compileAsync(scene, camera); } catch (e) { renderer.compile(scene, camera); }
 renderer.render(scene, camera);
 box.classList.add('ready');
 if (loadEl) loadEl.classList.add('done');

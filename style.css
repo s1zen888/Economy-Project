@@ -766,14 +766,25 @@ html.intro.lang-wait body{opacity:1!important}
 .in-scene{position:absolute;inset:0 0 27vh 0}
 .in-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
 .in-scene.ready canvas{opacity:1}
-.in-load{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}
+.in-load{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .9s var(--ease)}
 .in-load.done{opacity:0;pointer-events:none}
-.in-spin{width:34px;height:34px;border-radius:50%;border:2px solid var(--em-b);border-top-color:var(--em);animation:inSpin .9s linear infinite}
-@keyframes inSpin{to{transform:rotate(360deg)}}
+/* пока грузится 3D — та же монета, только нарисованная CSS (анимация идёт на видеокарте и не тормозит) */
+.in-load{align-content:start;justify-items:center;padding-top:clamp(70px,17vh,190px)}
+.in-coin{width:clamp(64px,7.5vw,92px);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fff3c4 0,#f3cc7a 22%,#d9a446 55%,#a8742a 100%);
+  box-shadow:inset 0 0 0 4px rgba(255,236,180,.55),inset 0 0 0 7px rgba(140,92,30,.35),0 10px 26px -10px rgba(120,80,20,.55);
+  animation:inFloat 2.6s ease-in-out infinite,inTurn 3.2s ease-in-out infinite}
+.in-coin i{position:absolute;inset:26% 30%;border-radius:2px;background:
+  linear-gradient(rgba(120,78,22,.55),rgba(120,78,22,.55)) 50% 100%/3px 82% no-repeat,
+  radial-gradient(ellipse at 20% 45%,rgba(120,78,22,.5) 0 34%,transparent 36%),
+  radial-gradient(ellipse at 80% 30%,rgba(120,78,22,.5) 0 34%,transparent 36%)}
+.in-shadow{width:clamp(50px,6vw,74px);height:10px;margin-top:clamp(40px,6vh,70px);border-radius:50%;background:radial-gradient(rgba(0,0,0,.18),transparent 70%);animation:inShadow 2.6s ease-in-out infinite}
+@keyframes inFloat{50%{translate:0 -8px}}
+@keyframes inTurn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+@keyframes inShadow{50%{transform:scaleX(.8);opacity:.7}}
 .in-top{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,40px);gap:12px}
-.in-brand{min-width:0;display:inline-flex;align-items:center;gap:10px;font-size:16px;opacity:0;transform:translateY(-6px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.in-brand{min-width:0;display:inline-flex;align-items:center;gap:10px;font-size:16px}
 .in-brand .logo-ic{width:30px;height:30px}
-#intro.go .in-brand,#intro.end .in-brand{opacity:1;transform:none}
 .in-skip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line2,rgba(15,23,42,.15));border-radius:999px;padding:8px 14px;cursor:pointer;transition:color .25s,border-color .25s,transform .3s var(--spring)}
 .in-skip .ic{width:15px;height:15px}
 .in-skip:hover{color:var(--em);border-color:var(--em)}

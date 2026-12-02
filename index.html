@@ -33,13 +33,12 @@
 <link rel="stylesheet" href="style.css?v=7">
 <script src="init.js?v=7"></script>
 <script src="script.js?v=7" defer></script>
-<script type="module" src="intro.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
 <!-- ===== Заставка: 3D-дерево при открытии сайта ===== -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
-  <div class="in-scene" id="sceneBox"><canvas id="gl" aria-hidden="true"></canvas><div class="in-load" id="load" aria-hidden="true"><span class="in-spin"></span></div></div>
+  <div class="in-scene" id="sceneBox"><canvas id="gl" aria-hidden="true"></canvas><div class="in-load" id="load" aria-hidden="true"><span class="in-coin"><i></i></span><span class="in-shadow"></span></div></div>
   <div class="in-top">
     <span class="in-brand"><svg class="logo-ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path class="lg1" d="M9 11v12h14"/><path class="lg2" d="M13 19l4-4 3 3 4-5"/></svg><b data-ii="brand">Капитал Без Суеты</b></span>
     <button type="button" class="in-skip" id="introSkip"><span data-ii="skip">Пропустить</span><svg class="ic"><use href="#i-x"/></svg></button>
@@ -55,6 +54,8 @@
   </div>
   <div class="in-bar"><i id="introBar"></i></div>
 </div>
+<!-- async: заставка стартует сразу, не дожидаясь основного script.js -->
+<script type="module" async src="intro.js?v=7"></script>
 <!-- ===== Набор иконок ===== -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><circle cx="9" cy="11" r=".6"/><circle cx="12" cy="11" r=".6"/><circle cx="15" cy="11" r=".6"/><circle cx="9" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/><circle cx="9" cy="18" r=".6"/><path d="M12 18h3"/></symbol>
