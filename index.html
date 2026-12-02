@@ -30,9 +30,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<script src="init.js?v=6"></script>
-<script src="script.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="init.js?v=7"></script>
+<script src="script.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -56,6 +56,8 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14l-3-2.5M12 16l3.5-3"/><path d="M7 14.5a4.5 4.5 0 0 1-.6-8.9A5.5 5.5 0 0 1 17 5.2a4.6 4.6 0 0 1 .3 9.3z"/><path d="M8 21h8"/></symbol>
   <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7.5V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v9.5a1.5 1.5 0 0 1-1.5 1.5H5a2 2 0 0 1-2-2V6"/><circle cx="16.5" cy="14" r="1"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
@@ -130,6 +132,7 @@
   <p class="lead hero-in" data-i18n="home_lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах.</p>
   <div class="row hero-in">
     <button type="button" class="btn" data-go="calc"><svg class="ic"><use href="#i-calc"/></svg><span data-i18n="home_btn1">Открыть калькуляторы</span></button>
+    <a class="btn ghost tree-btn" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="home_tree">Дерево капитала · 3D</span></a>
     <button type="button" class="btn ghost" data-go="learn"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="home_btn2">Начать с урока</span></button>
     <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
   </div>
@@ -199,6 +202,7 @@
         <span><i class="lg-em"></i><span data-i18n="c1_out_o">Ваши вложения</span></span>
         <span><i class="lg-am"></i><span data-i18n="c1_out_i">Доход от процентов</span></span>
       </div>
+      <a class="tree-link" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="c1_tree">Посмотреть, как растёт капитал, — 3D-дерево</span><svg class="ic ar"><use href="#i-arrow"/></svg></a>
       <p class="hint disc" data-i18n="c1_disc"></p>
       </div></div>
     </div>

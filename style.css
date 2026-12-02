@@ -740,3 +740,16 @@ footer p{margin:0}
   .js body,.js .rv,.js .rv-g>*,.js .sec-head>*,.js .sec-head h2 .t{opacity:1!important;transform:none!important}
 }
 
+
+/* ===== Ссылки на 3D-дерево ===== */
+a.btn{text-decoration:none}
+.tree-btn .ic{color:var(--em)}
+.tree-btn:hover .ic{animation:treeSway 1.2s var(--ease2,ease) infinite alternate}
+@keyframes treeSway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.tree-link{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--em-b);color:var(--em);font-weight:600;font-size:14px;text-decoration:none;background:linear-gradient(90deg,var(--em2),transparent 85%);transition:border-color .3s,background-color .3s,transform .3s var(--spring)}
+.tree-link .ic{flex:none}
+.tree-link .ar{margin-left:auto;transition:transform .35s var(--spring)}
+.tree-link:hover{border-style:solid;transform:translateY(-1px)}
+.tree-link:hover .ar{transform:translateX(4px)}
+.tree-link:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tree-btn:hover .ic{animation:none}}

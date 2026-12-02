@@ -36,11 +36,13 @@
 | `script.js` | вся логика сайта |
 | `sw.js`, `manifest.webmanifest` | установка как приложения и работа без интернета |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | иконки приложения |
+| `tree.html`, `tree.js`, `tree-init.js`, `tree3d.js` | страница «Дерево капитала»: 3D-сцена и история сложного процента |
+| `vendor/` | библиотека Three.js r170 (лицензия MIT, файл `vendor/three-LICENSE.txt`). Папку загружайте целиком, со всеми вложенными папками |
 | `og.png` | картинка для превью ссылки в Telegram и соцсетях |
 | `robots.txt`, `sitemap.xml` | подсказки поисковикам, чтобы сайт лучше индексировался |
 
 ## Запуск и публикация
-Это статический сайт без сборки. Загрузите **все файлы из архива** в корень репозитория и включите GitHub Pages: `Settings → Pages → Deploy from a branch → main → / (root)`.
+Это статический сайт без сборки. Загрузите **все файлы и папки из архива** (включая `vendor/`) в корень репозитория и включите GitHub Pages: `Settings → Pages → Deploy from a branch → main → / (root)`.
 
 Чтобы проверить сайт на своём компьютере, запустите в папке с файлами `python -m http.server` и откройте `http://localhost:8000`.
 
