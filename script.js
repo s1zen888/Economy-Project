@@ -127,7 +127,13 @@ ru: {
   ach_goal: ["Есть цель", "Цель рассчитана в калькуляторе"], ach_share: ["Делюсь знанием", "Вы поделились расчётом"], ach_review: ["Голос", "Вы оставили отзыв"], ach_tour: ["Исследователь", "Вы заглянули во все разделы"],
   ach_locked: "Пока не открыто",
   rv_reply: "Ответ команды", install: "Установить приложение",
-  ios_hint: "На iPhone и iPad: нажмите «Поделиться» внизу экрана, затем «На экран „Домой“». Сайт появится среди приложений.",
+  inst_ios: "На iPhone и iPad: нажмите «Поделиться» внизу экрана, затем «На экран „Домой“». Сайт появится среди приложений.",
+  inst_tg: "Встроенный браузер Telegram не умеет устанавливать сайты. Нажмите ⋮ → «Открыть в браузере» и установите приложение оттуда.",
+  inst_ff: "Firefox на компьютере не устанавливает сайты как приложения. Откройте сайт в Chrome, Edge или Яндекс Браузере.",
+  inst_ffa: "В Firefox: меню ⋮ → «Установить» или «Добавить на главный экран».",
+  inst_safari: "В Safari на Mac: меню «Файл» → «Добавить в Dock».",
+  inst_gen: "Откройте меню браузера (⋮ или …) и выберите «Установить приложение» или «Добавить на главный экран». В Chrome и Edge на компьютере есть ещё значок установки справа в адресной строке. Если такого пункта нет, приложение уже установлено.",
+  gloss_tap: "Нажмите, чтобы увидеть значение", gloss_in_def: "найдено в описании", gl_prev: "Предыдущий", gl_next: "Следующий",
   footer: "Материалы созданы для обучения и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные."
 },
 en: {
@@ -227,7 +233,13 @@ en: {
   ach_goal: ["Got a goal", "Calculated a goal"], ach_share: ["Sharing knowledge", "Shared a calculation"], ach_review: ["Your voice", "Left a review"], ach_tour: ["Explorer", "Visited every section"],
   ach_locked: "Not unlocked yet",
   rv_reply: "Team reply", install: "Install app",
-  ios_hint: "On iPhone and iPad: tap Share at the bottom of the screen, then “Add to Home Screen”. The site will appear with your apps.",
+  inst_ios: "On iPhone and iPad: tap Share at the bottom of the screen, then “Add to Home Screen”. The site will appear with your apps.",
+  inst_tg: "Telegram's built-in browser can't install sites. Tap ⋮ → “Open in browser” and install the app from there.",
+  inst_ff: "Firefox on desktop can't install sites as apps. Open the site in Chrome, Edge or Yandex Browser.",
+  inst_ffa: "In Firefox: menu ⋮ → “Install” or “Add to Home screen”.",
+  inst_safari: "In Safari on Mac: File menu → “Add to Dock”.",
+  inst_gen: "Open the browser menu (⋮ or …) and choose “Install app” or “Add to Home screen”. Chrome and Edge on desktop also show an install icon on the right of the address bar. If there's no such option, the app is already installed.",
+  gloss_tap: "Tap to see the meaning", gloss_in_def: "found in the meaning", gl_prev: "Previous", gl_next: "Next",
   footer: "Educational content only; not investment advice. Exchange rates and returns in the examples are illustrative."
 },
 uz: {
@@ -327,7 +339,13 @@ uz: {
   ach_goal: ["Maqsad bor", "Kalkulyatorda maqsad hisoblandi"], ach_share: ["Bilim ulashish", "Hisob-kitob ulashildi"], ach_review: ["Fikr egasi", "Sharh qoldirildi"], ach_tour: ["Tadqiqotchi", "Barcha bo‘limlar ko‘rib chiqildi"],
   ach_locked: "Hali ochilmagan",
   rv_reply: "Jamoa javobi", install: "Ilovani o‘rnatish",
-  ios_hint: "iPhone va iPad’da: ekran pastidagi «Ulashish» tugmasini, so‘ng «Bosh ekranga qo‘shish» (Add to Home Screen) bandini bosing. Sayt ilovalar qatorida paydo bo‘ladi.",
+  inst_ios: "iPhone va iPad’da: ekran pastidagi «Ulashish» tugmasini, so‘ng «Bosh ekranga qo‘shish» (Add to Home Screen) bandini bosing. Sayt ilovalar qatorida paydo bo‘ladi.",
+  inst_tg: "Telegramning ichki brauzeri saytlarni o‘rnata olmaydi. ⋮ → «Brauzerda ochish» ni bosing va ilovani o‘sha yerdan o‘rnating.",
+  inst_ff: "Kompyuterdagi Firefox saytlarni ilova sifatida o‘rnatmaydi. Saytni Chrome, Edge yoki Yandex Brauzerda oching.",
+  inst_ffa: "Firefox’da: ⋮ menyusi → «O‘rnatish» yoki «Bosh ekranga qo‘shish».",
+  inst_safari: "Mac’dagi Safari’da: «Fayl» menyusi → «Dock’ga qo‘shish».",
+  inst_gen: "Brauzer menyusini (⋮ yoki …) oching va «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish» bandini tanlang. Kompyuterdagi Chrome va Edge’da manzil satrining o‘ng tomonida o‘rnatish belgisi ham bor. Bunday band bo‘lmasa, ilova allaqachon o‘rnatilgan.",
+  gloss_tap: "Ma’nosini ko‘rish uchun bosing", gloss_in_def: "izohda topildi", gl_prev: "Oldingisi", gl_next: "Keyingisi",
   footer: "Materiallar o‘quv maqsadida tayyorlangan va investitsiya tavsiyasi emas. Misollardagi kurs va stavkalar shartli."
 }
 };
@@ -437,8 +455,10 @@ function applyLang() {
   $$("[data-i18n-title]").forEach(el => { const v = tr(el.dataset.i18nTitle); el.title = v; el.setAttribute("aria-label", v); });
   Object.keys(FIELDS).forEach(k => { const lb = document.querySelector(`label[for="${k}_in"]`); if (lb) $(k).setAttribute("aria-label", lb.textContent); });
   splitHero();
+  $$("[data-n]").forEach(el => { const n = NAMES[el.dataset.n]; if (n) el.textContent = lang === "ru" ? n[0] : n[1]; });
   $$("#lang button").forEach(b => { const on = b.dataset.l === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
+const NAMES = { lead: ["Хусаинова Сафина", "Khusainova Safina"], dev: ["Кари-Якубов Амир", "Kari-Yakubov Amir"], des: ["Ирисбекова Самина", "Irisbekova Samina"], ana: ["Максудов Умар", "Maksudov Umar"] };
 function splitHero() {
   const h = $("homeTitle"); h.textContent = "";
   let i = 0;
@@ -813,16 +833,16 @@ function showDlg() {
 }
 function closeDlg() {
   if (!dlg.open) return;
-  const done = () => { dlg.classList.remove("closing"); if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); root.classList.remove("modal-open"); openIdx = -1; };
+  const done = () => { dlg.classList.remove("closing"); if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); root.classList.remove("modal-open"); openIdx = -1; openGl = -1; };
   if (RM) { done(); return; }
   dlg.classList.add("closing"); setTimeout(done, 210);
 }
 dlg.addEventListener("cancel", e => { e.preventDefault(); if (openTermBtn) { const b = openTermBtn; closeTerm(); b.focus(); } else closeDlg(); });
 dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
-dlg.addEventListener("close", () => { root.classList.remove("modal-open"); openIdx = -1; });
+dlg.addEventListener("close", () => { root.classList.remove("modal-open"); openIdx = -1; openGl = -1; });
 
 function openL(i) {
-  openIdx = i; closeTerm();
+  openIdx = i; openGl = -1; closeTerm();
   const l = LESSONS[lang][i], d = !!store["l" + i], chk = chkArr(i), used = new Set();
   $("dbody").innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button><div class="hint">${esc(l.tag)} · ${l.min} ${esc(tr("l_read"))}</div><h2>${esc(l.t)}</h2><p>${money(linkTerms(l.intro, used))}</p><div class="ex"><b>${esc(tr("l_ex"))}</b> ${money(linkTerms(l.ex, used))}</div><h3 id="chkH">${esc(tr("l_chk_h")(chkDone(i), l.ch.length))}</h3><div class="checklist">${l.ch.map((c, j) => `<label class="chk-item ${chk[j] ? "done" : ""}"><input type="checkbox" data-ci="${j}" ${chk[j] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}</div><div class="row" style="margin:20px 0 0"><button type="button" class="btn" id="ldone"><svg class="ic"><use href="#i-check"/></svg><span>${esc(d ? tr("l_btn_unmark") : tr("l_btn_mark"))}</span></button><button type="button" class="btn ghost" id="lcl">${esc(tr("l_btn_close"))}</button></div>`;
   $$("#dbody input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
@@ -1052,12 +1072,28 @@ function hl(text, q) {
   while ((j = lo.indexOf(q, i)) >= 0) { out += esc(text.slice(i, j)) + "<mark>" + esc(text.slice(j, j + q.length)) + "</mark>"; i = j + q.length; }
   return out + esc(text.slice(i));
 }
+let glList = [], openGl = -1;
 function gloss() {
-  const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang], firstNew = GLOSS_NEW_FROM;
-  const items = list.map((g, i) => ({ t: g[0], d: moneyPlain(g[1]), n: i >= firstNew }));
+  const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang];
+  const items = list.map((g, i) => ({ i, t: g[0], d: moneyPlain(g[1]), n: i >= GLOSS_NEW_FROM }));
   const f = items.filter(g => (g.t + " " + g.d).toLowerCase().includes(q));
-  $("gl").innerHTML = f.length ? f.map(g => `<div class="card gl-card"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3><p class="hint">${hl(g.d, q)}</p></div>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
+  glList = f.map(g => g.i);
+  $("gl").innerHTML = f.length ? f.map(g => `<button type="button" class="card gl-card" data-i="${g.i}"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3>${q && !g.t.toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}<span class="gl-hint">${esc(tr("gloss_tap"))}<svg class="ic"><use href="#i-up"/></svg></span></button>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
+  $$("#gl .gl-card").forEach(b => b.addEventListener("click", () => openGloss(+b.dataset.i)));
   $("gCount").textContent = tr("gloss_count")(f.length, list.length);
+}
+function openGloss(i, swap) {
+  const g = GLOSS_DATA[lang][i]; if (!g) return;
+  openIdx = -1; openGl = i; closeTerm();
+  const pos = glList.indexOf(i), prev = pos > 0 ? glList[pos - 1] : -1, next = pos >= 0 && pos < glList.length - 1 ? glList[pos + 1] : -1;
+  const box = $("dbody");
+  box.innerHTML = `<button type="button" class="dl-x" id="dx" aria-label="${esc(tr("a_close"))}"><svg class="ic"><use href="#i-x"/></svg></button><div class="eyebrow"><svg class="ic"><use href="#i-gloss"/></svg><span>${esc(tr("nav_gloss"))}</span></div><h2>${esc(g[0])}</h2><p class="gl-def">${money(esc(g[1]))}</p><div class="gl-nav">${prev >= 0 ? `<button type="button" class="btn ghost sm" id="glPrev"><svg class="ic" style="transform:rotate(-90deg)"><use href="#i-up"/></svg><span>${esc(tr("gl_prev"))}</span></button>` : ""}${next >= 0 ? `<button type="button" class="btn sm" id="glNext"><span>${esc(tr("gl_next"))}</span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button>` : ""}<button type="button" class="btn ghost sm" id="glClose">${esc(tr("l_btn_close"))}</button></div>`;
+  box.classList.remove("sw"); if (swap && !RM) { void box.offsetWidth; box.classList.add("sw"); }
+  $("dx").addEventListener("click", closeDlg); $("glClose").addEventListener("click", closeDlg);
+  if (prev >= 0) $("glPrev").addEventListener("click", () => openGloss(prev, true));
+  if (next >= 0) $("glNext").addEventListener("click", () => openGloss(next, true));
+  showDlg();
+  if (swap) { const b = $(next >= 0 ? "glNext" : "glClose"); if (b) b.focus({ preventScroll: true }); }
 }
 $("gs").addEventListener("input", gloss);
 
@@ -1105,7 +1141,8 @@ function rvRender() {
   const box = $("rvList"); box.textContent = "";
   if (!RV.loaded) { for (let i = 0; i < 3; i++) { const s = document.createElement("div"); s.className = "skel"; box.appendChild(s); } $("rvMore").hidden = true; return; }
   if (RV.err || !n) {
-    const e = document.createElement("div"); e.className = "rv-empty"; e.textContent = RV.err ? tr("rv_load_err") : tr("rv_empty"); box.appendChild(e);
+    const e = document.createElement("div"), t = document.createElement("span"); e.className = "rv-empty";
+    e.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${RV.err ? "i-alert" : "i-chat"}"/></svg>`; t.textContent = RV.err ? tr("rv_load_err") : tr("rv_empty"); e.appendChild(t); box.appendChild(e);
     $("rvMore").hidden = true; return;
   }
   L.slice(0, RV.shown).forEach((r, idx) => {
@@ -1213,7 +1250,7 @@ window.addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFr
 ["wheel", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, () => { userScrolled = true; }, { passive: true, once: true }));
 let rzT = 0;
 let lastW = innerWidth;
-window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { root.style.setProperty("--hh", hh() + "px"); moveInd(); allSegs(); onScroll(); if (innerWidth !== lastW) { lastW = innerWidth; calc1(); } }, 120); }, { passive: true });
+window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { root.style.setProperty("--hh", hh() + "px"); moveInd(); allSegs(); onScroll(); if (innerWidth !== lastW) { lastW = innerWidth; calc1(); } buildVine(); }, 120); }, { passive: true });
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECS.includes(h)) goTo(h, true); });
 $$("#nav button").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.v, true); }));
 $$("[data-go]").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.go, true); }));
@@ -1237,7 +1274,7 @@ function setupReveal() {
 }
 
 /* ===== Отклик интерфейса: «волна» при нажатии и подсветка карточек ===== */
-const RIPPLE = ".btn,.opt,.seg button,nav button,.tech-contact,.lesson,.to-top";
+const RIPPLE = ".btn,.opt,.seg button,nav button,.tech-contact,.lesson,.to-top,.gl-card,.st-step,.chips button";
 document.addEventListener("pointerdown", e => {
   if (RM || e.button > 0) return;
   const host = e.target.closest && e.target.closest(RIPPLE); if (!host || host.disabled) return;
@@ -1336,31 +1373,85 @@ function startRender() {
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
 }
-/* Кнопка «Установить приложение» на главной:
-   Chrome / Edge / Android — системное окно установки; iPhone / iPad — подсказка, как добавить на экран «Домой». */
-let installEvt = null;
+/* Кнопка «Установить приложение» на главной: видна всегда (кроме уже установленного приложения).
+   Если браузер умеет ставить в один клик — открывается системное окно, иначе — подсказка для этого браузера. */
+let installEvt = window.__bip || null;
+const UA = navigator.userAgent || "";
 const IS_STANDALONE = mq("(display-mode: standalone)") || window.navigator.standalone === true;
-const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-function showInstall() { const b = $("installBtn"); if (!b.hidden) return; b.hidden = false; if (!RM) b.classList.add("appear"); }
-if (!IS_STANDALONE && IS_IOS) showInstall();
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (!IS_STANDALONE) showInstall(); });
+const IS_IOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function installHintKey() {
+  if (/Telegram/i.test(UA) || window.TelegramWebviewProxy) return "inst_tg";
+  if (IS_IOS) return "inst_ios";
+  if (/Firefox|FxiOS/i.test(UA)) return /Android/i.test(UA) ? "inst_ffa" : "inst_ff";
+  if (/Macintosh/i.test(UA) && /Safari/i.test(UA) && !/Chrome|Chromium|Edg|OPR|YaBrowser/i.test(UA)) return "inst_safari";
+  return "inst_gen";
+}
+function renderInstallHint() { const k = installHintKey(); $("iosHintT").textContent = tr(k); $("iosHintIc").innerHTML = `<use href="#${k === "inst_ios" ? "i-ios-share" : "i-install"}"/>`; }
+if (!IS_STANDALONE) { const b = $("installBtn"); b.hidden = false; }
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
 window.addEventListener("appinstalled", () => { $("installBtn").hidden = true; $("iosHint").hidden = true; installEvt = null; });
 $("installBtn").addEventListener("click", async () => {
-  if (installEvt) {
-    installEvt.prompt(); let ok = false;
-    try { ok = (await installEvt.userChoice).outcome === "accepted"; } catch (e) {}
-    installEvt = null; if (ok) $("installBtn").hidden = true;
-    return;
+  const ev = installEvt || window.__bip;
+  if (ev && typeof ev.prompt === "function") {
+    installEvt = null; window.__bip = null;
+    try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === "accepted") { $("installBtn").hidden = true; $("iosHint").hidden = true; } return; } catch (e) {}
   }
-  if (IS_IOS) $("iosHint").hidden = !$("iosHint").hidden;
+  renderInstallHint(); $("iosHint").hidden = !$("iosHint").hidden;
 });
 
+/* ===== Лоза вокруг команды (строится по реальным размерам карточек) ===== */
+const VLEAF = "M0 0 C 9 -8, 24 -9, 34 0 C 24 9, 9 8, 0 0 Z";
+function buildVine() {
+  const art = $("teamArt"), svg = $("teamVine"); if (!art || !svg) return;
+  // offsetLeft/offsetTop не учитывают анимацию появления (transform), поэтому геометрия всегда точная
+  const offs = el => { let x = 0, y = 0; while (el && el !== art) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
+  const box = el => { const o = offs(el); return { l: o.x, t: o.y, r: o.x + el.offsetWidth, b: o.y + el.offsetHeight, w: el.offsetWidth }; };
+  const A = { width: art.offsetWidth };
+  const C = $$(".team-grid .member-card", art).map(box), leadEl = art.querySelector(".role-lead"), Lr = box(leadEl);
+  const lr = leadEl.getBoundingClientRect(), rr = $("leadRose").getBoundingClientRect(), k = leadEl.offsetWidth / (lr.width || 1);
+  const Rr = { l: Lr.l + (rr.left - lr.left) * k, w: rr.width * k };
+  if (C.length < 3 || Math.abs(C[0].t - C[1].t) > 10 || !A.width) { svg.innerHTML = ""; svg.style.height = "0"; return; }
+  const yb = Math.max(...C.map(c => c.b)) + 26, gapY = (Lr.b + Math.min(...C.map(c => c.t))) / 2;
+  const rx = Rr.l + Rr.w / 2, xl = C[0].l - 12, xr = C[2].r + 12, H = yb + 40;
+  const P = [[xl - 4, C[0].t + 60], [xl, yb - 34], [C[0].l + 70, yb + 8], [(C[0].r + C[1].l) / 2, yb - 6], [(C[1].l + C[1].r) / 2, yb + 10],
+    [(C[1].r + C[2].l) / 2, yb - 6], [C[2].l + C[2].w * .62, yb + 8], [xr, yb - 30], [xr + 2, gapY + 30], [xr - 46, gapY + 4], [rx + 56, gapY + 2], [rx + 8, gapY - 2]];
+  let d = `M ${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  d += ` C ${(rx + 2).toFixed(1)} ${(gapY - 4).toFixed(1)}, ${rx.toFixed(1)} ${(gapY - 8).toFixed(1)}, ${rx.toFixed(1)} ${(Lr.b - 2).toFixed(1)}`;
+  svg.setAttribute("viewBox", `0 0 ${A.width.toFixed(1)} ${H.toFixed(1)}`); svg.style.height = H + "px";
+  svg.innerHTML = `<path class="vp" pathLength="1" d="${d}"/><g class="vl"></g>`;
+  const path = svg.querySelector(".vp"), len = path.getTotalLength(), vl = svg.querySelector(".vl");
+  [.1, .3, .5, .68, .84].forEach((t, k) => {
+    const p = path.getPointAtLength(t * len), q = path.getPointAtLength(Math.min(len, t * len + 2));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + (k % 2 ? 48 : -48);
+    vl.insertAdjacentHTML("beforeend", `<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})"><g style="--d:${(t * 2.4 + .2).toFixed(2)}s"><path d="${VLEAF}"/><path class="h" d="M0 0 C 12 0, 24 0, 34 0"/></g></g>`);
+  });
+}
+$$("#leadRose path").forEach((p, k) => p.style.setProperty("--k", k));
+function growVine() {
+  const art = $("teamArt"); if (!art || art.classList.contains("grown")) return;
+  if (RM) { art.classList.add("grown", "static", "done"); return; }
+  void art.offsetWidth; art.classList.add("grown");
+  setTimeout(() => art.classList.add("done"), 4800);
+}
+(function watchVine() {
+  const art = $("teamArt"); if (!art) return;
+  if (RM || !("IntersectionObserver" in window)) { growVine(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(growVine, 250); } }, { threshold: .35 });
+  io.observe(art);
+})();
+
 /* ===== Общая перерисовка ===== */
-function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); if (openIdx >= 0 && dlg.open) openL(openIdx); quiz(false); gloss(); }
+function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
 function renderAll() {
   $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
   renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender();
-  requestAnimationFrame(() => { allSegs(); moveInd(); });
+  requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
+  if (!$("iosHint").hidden) renderInstallHint();
 }
 $$("#cur button").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.c === cur) return;
@@ -1385,4 +1476,5 @@ onScroll();
 root.classList.add("ready");
 initing = false;
 setTimeout(() => $("home").classList.add("settled"), 2600);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { allSegs(); moveInd(); root.style.setProperty("--hh", hh() + "px"); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { allSegs(); moveInd(); buildVine(); root.style.setProperty("--hh", hh() + "px"); });
+window.addEventListener("load", buildVine);

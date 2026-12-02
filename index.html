@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="init.js?v=3"></script>
-<script src="script.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="init.js?v=4"></script>
+<script src="script.js?v=4" defer></script>
 </head>
 <body>
 <!-- ===== Набор иконок ===== -->
@@ -132,8 +132,9 @@
     <button type="button" class="btn ghost" data-go="learn"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="home_btn2">Начать с урока</span></button>
     <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
   </div>
-  <div class="ios-hint" id="iosHint" hidden><svg class="ic"><use href="#i-ios-share"/></svg><span data-i18n="ios_hint"></span></div>
-  <div class="grid g4 rv-g">
+  <div class="ios-hint" id="iosHint" hidden><svg class="ic" id="iosHintIc"><use href="#i-install"/></svg><span id="iosHintT"></span></div>
+  <div class="home-grid">
+  <div class="grid p-grid rv-g">
     <div class="card principle"><div class="p-top"><b>01</b><svg class="ic"><use href="#i-shield"/></svg></div><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint big" data-i18n="p1_d"></p></div>
     <div class="card principle"><div class="p-top"><b>02</b><svg class="ic"><use href="#i-wallet"/></svg></div><h3 data-i18n="p2_t">Учёт без самокритики</h3><p class="hint big" data-i18n="p2_d"></p></div>
     <div class="card principle"><div class="p-top"><b>03</b><svg class="ic"><use href="#i-growth"/></svg></div><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint big" data-i18n="p3_d"></p></div>
@@ -154,6 +155,7 @@
     </div></div>
     <div class="st-res" id="stRes" aria-live="polite" hidden></div>
   </div>
+  </div>
   <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
 </section>
 
@@ -172,13 +174,15 @@
   </div>
   <div class="grid g2 calc-grid">
     <!-- Сложный процент -->
-    <div class="card calc-card rv">
+    <div class="card calc-card wide rv">
       <div class="c-head"><span class="c-ic"><svg class="ic"><use href="#i-growth"/></svg></span><div><h3 data-i18n="c1_title">Сложный процент и накопления</h3><p class="hint" data-i18n="c1_hint"></p></div></div>
+      <div class="c1-grid"><div class="c1-l">
       <div class="field"><div class="f-top"><label for="s_in" data-i18n="c1_s">Стартовая сумма</label><span class="num"><input id="s_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="s_u"></span></span></div><input type="range" id="s" min="0" max="100000000" step="500000"></div>
       <div class="field"><div class="f-top"><label for="m_in" data-i18n="c1_m">Взнос каждый месяц</label><span class="num"><input id="m_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="m_u"></span></span></div><input type="range" id="m" min="0" max="10000000" step="100000"></div>
       <div class="field"><div class="f-top"><label for="y_in" data-i18n="c1_y">Срок</label><span class="num"><input id="y_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="y_u"></span></span></div><input type="range" id="y" min="1" max="40" step="1"></div>
       <div class="field"><div class="f-top"><label for="r_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="r_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="r_u"></span></span></div><input type="range" id="r" min="0" max="30" step="0.5"></div>
       <div class="field"><div class="f-top"><label for="inf_in" data-i18n="c1_inf">Инфляция в год</label><span class="num"><input id="inf_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="inf_u"></span></span></div><input type="range" id="inf" min="0" max="25" step="0.5"></div>
+      </div><div class="c1-r">
       <div class="out">
         <div><span data-i18n="c1_out_t">Итого</span><strong id="oT"></strong></div>
         <div><span data-i18n="c1_out_o">Ваши вложения</span><strong id="oO"></strong></div>
@@ -194,6 +198,7 @@
         <span><i class="lg-am"></i><span data-i18n="c1_out_i">Доход от процентов</span></span>
       </div>
       <p class="hint disc" data-i18n="c1_disc"></p>
+      </div></div>
     </div>
 
     <!-- Бюджет -->
@@ -216,7 +221,7 @@
     </div>
 
     <!-- Цель и кредит -->
-    <div class="card calc-card wide rv" id="glCard">
+    <div class="card calc-card rv" id="glCard">
       <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-target"/></svg></span><div><h3 data-i18n="c3_title">Цель и кредит</h3><p class="hint" data-i18n="c3_hint"></p></div>
         <div class="seg tabs" id="c3tabs" role="tablist">
           <span class="seg-th" aria-hidden="true"></span>
@@ -234,7 +239,7 @@
             <div class="field"><div class="f-top"><label for="gR_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="gR_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gR_u"></span></span></div><input type="range" id="gR" min="0" max="30" step="0.5"></div>
           </div>
           <div>
-            <div class="out one">
+            <div class="out lead1">
               <div class="hl"><span data-i18n="g_out_p">Откладывать в месяц</span><strong id="gP"></strong></div>
               <div><span data-i18n="g_out_o">Всего внесёте</span><strong id="gO"></strong></div>
               <div><span data-i18n="c1_out_i">Доход от процентов</span><strong id="gI"></strong></div>
@@ -252,7 +257,7 @@
             <div class="field"><div class="f-top"><label for="lN_in" data-i18n="g_n">Срок</label><span class="num"><input id="lN_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="lN_u"></span></span></div><input type="range" id="lN" min="1" max="60" step="1"></div>
           </div>
           <div>
-            <div class="out one">
+            <div class="out lead1">
               <div class="hl"><span data-i18n="l_out_p">Платёж в месяц</span><strong id="lP"></strong></div>
               <div><span data-i18n="l_out_o">Переплата</span><strong id="lO"></strong></div>
               <div><span data-i18n="l_out_t">Всего заплатите</span><strong id="lT"></strong></div>
@@ -276,7 +281,7 @@
   </div>
   <div class="prog-row rv"><div class="prog"><span id="pb"></span></div><span class="hint" id="pbT"></span></div>
   <div class="ach rv" id="achBox"><span class="ach-t"><svg class="ic"><use href="#i-trophy"/></svg><span data-i18n="ach_title">Достижения</span> <b id="achCount"></b></span><div class="ach-row" id="achRow"></div></div>
-  <div class="grid g2 rv-g" id="lessons"></div>
+  <div class="grid l-grid rv-g" id="lessons"></div>
 </section>
 
 <!-- ===== Квиз ===== -->
@@ -299,7 +304,7 @@
     <p class="lead" data-i18n="gloss_lead"></p>
   </div>
   <div class="search-wrap rv"><svg class="ic"><use href="#i-search"/></svg><input class="search" id="gs" type="search" autocomplete="off" data-i18n-ph="gloss_ph" data-i18n-aria="a_search"><span class="hint" id="gCount"></span></div>
-  <div class="grid g2 rv-g" id="gl"></div>
+  <div class="grid gl-grid rv-g" id="gl"></div>
 </section>
 
 <!-- ===== Создатели ===== -->
@@ -311,13 +316,33 @@
     <p class="lead" data-i18n="team_lead"></p>
   </div>
 
+  <div class="team-art" id="teamArt">
+  <svg class="team-vine" id="teamVine" aria-hidden="true"></svg>
   <div class="team-lead-wrap rv">
     <div class="card member-card role-lead">
-      <div class="member-top">
+      <svg class="lead-rose" id="leadRose" viewBox="-66 -46 132 176" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path pathLength="1" d="M0 50 C 2 78, -3 104, 1 130"/>
+        <path pathLength="1" d="M-2 -14 C 6 -18, 14 -12, 12 -4 C 10 4, 0 6, -4 0 C -7 -5, -2 -10, 4 -8"/>
+        <path pathLength="1" d="M-12 -16 C -20 -4, -16 10, -4 14 C 4 16, 12 12, 16 4"/>
+        <path pathLength="1" d="M16 4 C 22 -6, 18 -20, 4 -24 C -6 -26, -14 -22, -16 -14"/>
+        <path pathLength="1" d="M-16 -14 C -30 -16, -36 0, -30 12 C -24 24, -8 28, 6 24"/>
+        <path pathLength="1" d="M6 24 C 22 22, 32 10, 30 -4 C 28 -16, 20 -26, 8 -30"/>
+        <path pathLength="1" d="M8 -30 C -4 -36, -20 -32, -26 -22"/>
+        <path pathLength="1" d="M-30 12 C -44 4, -46 -16, -34 -28 C -28 -34, -20 -34, -14 -30"/>
+        <path pathLength="1" d="M-30 12 C -32 30, -16 42, 2 40 C 20 38, 34 26, 36 10"/>
+        <path pathLength="1" d="M36 10 C 46 0, 46 -20, 34 -30 C 28 -36, 18 -38, 10 -36"/>
+        <path pathLength="1" d="M-44 -6 C -58 -2, -60 18, -46 28 C -38 34, -26 36, -18 34"/>
+        <path pathLength="1" d="M46 -8 C 60 -2, 60 18, 46 28 C 38 34, 26 36, 18 34"/>
+        <path pathLength="1" class="h" d="M-22 26 C -14 32, -6 35, 2 35 M24 26 C 28 20, 31 14, 32 8 M-38 -4 C -38 -12, -36 -18, -32 -23 M38 -6 C 39 -14, 37 -20, 34 -25"/>
+        <path pathLength="1" d="M-6 40 C -14 47, -24 48, -33 42 C -24 41, -15 40, -6 40 Z M6 40 C 14 47, 24 48, 33 42 C 24 41, 15 40, 6 40 Z"/>
+        <path pathLength="1" d="M1 76 C 12 64, 34 62, 46 70 C 34 80, 14 82, 1 76 Z M1 76 C 16 73, 32 71, 46 70"/>
+        <path pathLength="1" d="M0 104 C -12 92, -34 90, -46 98 C -34 108, -14 110, 0 104 Z M0 104 C -16 101, -32 99, -46 98"/>
+      </svg>
+      <div class="member-top lead-top">
         <span class="role-badge badge-lead"><svg class="ic"><use href="#i-crown"/></svg>Teamlead</span>
         <span class="member-tag" data-i18n="role_lead_sub">Руководство и идея</span>
       </div>
-      <h3 class="member-name name-lead">Хусаинова Сафина</h3>
+      <h3 class="member-name name-lead" data-n="lead">Хусаинова Сафина</h3>
       <p class="hint member-desc" data-i18n="role_lead_desc"></p>
     </div>
   </div>
@@ -328,7 +353,7 @@
         <span class="role-badge badge-dev"><svg class="ic"><use href="#i-code"/></svg>Dev</span>
         <span class="member-tag" data-i18n="role_dev_sub">Разработка</span>
       </div>
-      <h3 class="member-name">Кари-Якубов Амир</h3>
+      <h3 class="member-name" data-n="dev">Кари-Якубов Амир</h3>
       <p class="hint member-desc" data-i18n="role_dev_desc"></p>
     </div>
     <div class="card member-card role-des">
@@ -336,7 +361,7 @@
         <span class="role-badge badge-des"><svg class="ic"><use href="#i-pen"/></svg>Designer</span>
         <span class="member-tag" data-i18n="role_des_sub">Дизайн и удобство</span>
       </div>
-      <h3 class="member-name">Ирисбекова Самина</h3>
+      <h3 class="member-name" data-n="des">Ирисбекова Самина</h3>
       <p class="hint member-desc" data-i18n="role_des_desc"></p>
     </div>
     <div class="card member-card role-ana">
@@ -344,11 +369,12 @@
         <span class="role-badge badge-ana"><svg class="ic"><use href="#i-chart"/></svg>Analyst</span>
         <span class="member-tag" data-i18n="role_ana_sub">Финансовая модель</span>
       </div>
-      <h3 class="member-name">Максудов Умар</h3>
+      <h3 class="member-name" data-n="ana">Максудов Умар</h3>
       <p class="hint member-desc" data-i18n="role_ana_desc"></p>
     </div>
   </div>
 
+  </div>
   <div class="tech-space rv">
     <div class="tech-info">
       <span class="tech-pill" data-i18n="tech_badge">Техническая поддержка</span>
