@@ -134,6 +134,16 @@ ru: {
   inst_safari: "В Safari на Mac: меню «Файл» → «Добавить в Dock».",
   inst_gen: "Откройте меню браузера (⋮ или …) и выберите «Установить приложение» или «Добавить на главный экран». В Chrome и Edge на компьютере есть ещё значок установки справа в адресной строке. Если такого пункта нет, приложение уже установлено.",
   gloss_tap: "Нажмите, чтобы увидеть значение", gloss_in_def: "найдено в описании", gl_prev: "Предыдущий", gl_next: "Следующий",
+  ts_aria: "Дерево капитала: как растут деньги за 10 лет", ts_hero_eb: "Дерево капитала", ts_hero_t: "Десять лет за одну прокрутку",
+  ts_hero_s: "Листайте — и смотрите, как [[300000]] в месяц превращаются в капитал, если не торопиться.", ts_cue: "Листайте вниз",
+  ts_c1e: "01 · Старт", ts_c1t: "Всё начинается с одной монеты", ts_c1s: "[[300000]] в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.",
+  ts_c2e: "02 · Корни", ts_c2t: "Первые годы рост почти не виден", ts_c2s: "Зато крепнут корни: подушка, дисциплина, понимание. Большинство бросает именно здесь.",
+  ts_c3e: "03 · Ствол", ts_c3t: "Процент начинает работать на процент", ts_c3s: "Доход начисляется уже не только на ваши взносы, но и на прошлый доход. Кривая выгибается вверх.",
+  ts_c4e: "04 · Крона", ts_c4t: "Самый быстрый рост — в последние годы", ts_c4s: "За последние три года капитал прибавляет больше, чем за первые пять. Поэтому так важно начать рано.",
+  ts_c5e: "05 · Плоды", ts_c5t: "Год 10: дерево плодоносит само", ts_c5s: "Вложено [[36000000]], капитал — [[61453494]]. Ещё [[25453494]] вырастил процент.",
+  ts_y: "Год", ts_in: "Вложено", ts_cap: "Капитал", ts_lg_in: "Ваши взносы", ts_lg_pct: "Доход от процентов",
+  ts_note: "Пример: [[300000]] в месяц, условно 10% годовых, без инфляции и налогов. Не инвестиционная рекомендация.",
+  ts_loading: "3D-дерево загружается", ts_nogl: "Этот браузер не показывает 3D-графику, но цифры ниже работают.",
   footer: "Материалы созданы для обучения и не являются инвестиционной рекомендацией. Курсы и ставки в примерах условные."
 },
 en: {
@@ -240,6 +250,16 @@ en: {
   inst_safari: "In Safari on Mac: File menu → “Add to Dock”.",
   inst_gen: "Open the browser menu (⋮ or …) and choose “Install app” or “Add to Home screen”. Chrome and Edge on desktop also show an install icon on the right of the address bar. If there's no such option, the app is already installed.",
   gloss_tap: "Tap to see the meaning", gloss_in_def: "found in the meaning", gl_prev: "Previous", gl_next: "Next",
+  ts_aria: "Capital tree: how money grows over 10 years", ts_hero_eb: "The capital tree", ts_hero_t: "Ten years in a single scroll",
+  ts_hero_s: "Scroll and watch [[300000]] a month grow into capital when you don’t rush it.", ts_cue: "Scroll down",
+  ts_c1e: "01 · Start", ts_c1t: "It all starts with a single coin", ts_c1s: "[[300000]] a month. Not heroics, a habit: set it aside on payday.",
+  ts_c2e: "02 · Roots", ts_c2t: "In the first years growth is barely visible", ts_c2s: "But the roots get stronger: a safety net, discipline, understanding. Most people quit right here.",
+  ts_c3e: "03 · Trunk", ts_c3t: "Interest starts earning interest", ts_c3s: "Returns now accrue not only on your deposits but on past returns too. The curve bends upward.",
+  ts_c4e: "04 · Crown", ts_c4t: "The fastest growth comes last", ts_c4s: "In the final three years capital adds more than in the first five. That’s why starting early matters.",
+  ts_c5e: "05 · Fruit", ts_c5t: "Year 10: the tree bears fruit on its own", ts_c5s: "[[36000000]] put in, [[61453494]] in capital. Interest grew the other [[25453494]].",
+  ts_y: "Year", ts_in: "Put in", ts_cap: "Capital", ts_lg_in: "Your deposits", ts_lg_pct: "Interest earned",
+  ts_note: "Example: [[300000]] a month at an assumed 10% a year, before inflation and taxes. Not investment advice.",
+  ts_loading: "Loading the 3D tree", ts_nogl: "This browser can’t show 3D graphics, but the numbers below still work.",
   footer: "Educational content only; not investment advice. Exchange rates and returns in the examples are illustrative."
 },
 uz: {
@@ -346,6 +366,16 @@ uz: {
   inst_safari: "Mac’dagi Safari’da: «Fayl» menyusi → «Dock’ga qo‘shish».",
   inst_gen: "Brauzer menyusini (⋮ yoki …) oching va «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish» bandini tanlang. Kompyuterdagi Chrome va Edge’da manzil satrining o‘ng tomonida o‘rnatish belgisi ham bor. Bunday band bo‘lmasa, ilova allaqachon o‘rnatilgan.",
   gloss_tap: "Ma’nosini ko‘rish uchun bosing", gloss_in_def: "izohda topildi", gl_prev: "Oldingisi", gl_next: "Keyingisi",
+  ts_aria: "Kapital daraxti: pul 10 yilda qanday o‘sadi", ts_hero_eb: "Kapital daraxti", ts_hero_t: "O‘n yil — bitta aylantirishda",
+  ts_hero_s: "Aylantiring va oyiga [[300000]] shoshilmasdan qanday kapitalga aylanishini ko‘ring.", ts_cue: "Pastga aylantiring",
+  ts_c1e: "01 · Boshlanish", ts_c1t: "Hammasi bitta tangadan boshlanadi", ts_c1s: "Oyiga [[300000]]. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.",
+  ts_c2e: "02 · Ildizlar", ts_c2t: "Dastlabki yillarda o‘sish deyarli sezilmaydi", ts_c2s: "Lekin ildizlar mustahkamlanadi: zaxira, intizom, tushunish. Ko‘pchilik aynan shu yerda to‘xtaydi.",
+  ts_c3e: "03 · Tana", ts_c3t: "Foiz foiz uchun ishlay boshlaydi", ts_c3s: "Daromad endi faqat badallaringizga emas, oldingi daromadga ham hisoblanadi. Egri chiziq yuqoriga egiladi.",
+  ts_c4e: "04 · Shox-shabba", ts_c4t: "Eng tez o‘sish — so‘nggi yillarda", ts_c4s: "So‘nggi uch yilda kapital dastlabki besh yildagidan ko‘proq o‘sadi. Shuning uchun erta boshlash muhim.",
+  ts_c5e: "05 · Mevalar", ts_c5t: "10-yil: daraxt o‘zi meva beradi", ts_c5s: "[[36000000]] qo‘yildi, kapital — [[61453494]]. Yana [[25453494]] ni foiz o‘stirdi.",
+  ts_y: "Yil", ts_in: "Qo‘yildi", ts_cap: "Kapital", ts_lg_in: "Badallaringiz", ts_lg_pct: "Foizdan daromad",
+  ts_note: "Misol: oyiga [[300000]], shartli yillik 10%, inflyatsiya va soliqlarsiz. Investitsiya tavsiyasi emas.",
+  ts_loading: "3D daraxt yuklanmoqda", ts_nogl: "Bu brauzer 3D grafikani ko‘rsatmaydi, lekin quyidagi raqamlar ishlaydi.",
   footer: "Materiallar o‘quv maqsadida tayyorlangan va investitsiya tavsiyasi emas. Misollardagi kurs va stavkalar shartli."
 }
 };
@@ -1450,6 +1480,7 @@ function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan
 function renderAll() {
   $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
   renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender();
+  if (typeof window.storyRender === "function") window.storyRender();
   requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
   if (!$("iosHint").hidden) renderInstallHint();
 }
