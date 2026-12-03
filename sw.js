@@ -1,9 +1,10 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v9";
-const CORE = ["./", "index.html", "style.css?v=9", "finance.js?v=9", "script.js?v=10", "init.js?v=9", "intro.js?v=8", "tree.html", "tree-init.js?v=8", "tree.js?v=7", "tree3d.js?v=7",
+const CACHE = "kbs-v12";
+const CORE = ["./", "index.html", "style.css?v=12", "finance.js?v=12", "script.js?v=12", "init.js?v=12", "intro.js?v=12", "tree.html", "tree-init.js?v=12", "tree.js?v=12", "tree3d.js?v=12",
   "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
+  "fonts/unbounded-cyrillic-wght-normal.woff2", "fonts/unbounded-latin-wght-normal.woff2",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

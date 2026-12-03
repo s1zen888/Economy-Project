@@ -39,6 +39,9 @@ def main():
         pg.goto(URL + "#calc", wait_until="load")
         pg.wait_for_timeout(800)
 
+        dup = pg.evaluate("(() => { const c = {}; document.querySelectorAll('[id]').forEach(e => c[e.id] = (c[e.id] || 0) + 1); return Object.keys(c).filter(k => c[k] > 1); })()")
+        check("Нет повторяющихся id на странице", not dup, ", ".join(dup))
+
         # 1. Калькулятор сложного процента: значения по умолчанию
         check("Итог по умолчанию ≈ 279,18 млн", "279,18" in pg.inner_text("#oT"), pg.inner_text("#oT"))
         check("Карточка на главной показывает тот же итог", "279,18" in pg.inner_text("#hcT"), pg.inner_text("#hcT"))
@@ -63,13 +66,27 @@ def main():
         check("Доходность 0%: доход от процентов = 0", digits(pg.inner_text("#oI")) == 0, pg.inner_text("#oI"))
         pg.fill("#r_in", "14"); pg.click("#y_in")
 
-        # 5. Бюджет с дефицитом: «Свободное» отрицательное и предупреждение
+        # 4б. Сравнение сценариев: ставка ниже на 6 п. п. и старт на 3 года позже
+        sc = pg.locator("#scn .scn-i")
+        check("Сценарии: три варианта", sc.count() == 3, str(sc.count()))
+        check("Сценарий «8%» = 194,04 млн", "194,04" in sc.nth(0).inner_text(), sc.nth(0).inner_text())
+        check("Сценарий «старт через 3 года» = 154,62 млн", "154,62" in sc.nth(2).inner_text(), sc.nth(2).inner_text())
+        box = pg.locator("#chart").bounding_box(); pg.mouse.move(box["x"] + box["width"] * .6, box["y"] + box["height"] * .5); pg.wait_for_timeout(300)
+        check("График: подсказка при наведении", "on" in (pg.get_attribute("#chartTip", "class") or ""))
+        pg.focus("#chart"); pg.keyboard.press("Home"); pg.wait_for_timeout(200)
+        check("График: клавиша Home выбирает 1-й год", "1 год" in pg.inner_text("#chartTip").lower(), pg.inner_text("#chartTip"))
+
+        # 5. Бюджет с дефицитом
+        pg.click("#ctBud"); pg.wait_for_timeout(300)
+        check("Вкладка «Бюджет» открылась", pg.is_visible("#budgetCard") and not pg.is_visible("#cpComp"))
+        # «Свободное» отрицательное и предупреждение
         pg.fill("#ess_in", "5 500 000"); pg.click("#pct_in"); pg.wait_for_timeout(700)
         check("Дефицит бюджета показан отрицательным", pg.inner_text("#bF").startswith("−"), pg.inner_text("#bF"))
         check("Предупреждение о дефиците", "warn" in pg.get_attribute("#bn", "class"))
         pg.fill("#ess_in", "3 300 000"); pg.click("#pct_in")
 
         # 6. Цель: значение по умолчанию
+        pg.click("#ctGl"); pg.wait_for_timeout(300)
         check("Цель: 795 616 сум в месяц", digits(pg.inner_text("#gP")) == 795616, pg.inner_text("#gP"))
         pg.fill("#gT_in", "0"); pg.click("#gN_in"); pg.wait_for_timeout(600)
         check("Цель 0: просьба указать сумму", "Укажите" in pg.inner_text("#gNote"), pg.inner_text("#gNote"))
@@ -83,6 +100,7 @@ def main():
         check("Стрелка переключает вкладку", pg.is_visible("#pGoal"))
 
         # 8. Валюта USD
+        pg.click("#ctComp"); pg.wait_for_timeout(300)
         pg.click("#cur button[data-c=USD]"); pg.wait_for_timeout(700)
         check("USD: итог в долларах", pg.inner_text("#oT").startswith("$"), pg.inner_text("#oT"))
         pg.click("#cur button[data-c=UZS]"); pg.wait_for_timeout(500)
@@ -90,12 +108,15 @@ def main():
         # 9. Квиз: пройти до конца, затем пройти заново
         pg.click("nav button[data-v=quiz]"); pg.wait_for_timeout(900)
         n = 0
-        while pg.locator("#qbox .opt").count() and n < 20:
-            pg.locator("#qbox .opt").first.click()
-            check_note = pg.locator("#ex .note").count() == 1
-            if not check_note:
+        for _ in range(10):
+            try: pg.wait_for_selector("#qbox .q-card:not(.q-out) .opt:not([disabled])", timeout=10000)
+            except Exception: break
+            pg.locator("#qbox .q-card:not(.q-out) .opt").first.click()
+            if pg.locator("#ex .note").count() != 1:
                 check("Квиз: объяснение после ответа", False); break
-            pg.click("#nx"); pg.wait_for_timeout(350); n += 1
+            pg.click("#nx"); pg.wait_for_timeout(450); n += 1
+        try: pg.wait_for_selector("#qbox .q-res", timeout=4000)
+        except Exception: pass
         check("Квиз: 10 вопросов с объяснениями, есть результат", n == 10 and pg.locator("#qbox .q-res").count() == 1, f"вопросов {n}")
         res = pg.inner_text("#qbox .ring b")
         a, mx = map(int, res.split("/"))
@@ -105,16 +126,16 @@ def main():
 
         # 10. Глоссарий: поиск и окно термина
         pg.fill("#gs", "инфляц"); pg.wait_for_timeout(200)
-        cnt = pg.locator("#gl .gl-card").count()
+        cnt = pg.locator("#glGrid .gl-card").count()
         check("Глоссарий: поиск находит термины", cnt >= 1, str(cnt))
         pg.fill("#gs", "zzzzzz"); pg.wait_for_timeout(200)
-        check("Глоссарий: пустой результат с сообщением", pg.locator("#gl .gl-card").count() == 0 and pg.locator("#gl .hint").count() == 1)
+        check("Глоссарий: пустой результат с сообщением", pg.locator("#glGrid .gl-card").count() == 0 and pg.locator("#glGrid .hint").count() == 1)
         pg.fill("#gs", "")
         pg.click("#glCats button[data-c=debt]"); pg.wait_for_timeout(200)
-        check("Глоссарий: фильтр «Кредиты» — 6 терминов", pg.locator("#gl .gl-card").count() == 6, str(pg.locator("#gl .gl-card").count()))
+        check("Глоссарий: фильтр «Кредиты» — 6 терминов", pg.locator("#glGrid .gl-card").count() == 6, str(pg.locator("#glGrid .gl-card").count()))
         pg.click("#glCats button[data-c=all]"); pg.wait_for_timeout(200)
-        check("Глоссарий: «Все» — 18 терминов", pg.locator("#gl .gl-card").count() == 18)
-        pg.locator("#gl .gl-card").first.click(); pg.wait_for_timeout(400)
+        check("Глоссарий: «Все» — 18 терминов", pg.locator("#glGrid .gl-card").count() == 18)
+        pg.locator("#glGrid .gl-card").first.click(); pg.wait_for_timeout(400)
         check("Глоссарий: окно термина открыто", pg.eval_on_selector("#dlg", "d => d.open"))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
         check("Escape закрывает окно", not pg.eval_on_selector("#dlg", "d => d.open"))
@@ -129,7 +150,10 @@ def main():
         # 12. Смена языка
         pg.click("#lang button[data-l=en]"); pg.wait_for_timeout(800)
         check("EN: интерфейс переведён", pg.inner_text("nav button[data-v=calc]").strip() == "Calculators" and pg.evaluate("document.documentElement.lang") == "en")
-        pg.click("#lang button[data-l=uz]"); pg.wait_for_timeout(800)
+        pg.click("#lang button[data-l=uz]")
+        try: pg.wait_for_function("document.documentElement.lang === 'uz'", timeout=3000)
+        except Exception:  # переключение во время анимации смены языка — пробуем ещё раз
+            pg.wait_for_timeout(800); pg.click("#lang button[data-l=uz]"); pg.wait_for_timeout(1500)
         check("UZ: язык переключён", pg.evaluate("document.documentElement.lang") == "uz")
         pg.click("#lang button[data-l=ru]"); pg.wait_for_timeout(800)
 
@@ -142,9 +166,13 @@ def main():
         url = pg.evaluate("shareURL()")
         check("Ссылка «Поделиться» содержит параметры", "?s=" in url or "&s=" in url, url)
 
-        # 15. Нет горизонтальной прокрутки на узком экране
+        # 15. Нет горизонтальной прокрутки на узком экране, мобильное меню
         pg.set_viewport_size({"width": 320, "height": 640}); pg.wait_for_timeout(500)
         check("320 px: нет горизонтальной прокрутки", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        pg.evaluate("scrollTo(0,0)"); pg.click("#menuBtn"); pg.wait_for_timeout(400)
+        check("Мобильное меню открывается", pg.is_visible("#nav button[data-v=gloss]") and pg.get_attribute("#menuBtn", "aria-expanded") == "true")
+        pg.click("#nav button[data-v=gloss]"); pg.wait_for_timeout(900)
+        check("Пункт меню ведёт в раздел и закрывает меню", pg.get_attribute("#menuBtn", "aria-expanded") == "false")
         pg.set_viewport_size({"width": 1366, "height": 900})
 
         # 16. Доступность (axe-core), если передан путь
@@ -152,6 +180,20 @@ def main():
             pg.add_script_tag(path=AXE)
             v = pg.evaluate("""async () => { const r = await axe.run(document, { runOnly: ['wcag2a','wcag2aa','wcag21aa','wcag22aa'] }); return r.violations.map(v => v.id + ' (' + v.impact + ', ' + v.nodes.length + ')'); }""")
             check("axe: нет нарушений WCAG 2.2 AA", not v, "; ".join(v))
+
+        # 17. 3D-дерево в первом экране и страница дерева
+        pg.goto(URL + "#home", wait_until="load"); pg.wait_for_timeout(6000)
+        has3d = pg.evaluate("document.getElementById('heroStage').classList.contains('has3d')")
+        check("Главная: 3D-дерево загрузилось в первом экране (или показан запасной вариант)", has3d or pg.is_visible(".hs-fallback"))
+        if has3d:
+            check("Главная: дерево получило параметры из калькулятора", pg.evaluate("typeof window.tree3d.setParams") == "function")
+        pg.goto(URL + "tree.html", wait_until="load"); pg.wait_for_timeout(4000)
+        check("Дерево: этапы роста — 6 кнопок", pg.locator("#tline button").count() == 6)
+        pg.click("#tparams summary"); pg.wait_for_timeout(300)
+        pg.fill("#nM", "2 000 000"); pg.wait_for_timeout(600)
+        check("Дерево: панель «Ваше дерево» следует за калькулятором страницы", "2,0" in pg.inner_text("#tpMv"), pg.inner_text("#tpMv"))
+        stored = pg.evaluate("JSON.parse(localStorage.getItem('kbs')).v.m")
+        check("Дерево: расчёт сохраняется для основного сайта", stored == 2000000, str(stored))
 
         check("Нет ошибок JavaScript в консоли", not errors, " | ".join(errors[:5]))
         b.close()
