@@ -14,15 +14,15 @@ function run() {
   const TXT = {
     ru: { brand: 'Капитал Без Суеты', skip: 'Пропустить', yr: 'Год', cap: 'Капитал', M: 'млн сум', loc: 'ru-RU',
       caps: ['Всё начинается с одной монеты', 'Первые годы рост почти не виден', 'Процент начинает работать на процент', 'Самый быстрый рост — в последние годы'],
-      t: 'Капитал растёт, когда не торопишься', s: '300 000 сум в месяц за 10 лет превращаются в 61,5 млн. Посмотрите, как это работает.',
+      t: 'Капитал растёт, когда не торопишься', s: '300 000 сум в месяц за 10 лет при доходности 10% в год превращаются примерно в 61,5 млн. Это пример, а не обещание. Посмотрите, как это работает.',
       go: 'Перейти на сайт', tree: 'История дерева' },
     en: { brand: 'Calm Capital', skip: 'Skip', yr: 'Year', cap: 'Capital', M: 'M UZS', loc: 'en-US',
       caps: ['It all starts with one coin', 'Early on, growth is barely visible', 'Interest starts earning interest', 'The fastest growth comes last'],
-      t: 'Capital grows when you don’t rush', s: '300,000 UZS a month for 10 years turns into 61.5M. See how it works.',
+      t: 'Capital grows when you don’t rush', s: '300,000 UZS a month for 10 years at a 10% yearly return grows to about 61.5M. An example, not a promise. See how it works.',
       go: 'Go to the site', tree: 'The tree story' },
     uz: { brand: 'Shoshmasdan Kapital', skip: 'O‘tkazib yuborish', yr: 'Yil', cap: 'Kapital', M: 'mln so‘m', loc: 'uz-UZ',
       caps: ['Hammasi bitta tangadan boshlanadi', 'Dastlabki yillarda o‘sish deyarli sezilmaydi', 'Foiz foizga ishlay boshlaydi', 'Eng tez o‘sish — oxirgi yillarda'],
-      t: 'Shoshilmasangiz, kapital o‘sadi', s: 'Oyiga 300 000 so‘m 10 yilda 61,5 mln ga aylanadi. Qanday ishlashini ko‘ring.',
+      t: 'Shoshilmasangiz, kapital o‘sadi', s: 'Oyiga 300 000 so‘m yillik 10% daromad bilan 10 yilda taxminan 61,5 mln ga aylanadi. Bu misol, va’da emas. Qanday ishlashini ko‘ring.',
       go: 'Saytga o‘tish', tree: 'Daraxt tarixi' },
   };
   const lang = TXT[root.lang] ? root.lang : 'ru';

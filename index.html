@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
@@ -20,19 +20,22 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Капитал Без Суеты — финансовая грамотность для молодых">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://s1zen888.github.io/Economy-Project/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Капитал Без Суеты","alternateName":["Calm Capital","Shoshmasdan Kapital"],"url":"https://s1zen888.github.io/Economy-Project/","inLanguage":["ru","en","uz"],"description":"Финансовая грамотность для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, уроки, квиз и глоссарий."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Капитал">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
-<script src="init.js?v=7"></script>
-<script src="script.js?v=7" defer></script>
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="init.js?v=8"></script>
+<script src="finance.js?v=8" defer></script>
+<script src="script.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -48,14 +51,14 @@
     <div class="in-meter" id="introMeter"><span><small data-ii="yr">Год</small><b id="inY">0,0</b></span><span><small data-ii="cap">Капитал</small><b id="inC">0</b></span></div>
     <div class="in-end" id="introEnd">
       <h2 id="introT" data-ii="t">Капитал растёт, когда не торопишься</h2>
-      <p data-ii="s">300 000 сум в месяц за 10 лет превращаются в 61,5 млн. Посмотрите, как это работает.</p>
+      <p data-ii="s">300 000 сум в месяц за 10 лет при доходности 10% в год превращаются примерно в 61,5 млн. Это пример, а не обещание. Посмотрите, как это работает.</p>
       <div class="in-btns"><button type="button" class="btn" id="introGo"><span data-ii="go">Перейти на сайт</span><svg class="ic"><use href="#i-arrow"/></svg></button><a class="btn ghost" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-ii="tree">История дерева</span></a></div>
     </div>
   </div>
   <div class="in-bar"><i id="introBar"></i></div>
 </div>
 <!-- async: заставка стартует сразу, не дожидаясь основного script.js -->
-<script type="module" async src="intro.js?v=7"></script>
+<script type="module" async src="intro.js?v=8"></script>
 <!-- ===== Набор иконок ===== -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><circle cx="9" cy="11" r=".6"/><circle cx="12" cy="11" r=".6"/><circle cx="15" cy="11" r=".6"/><circle cx="9" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/><circle cx="9" cy="18" r=".6"/><path d="M12 18h3"/></symbol>

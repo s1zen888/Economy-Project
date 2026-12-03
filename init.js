@@ -13,15 +13,11 @@
     if (!rm && !location.hash && !location.search && s.intro !== false) {
       d.className += " intro";
       // 3D для заставки начинаем качать сразу, параллельно со стилями и основным скриптом
-      ["intro.js?v=7", "tree3d.js?v=7", "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js"].forEach(function (u) {
+      ["intro.js?v=8", "tree3d.js?v=7", "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js"].forEach(function (u) {
         var l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; document.head.appendChild(l);
       });
     }
   } catch (e) {}
-  // Шрифт подключаем без блокировки отрисовки: текст сразу виден системным шрифтом, потом плавно сменяется
-  var f = document.createElement("link"); f.rel = "stylesheet";
-  f.href = "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap";
-  document.head.appendChild(f);
   // Событие «можно установить приложение» иногда приходит раньше основного скрипта — сохраняем его
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__bip = e; });
 })();
