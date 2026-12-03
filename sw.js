@@ -1,8 +1,8 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v8";
-const CORE = ["./", "index.html", "style.css?v=9", "finance.js?v=9", "script.js?v=9", "init.js?v=9", "intro.js?v=8", "tree.html", "tree-init.js?v=8", "tree.js?v=7", "tree3d.js?v=7",
+const CACHE = "kbs-v9";
+const CORE = ["./", "index.html", "style.css?v=9", "finance.js?v=9", "script.js?v=10", "init.js?v=9", "intro.js?v=8", "tree.html", "tree-init.js?v=8", "tree.js?v=7", "tree3d.js?v=7",
   "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
@@ -29,7 +29,9 @@ self.addEventListener("fetch", e => {
   if (url.origin === self.location.origin) {
     // Сначала сеть (чтобы обновления сайта приходили сразу), без сети — копия
     e.respondWith(
-      fetch(req).then(res => {
+      // cache: "no-cache" — не берём страницу из HTTP-кэша браузера (GitHub Pages держит его 10 минут),
+      // поэтому после публикации обновление видно сразу
+      fetch(req, { cache: "no-cache" }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : Response.error())))
