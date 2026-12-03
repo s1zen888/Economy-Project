@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060D0B" media="(prefers-color-scheme: dark)">
 <title>Капитал Без Суеты — Финансовая грамотность для молодых</title>
 <meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, короткие уроки с чек-листами, квиз и глоссарий.">
 <meta property="og:title" content="Капитал Без Суеты">
@@ -32,10 +32,10 @@
 <meta name="apple-mobile-web-app-title" content="Капитал">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="init.js?v=8"></script>
-<script src="finance.js?v=8" defer></script>
-<script src="script.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="init.js?v=9"></script>
+<script src="finance.js?v=9" defer></script>
+<script src="script.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -150,8 +150,10 @@
 <main class="wrap" id="main">
 <!-- ===== Главная ===== -->
 <section class="view hero" id="home">
+  <div class="hero-main">
+  <div class="hero-copy">
   <div class="eyebrow hero-in"><span class="dot"></span><span data-i18n="home_eyebrow">Финансовая грамотность для молодых</span></div>
-  <h1 id="homeTitle" class="hero-t">Опора под ногами —<br>без жёсткой экономии и тревоги</h1>
+  <h1 id="homeTitle" class="hero-t">Опора под ногами —<br>без суеты и тревоги</h1>
   <p class="lead hero-in" data-i18n="home_lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах.</p>
   <div class="row hero-in">
     <button type="button" class="btn" data-go="calc"><svg class="ic"><use href="#i-calc"/></svg><span data-i18n="home_btn1">Открыть калькуляторы</span></button>
@@ -160,6 +162,25 @@
     <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
   </div>
   <div class="ios-hint" id="iosHint" hidden><svg class="ic" id="iosHintIc"><use href="#i-install"/></svg><span id="iosHintT"></span></div>
+  <dl class="hero-stats hero-in">
+    <div><dt>4</dt><dd data-i18n="hs_calc">калькулятора</dd></div>
+    <div><dt>8</dt><dd data-i18n="hs_les">уроков</dd></div>
+    <div><dt>3</dt><dd data-i18n="hs_lang">языка</dd></div>
+  </dl>
+  </div>
+  <aside class="hero-card glass hero-in" data-i18n-aria="hc_aria">
+    <div class="k" id="hcK"></div>
+    <div class="hc-big" id="hcT"></div>
+    <span class="hc-delta"><svg class="ic"><use href="#i-growth"/></svg><span id="hcI"></span></span>
+    <div class="hc-bars" id="hcBars" aria-hidden="true"></div>
+    <div class="hc-axis" aria-hidden="true"><span id="hcA0"></span><span id="hcA1"></span></div>
+    <div class="hc-foot">
+      <div class="legend"><span><i class="lg-em"></i><span data-i18n="hc_own">Ваши вложения</span></span><span><i class="lg-am"></i><span data-i18n="hc_int">Проценты</span></span></div>
+      <button type="button" class="btn ghost sm" data-go="calc"><span data-i18n="hc_edit">Изменить расчёт</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+    </div>
+    <p class="hint hc-note" data-i18n="hc_note"></p>
+  </aside>
+  </div>
   <h2 class="sr" data-i18n="p_title">Четыре принципа</h2>
   <div class="home-grid">
   <div class="grid p-grid rv-g">
@@ -333,6 +354,7 @@
     <p class="lead" data-i18n="gloss_lead"></p>
   </div>
   <div class="search-wrap rv"><svg class="ic"><use href="#i-search"/></svg><input class="search" id="gs" type="search" autocomplete="off" data-i18n-ph="gloss_ph" data-i18n-aria="a_search"><span class="hint" id="gCount"></span></div>
+  <div class="chips gl-cats rv" id="glCats" role="group" data-i18n-aria="a_glcat"></div>
   <div class="grid gl-grid rv-g" id="gl"></div>
 </section>
 
