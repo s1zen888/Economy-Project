@@ -136,3 +136,30 @@ test("реальная доходность (Фишер): 14% при инфля�
 test("эффективная ставка: 12% с ежемесячной капитализацией ≈ 12,68%", () => {
   near(FIN.effectiveRate(12), 12.6825, 0.0001);
 });
+
+test("дерево: параметры в границах и растут вместе с деньгами", () => {
+  const a = FIN.treeParams(0, 0, 1, 0), b = FIN.treeParams(5e6, 1e6, 10, 14), c = FIN.treeParams(1e8, 1e7, 40, 25);
+  for (const p of [a, b, c]) for (const [k, v] of Object.entries(p)) assert.ok(Number.isFinite(v) && v >= 0 && v <= 1.3, `${k}=${v}`);
+  assert.ok(a.thick < b.thick && b.thick < c.thick);
+  assert.ok(a.leaves < b.leaves && b.leaves < c.leaves);
+  assert.ok(a.crown < b.crown && b.crown <= c.crown);
+  assert.equal(a.fruits, 0);
+  near(b.fruits, 154_183_000 / 279_183_000, 0.001);
+});
+
+test("дерево: огромная доходность не ломает параметры", () => {
+  const p = FIN.treeParams(1e15, 1e15, 100, 1000);
+  assert.ok(Object.values(p).every(Number.isFinite));
+});
+
+test("сценарии: ставка ниже на 6 п. п. и старт на 3 года позже", () => {
+  const s = FIN.scenarios(5e6, 1e6, 10, 14);
+  near(s.low.total, FIN.compound(5e6, 1e6, 10, 8, 0).total, 0.01);
+  assert.equal(s.low.rate, 8);
+  near(s.late.total, FIN.compound(5e6, 1e6, 7, 14, 0).total, 0.01);
+  near(s.low.total, 194_040_000, 10_000);
+  near(s.late.total, 154_620_000, 10_000);
+  assert.equal(FIN.scenarios(1, 1, 1, 3).late, null);
+  assert.equal(FIN.scenarios(1, 1, 2, 3).late.delay, 1);
+  assert.equal(FIN.scenarios(1, 1, 10, 4).low.rate, 0);
+});
