@@ -41,6 +41,7 @@ def main():
 
         # 1. Калькулятор сложного процента: значения по умолчанию
         check("Итог по умолчанию ≈ 279,18 млн", "279,18" in pg.inner_text("#oT"), pg.inner_text("#oT"))
+        check("Карточка на главной показывает тот же итог", "279,18" in pg.inner_text("#hcT"), pg.inner_text("#hcT"))
 
         # 2. Ввод числа с пробелами и большим значением
         pg.fill("#s_in", "250 000 000")
@@ -108,7 +109,12 @@ def main():
         check("Глоссарий: поиск находит термины", cnt >= 1, str(cnt))
         pg.fill("#gs", "zzzzzz"); pg.wait_for_timeout(200)
         check("Глоссарий: пустой результат с сообщением", pg.locator("#gl .gl-card").count() == 0 and pg.locator("#gl .hint").count() == 1)
-        pg.fill("#gs", ""); pg.locator("#gl .gl-card").first.click(); pg.wait_for_timeout(400)
+        pg.fill("#gs", "")
+        pg.click("#glCats button[data-c=debt]"); pg.wait_for_timeout(200)
+        check("Глоссарий: фильтр «Кредиты» — 6 терминов", pg.locator("#gl .gl-card").count() == 6, str(pg.locator("#gl .gl-card").count()))
+        pg.click("#glCats button[data-c=all]"); pg.wait_for_timeout(200)
+        check("Глоссарий: «Все» — 18 терминов", pg.locator("#gl .gl-card").count() == 18)
+        pg.locator("#gl .gl-card").first.click(); pg.wait_for_timeout(400)
         check("Глоссарий: окно термина открыто", pg.eval_on_selector("#dlg", "d => d.open"))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
         check("Escape закрывает окно", not pg.eval_on_selector("#dlg", "d => d.open"))

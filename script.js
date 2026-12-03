@@ -38,7 +38,9 @@ ru: {
   a_home: "На главную", a_nav: "Разделы сайта", a_lang: "Язык", a_theme: "Тема оформления", a_th_auto: "Как в системе", a_th_light: "Светлая тема", a_th_dark: "Тёмная тема",
   a_cur: "Валюта", a_rate: "Курс: сколько сумов стоит 1 доллар", a_chart: "График накоплений по годам. Стрелки влево и вправо — выбор года", a_search: "Поиск по глоссарию", a_down: "Листать вниз", a_top: "Наверх", a_close: "Закрыть",
   home_eyebrow: "Финансовая грамотность для молодых",
-  home_title: "Опора под ногами —<br>без жёсткой экономии и тревоги",
+  home_title: "Опора под ногами —<br>{без суеты} и тревоги",
+  hc_aria: "Ваш расчёт накоплений", hc_k: (y, r) => `Через ${y} · ${r}% годовых`, hc_delta: x => `${x} — доход от процентов`, hc_edit: "Изменить расчёт", hc_own: "Ваши вложения", hc_int: "Проценты", hc_note: "Цифры из калькулятора ниже: меняйте их — карточка обновится.",
+  hs_calc: "калькулятора", hs_les: "уроков", hs_lang: "языка",
   home_lead: "Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — достаточно иметь запас на непредвиденный случай.",
   home_btn1: "Открыть калькуляторы", home_btn2: "Начать с урока", home_tree: "Дерево капитала · 3D", c1_tree: "Посмотреть, как растёт капитал, — 3D-дерево",
   p1_t: "Подушка безопасности", p1_d: "Запас на 3–6 месяцев обязательных расходов спасает от паники, если пропал доход или случились внезапные траты.",
@@ -93,6 +95,7 @@ ru: {
   q_rec: (t, tag, m) => `<b>С чего начать:</b> откройте урок «${t}» (${tag} · ${m} мин).`,
   q_go_lesson: "Открыть этот урок", q_again: "Пройти ещё раз",
   gloss_title: "Термины простыми словами", gloss_lead: "Коротко и без сложных слов.", gloss_ph: "Поиск, например: инфляция", gloss_empty: "Ничего не найдено. Попробуйте другое слово.",
+  gl_cat: { all: "Все", save: "Накопления", debt: "Кредиты и долги", grow: "Рост и инфляция", safe: "Безопасность и налоги" }, a_glcat: "Фильтр по теме",
   gloss_count: (a, b) => a === b ? `${b} терминов` : `Найдено: ${a} из ${b}`, gloss_new: "новое",
   team_eyebrow: "Команда проекта", team_title: "Создатели платформы",
   team_lead: "Люди, которые придумали, нарисовали, просчитали и собрали «Капитал Без Суеты».",
@@ -168,7 +171,9 @@ en: {
   a_home: "Back to top", a_nav: "Site sections", a_lang: "Language", a_theme: "Theme", a_th_auto: "Match system", a_th_light: "Light theme", a_th_dark: "Dark theme",
   a_cur: "Currency", a_rate: "Exchange rate: UZS per 1 US dollar", a_chart: "Savings chart by year. Use left and right arrows to pick a year", a_search: "Search the glossary", a_down: "Scroll down", a_top: "Back to top", a_close: "Close",
   home_eyebrow: "Financial literacy for young adults",
-  home_title: "Solid footing —<br>without extreme saving or stress",
+  home_title: "Solid footing —<br>{without the rush} or stress",
+  hc_aria: "Your savings estimate", hc_k: (y, r) => `In ${y} · ${r}% a year`, hc_delta: x => `${x} from interest`, hc_edit: "Change the numbers", hc_own: "Your deposits", hc_int: "Interest", hc_note: "Numbers come from the calculator below — change them and this card updates.",
+  hs_calc: "calculators", hs_les: "lessons", hs_lang: "languages",
   home_lead: "A platform for students and young professionals: simple calculators, short lessons and an honest talk about money. You don't have to give up the fun things in life — you just need a safety cushion for the unexpected.",
   home_btn1: "Open calculators", home_btn2: "Start with a lesson", home_tree: "Capital tree · 3D", c1_tree: "See how capital grows — 3D tree",
   p1_t: "Emergency Fund", p1_d: "Savings for 3–6 months of essential costs keep you calm if your income stops or a sudden expense hits.",
@@ -223,6 +228,7 @@ en: {
   q_rec: (t, tag, m) => `<b>Where to start:</b> open the lesson “${t}” (${tag} · ${m} min).`,
   q_go_lesson: "Open this lesson", q_again: "Take the quiz again",
   gloss_title: "Terms in plain words", gloss_lead: "Short and simple.", gloss_ph: "Search, e.g. inflation", gloss_empty: "Nothing found. Try another word.",
+  gl_cat: { all: "All", save: "Saving", debt: "Loans & debt", grow: "Growth & inflation", safe: "Safety & tax" }, a_glcat: "Filter by topic",
   gloss_count: (a, b) => a === b ? `${b} terms` : `Found ${a} of ${b}`, gloss_new: "new",
   team_eyebrow: "Project team", team_title: "Platform creators",
   team_lead: "The people who came up with, designed, calculated and built Calm Capital.",
@@ -298,7 +304,9 @@ uz: {
   a_home: "Bosh sahifa", a_nav: "Sayt bo‘limlari", a_lang: "Til", a_theme: "Mavzu", a_th_auto: "Tizimdagidek", a_th_light: "Yorug‘ mavzu", a_th_dark: "Qorong‘i mavzu",
   a_cur: "Valyuta", a_rate: "Kurs: 1 dollar necha so‘m", a_chart: "Yillar bo‘yicha jamg‘arma grafigi. Yilni tanlash uchun chap va o‘ng tugmalar", a_search: "Lug‘atdan qidirish", a_down: "Pastga", a_top: "Yuqoriga", a_close: "Yopish",
   home_eyebrow: "Yoshlar uchun moliyaviy savodxonlik",
-  home_title: "Mustahkam tayanch —<br>qattiq tejamkorlik va xavotirsiz",
+  home_title: "Mustahkam tayanch —<br>{shoshilmasdan} va xavotirsiz",
+  hc_aria: "Jamg‘armangiz hisobi", hc_k: (y, r) => `${y}dan keyin · yillik ${r}%`, hc_delta: x => `${x} — foizlardan daromad`, hc_edit: "Hisobni o‘zgartirish", hc_own: "Qo‘yganlaringiz", hc_int: "Foizlar", hc_note: "Raqamlar quyidagi kalkulyatordan olinadi — ularni o‘zgartirsangiz, karta yangilanadi.",
+  hs_calc: "kalkulyator", hs_les: "dars", hs_lang: "til",
   home_lead: "Talabalar va yosh mutaxassislar uchun platforma: oddiy hisob-kitoblar, qisqa darslar va pul haqida ochiq suhbat. Hayot quvonchlaridan voz kechish shart emas — kutilmagan holatlar uchun zaxira bo‘lsa kifoya.",
   home_btn1: "Kalkulyatorlarni ochish", home_btn2: "Darsdan boshlash", home_tree: "Kapital daraxti · 3D", c1_tree: "Kapital qanday o‘sishini ko‘ring — 3D daraxt",
   p1_t: "Xavfsizlik yostiqchasi", p1_d: "3–6 oylik majburiy xarajatlarga yetadigan zaxira daromad to‘xtab qolganda yoki kutilmagan xarajat chiqqanda vahimadan saqlaydi.",
@@ -353,6 +361,7 @@ uz: {
   q_rec: (t, tag, m) => `<b>Nimadan boshlash kerak:</b> «${t}» darsini oching (${tag} · ${m} daq).`,
   q_go_lesson: "Darsni ochish", q_again: "Qayta topshirish",
   gloss_title: "Atamalar oddiy tilda", gloss_lead: "Qisqa va murakkab so‘zlarsiz.", gloss_ph: "Qidiruv, masalan: inflyatsiya", gloss_empty: "Hech narsa topilmadi. Boshqa so‘zni sinab ko‘ring.",
+  gl_cat: { all: "Hammasi", save: "Jamg‘arma", debt: "Kredit va qarz", grow: "O‘sish va inflyatsiya", safe: "Xavfsizlik va soliq" }, a_glcat: "Mavzu bo‘yicha filtr",
   gloss_count: (a, b) => a === b ? `${b} ta atama` : `${b} tadan ${a} tasi topildi`, gloss_new: "yangi",
   team_eyebrow: "Loyiha jamoasi", team_title: "Platforma yaratuvchilari",
   team_lead: "«Shoshmasdan Kapital»ni o‘ylab topgan, chizgan, hisoblagan va yaratgan insonlar.",
@@ -470,12 +479,13 @@ function put(el, to) {
 
 /* ===== Тема ===== */
 const THEMES = ["auto", "light", "dark"];
+const DEF_THEME = "dark"; // фирменная тёмная тема по умолчанию; «Авто» и «Светлая» — по выбору
 function isDark() { const t = root.getAttribute("data-theme"); return t === "dark" || (!t && mq("(prefers-color-scheme: dark)")); }
 function applyTheme(t) {
-  const th = THEMES.includes(t) ? t : "auto";
+  const th = THEMES.includes(t) ? t : DEF_THEME;
   if (th === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", th);
   $$("#theme button").forEach(b => { const on = b.dataset.t === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#10161c" : "#F7F6F2"));
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#060D0B" : "#F7F6F2"));
   segThumb($("theme"));
 }
 function withVT(cls, fn, origin) {
@@ -495,7 +505,7 @@ function evOrigin(e, el) {
   const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 $$("#theme button").forEach(b => b.addEventListener("click", e => {
-  const t = b.dataset.t; if ((store.theme || "auto") === t) return;
+  const t = b.dataset.t; if ((store.theme || DEF_THEME) === t) return;
   const before = isDark();
   store.theme = t; save();
   const apply = () => applyTheme(t);
@@ -503,7 +513,7 @@ $$("#theme button").forEach(b => b.addEventListener("click", e => {
   const willDark = t === "dark" || (t === "auto" && mq("(prefers-color-scheme: dark)"));
   if (willDark === before) apply(); else withVT("vt-theme", apply, evOrigin(e, b));
 }));
-if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); const f = () => applyTheme(store.theme || "auto"); if (m.addEventListener) m.addEventListener("change", f); else if (m.addListener) m.addListener(f); }
+if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); const f = () => applyTheme(store.theme || DEF_THEME); if (m.addEventListener) m.addEventListener("change", f); else if (m.addListener) m.addListener(f); }
 
 /* ===== Переключатели-«ползунки» в шапке ===== */
 function segThumb(seg) {
@@ -538,8 +548,13 @@ function splitHero() {
     if (li) h.appendChild(document.createElement("br"));
     // тире «приклеиваем» к предыдущему слову, чтобы оно не уезжало на отдельную строку
     const words = []; line.split(" ").forEach(w => { if (!w) return; if (/^[—–-]$/.test(w) && words.length) words[words.length - 1] += "\u00A0" + w; else words.push(w); });
+    let acc = false;
     words.forEach((w, wi) => {
-      const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++);
+      const s = document.createElement("span");
+      if (w.charAt(0) === "{") { acc = true; w = w.slice(1); }
+      const endAcc = w.slice(-1) === "}"; if (endAcc) w = w.slice(0, -1);
+      s.className = "w" + (acc ? " acc" : ""); s.style.setProperty("--i", i++);
+      if (endAcc) acc = false;
       s.textContent = w; h.appendChild(s);
       if (wi < words.length - 1) h.appendChild(document.createTextNode(" "));
     });
@@ -656,6 +671,24 @@ function calc1() {
   if (V.inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(R.real))); }
   else rb.hidden = true;
   drawChart(pts, huge);
+  heroCard(R);
+}
+/* Карточка на главной: те же цифры, что в калькуляторе (никаких выдуманных данных) */
+function heroCard(R) {
+  const pts = R.points, n = pts.length;
+  $("hcK").textContent = tr("hc_k")(yrStr(V.y), pctStr(V.r));
+  if (!R.finite) { $("hcT").textContent = "∞"; $("hcI").textContent = tr("c1_huge"); $("hcBars").textContent = ""; return; }
+  put("hcT", R.total);
+  $("hcI").textContent = tr("hc_delta")(fmt(R.interest));
+  // не больше 12 столбцов: при длинном сроке берём равномерную выборку лет
+  const step = Math.max(1, Math.ceil(n / 12)), idx = [];
+  for (let i = n - 1; i >= 0; i -= step) idx.unshift(i);
+  const max = Math.max(pts[n - 1].tot, 1);
+  $("hcBars").innerHTML = idx.map((i, k) => {
+    const p = pts[i], h = Math.max(2, p.tot / max * 100), own = p.tot > 0 ? Math.min(100, p.own / p.tot * 100) : 100;
+    return `<i style="--h:${h.toFixed(1)}%;--o:${own.toFixed(1)}%;--k:${k}"></i>`;
+  }).join("");
+  $("hcA0").textContent = yrStr(pts[idx[0]].year); $("hcA1").textContent = yrStr(pts[n - 1].year);
 }
 function drawChart(pts, huge) {
   const svg = $("chart");
@@ -663,7 +696,8 @@ function drawChart(pts, huge) {
   const cw = Math.round(svg.getBoundingClientRect().width) || 640, W = Math.max(280, Math.min(720, cw)), H = W < 480 ? 210 : 250;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const px = W < 480 ? 54 : 62, pb = 26, pt = 14, L = pts[pts.length - 1], max = Math.max(L.tot, L.own, 1), n = pts.length, bw = (W - px - 8) / n, ch = H - pb - pt;
-  let g = "";
+  // градиенты столбцов (цвета берутся из темы)
+  let g = `<defs><linearGradient id="cgEm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--em)"/><stop offset="1" style="stop-color:var(--em);stop-opacity:.55"/></linearGradient><linearGradient id="cgAm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--am-t)"/><stop offset="1" style="stop-color:var(--am)"/></linearGradient></defs>`;
   for (let k = 0; k <= 3; k++) { const yy = pt + ch * (1 - k / 3); g += `<line class="grid-l" x1="${px}" x2="${W - 4}" y1="${yy}" y2="${yy}"/><text x="${px - 8}" y="${yy + 4}" text-anchor="end">${esc(fmtAxis(max * k / 3))}</text>`; }
   const every = n <= (W < 480 ? 10 : 15) ? 1 : n <= 40 ? 5 : 10;
   pts.forEach((p, i) => {
@@ -1160,10 +1194,19 @@ function hl(text, q) {
   return out + esc(text.slice(i));
 }
 let glList = [], openGl = -1;
+/* Темы терминов (по номеру в GLOSS_DATA — порядок одинаков во всех языках) */
+const GLOSS_CAT = ["grow", "grow", "save", "grow", "debt", "debt", "save", "save", "debt", "save", "save", "grow", "debt", "debt", "debt", "safe", "safe", "safe"];
+const GL_CATS = ["all", "save", "debt", "grow", "safe"];
+let glCat = "all";
+function glChips() {
+  const box = $("glCats"); if (!box) return;
+  box.innerHTML = GL_CATS.map(c => `<button type="button" aria-pressed="${c === glCat}" data-c="${c}">${esc(tr("gl_cat")[c])}</button>`).join("");
+  $$("button", box).forEach(b => b.addEventListener("click", () => { glCat = b.dataset.c; glChips(); gloss(); }));
+}
 function gloss() {
   const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang];
   const items = list.map((g, i) => ({ i, t: g[0], d: moneyPlain(g[1]), n: i >= GLOSS_NEW_FROM }));
-  const f = items.filter(g => (g.t + " " + g.d).toLowerCase().includes(q));
+  const f = items.filter(g => (glCat === "all" || GLOSS_CAT[g.i] === glCat) && (g.t + " " + g.d).toLowerCase().includes(q));
   glList = f.map(g => g.i);
   $("gl").innerHTML = f.length ? f.map(g => `<button type="button" class="card gl-card" data-i="${g.i}"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3>${q && !g.t.toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}<span class="gl-hint">${esc(tr("gloss_tap"))}<svg class="ic"><use href="#i-up"/></svg></span></button>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
   $$("#gl .gl-card").forEach(b => b.addEventListener("click", () => openGloss(+b.dataset.i)));
@@ -1599,7 +1642,7 @@ dlg.addEventListener("close", () => dlg.classList.remove("wide-dlg"));
 
 /* ===== Общая перерисовка ===== */
 function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
-function renderAll() {
+function renderAll() { glChips();
   $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
   renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender(); renderSources();
   requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
@@ -1613,7 +1656,7 @@ $$("#cur button").forEach(b => b.addEventListener("click", () => {
 /* ===== Запуск =====
    Работа разбита на короткие шаги, чтобы браузер успевал отрисовать страницу и не «подвисал» на слабых телефонах. */
 const later = f => setTimeout(f, 0);
-applyTheme(store.theme || "auto");
+applyTheme(store.theme || DEF_THEME);
 bindFields();
 applyLang();
 setTab(store.tab);
@@ -1624,7 +1667,7 @@ onScroll();
 later(() => {
   refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); startRender(); achRender();
   later(() => {
-    lessons(); gloss(); quiz(false); rvRender(); updChars(); renderSources();
+    lessons(); glChips(); gloss(); quiz(false); rvRender(); updChars(); renderSources();
     initing = false;
     later(() => {
       setupReveal(); onScroll();
