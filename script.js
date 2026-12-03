@@ -1501,7 +1501,14 @@ function startRender() {
 
 /* ===== Приложение (PWA) ===== */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  window.addEventListener("load", () => {
+    // updateViaCache: "none" — браузер всегда проверяет свежий sw.js, а не копию из кэша
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+  });
+  // Новая версия сайта установилась — один раз перезагружаем страницу, чтобы сразу показать обновление
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
 }
 /* Кнопка «Установить приложение» на главной: видна всегда (кроме уже установленного приложения).
    Если браузер умеет ставить в один клик — открывается системное окно, иначе — подсказка для этого браузера. */
