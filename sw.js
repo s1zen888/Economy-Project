@@ -1,8 +1,10 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v6";
-const CORE = ["./", "index.html", "style.css?v=7", "script.js?v=7", "init.js?v=7", "intro.js?v=7", "tree.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "kbs-v7";
+const CORE = ["./", "index.html", "style.css?v=8", "finance.js?v=8", "script.js?v=8", "init.js?v=8", "intro.js?v=8", "tree.html", "tree-init.js?v=7", "tree.js?v=7", "tree3d.js?v=7",
+  "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -35,8 +37,4 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    // Шрифты почти не меняются — берём из копии, если она есть
-    e.respondWith(caches.match(req).then(m => m || fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })));
-  }
 });

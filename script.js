@@ -51,7 +51,8 @@ ru: {
   c1_title: "Сложный процент и накопления", c1_hint: "Например: откладывать 1 млн сум в месяц с первой зарплаты на вклад.",
   c1_s: "Стартовая сумма", c1_m: "Взнос каждый месяц", c1_y: "Срок", c1_r: "Доходность в год", c1_inf: "Инфляция в год",
   c1_out_t: "Итого", c1_out_o: "Ваши вложения", c1_out_i: "Доход от процентов",
-  c1_disc: "Проценты начисляются раз в месяц, налоги не учтены. Это учебный пример, а не обещание дохода.",
+  c1_disc: "Допущения: ставка постоянна весь срок, проценты начисляются и капитализируются раз в месяц, взнос — в конце месяца, налоги и комиссии не учтены. Это учебный пример, а не обещание дохода.",
+  goal_empty: "Укажите сумму цели, чтобы увидеть расчёт.",
   c1_huge: "Число получилось слишком большим — уменьшите срок или доходность.",
   c2_title: "Бюджет и подушка безопасности", c2_hint: "Например: стипендия и подработка или первая зарплата.",
   c2_inc: "Доход в месяц", c2_ess: "Обязательные траты (жильё, еда, проезд, связь)", c2_pct: "Откладывать на цели",
@@ -65,7 +66,7 @@ ru: {
   goal_done: "Цель уже достигнута: текущих накоплений с процентами хватит к сроку.",
   goal_msg: (p, n, t) => `Если откладывать <b>${p}</b> в месяц, через ${n} у вас будет <b>${t}</b>.`,
   goal_share: p => ` Это <b>${p}%</b> дохода из блока «Бюджет».`,
-  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет».",
+  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет». Платёж аннуитетный, ставка не меняется, комиссии и страховки не учтены.",
   l_s: "Сумма кредита", l_r: "Ставка в год",
   l_out_p: "Платёж в месяц", l_out_o: "Переплата", l_out_t: "Всего заплатите",
   loan_load: p => `Платёж — <b>${p}%</b> дохода.`,
@@ -180,7 +181,8 @@ en: {
   c1_title: "Compound Interest & Savings", c1_hint: "Example: putting 1M UZS a month from your first paycheck into a deposit.",
   c1_s: "Starting amount", c1_m: "Monthly contribution", c1_y: "Period", c1_r: "Annual return", c1_inf: "Annual inflation",
   c1_out_t: "Total", c1_out_o: "Your contributions", c1_out_i: "Interest earned",
-  c1_disc: "Interest is added monthly; taxes are not included. This is a learning example, not a promise of returns.",
+  c1_disc: "Assumptions: the rate stays the same, interest is added and compounded monthly, contributions are made at the end of each month, taxes and fees are not included. This is a learning example, not a promise of returns.",
+  goal_empty: "Enter your goal amount to see the result.",
   c1_huge: "The number is too large — shorten the period or lower the return.",
   c2_title: "Budget & Emergency Fund", c2_hint: "Example: a stipend plus a side job, or your first salary.",
   c2_inc: "Monthly income", c2_ess: "Essential costs (housing, food, transport, phone)", c2_pct: "Save for goals",
@@ -194,7 +196,7 @@ en: {
   goal_done: "Goal already reached: your current savings plus interest will be enough in time.",
   goal_msg: (p, n, t) => `If you save <b>${p}</b> a month, in ${n} you will have <b>${t}</b>.`,
   goal_share: p => ` That is <b>${p}%</b> of the income in the Budget block.`,
-  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block.",
+  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block. Equal (annuity) payments, a fixed rate, no fees or insurance.",
   l_s: "Loan amount", l_r: "Annual rate",
   l_out_p: "Monthly payment", l_out_o: "Total interest", l_out_t: "Total you pay",
   loan_load: p => `The payment is <b>${p}%</b> of your income.`,
@@ -309,7 +311,8 @@ uz: {
   c1_title: "Murakkab foiz va jamg‘arma", c1_hint: "Masalan: birinchi maoshdan har oy 1 mln so‘mni omonatga qo‘yish.",
   c1_s: "Boshlang‘ich summa", c1_m: "Har oylik badal", c1_y: "Muddat", c1_r: "Yillik daromadlilik", c1_inf: "Yillik inflyatsiya",
   c1_out_t: "Jami", c1_out_o: "O‘z mablag‘ingiz", c1_out_i: "Foizlardan daromad",
-  c1_disc: "Foizlar har oy qo‘shiladi, soliqlar hisobga olinmagan. Bu o‘quv misoli, daromad kafolati emas.",
+  c1_disc: "Taxminlar: stavka butun muddat o‘zgarmaydi, foizlar har oy qo‘shiladi va kapitallashtiriladi, badal oy oxirida qo‘yiladi, soliq va komissiyalar hisobga olinmagan. Bu o‘quv misoli, daromad kafolati emas.",
+  goal_empty: "Hisobni ko‘rish uchun maqsad summasini kiriting.",
   c1_huge: "Son juda katta chiqdi — muddat yoki daromadlilikni kamaytiring.",
   c2_title: "Byudjet va xavfsizlik yostiqchasi", c2_hint: "Masalan: stipendiya va qo‘shimcha ish yoki birinchi maosh.",
   c2_inc: "Oylik daromad", c2_ess: "Majburiy xarajatlar (uy-joy, ovqat, yo‘l, aloqa)", c2_pct: "Maqsadlar uchun ajratish",
@@ -323,7 +326,7 @@ uz: {
   goal_done: "Maqsadga erishilgan: hozirgi jamg‘arma foizlari bilan muddatga yetadi.",
   goal_msg: (p, n, t) => `Har oy <b>${p}</b> ajratsangiz, ${n}dan keyin sizda <b>${t}</b> bo‘ladi.`,
   goal_share: p => ` Bu «Byudjet» blokidagi daromadning <b>${p}%</b>i.`,
-  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi.",
+  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi. To‘lov annuitet, stavka o‘zgarmaydi, komissiya va sug‘urta hisobga olinmagan.",
   l_s: "Kredit summasi", l_r: "Yillik stavka",
   l_out_p: "Oylik to‘lov", l_out_o: "Ortiqcha to‘lov", l_out_t: "Jami to‘laysiz",
   loan_load: p => `To‘lov daromadingizning <b>${p}%</b>ini tashkil qiladi.`,
@@ -646,14 +649,11 @@ function setChartTip(i) {
   $("chartTip").innerHTML = tr("chart_tip")(esc(yrStr(i + 1)), esc(fmt(p.tot)), esc(fmt(p.own)), esc(fmt(p.tot - p.own)));
 }
 function calc1() {
-  const s = V.s, m = V.m, y = V.y, r = V.r / 100 / 12, inf = V.inf / 100;
-  let b = s; const pts = [];
-  for (let i = 1; i <= y * 12; i++) { b = b * (1 + r) + m; if (i % 12 === 0) pts.push({ own: s + m * i, tot: b }); }
+  const y = V.y, R = FIN.compound(V.s, V.m, y, V.r, V.inf), pts = R.points, huge = !R.finite;
   lastPts = pts;
-  const L = pts[pts.length - 1], huge = !Number.isFinite(L.tot);
-  put("oT", L.tot); put("oO", L.own); put("oI", L.tot - L.own);
+  put("oT", R.total); put("oO", R.own); put("oI", R.interest);
   const rb = $("oReal");
-  if (inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(L.tot / Math.pow(1 + inf, y)))); }
+  if (V.inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(R.real))); }
   else rb.hidden = true;
   drawChart(pts, huge);
 }
@@ -700,11 +700,13 @@ function growChart() { const c = $("chart"); if (RM) return; c.classList.add("gr
 
 /* ===== Бюджет ===== */
 function calc2() {
-  const inc = V.inc, ess = V.ess, p = V.pct / 100, goal = inc * p, free = inc - ess - goal;
-  put("bE", ess); put("bG", goal); put("bF", Math.max(free, 0));
+  const B = FIN.budget(V.inc, V.ess, V.pct), inc = B.income, ess = B.essentials, goal = B.goal, free = B.free;
+  // при дефиците показываем отрицательное «Свободное», а не 0 — чтобы не скрывать проблему
+  put("bE", ess); put("bG", goal); put("bF", free);
+  $("bF").classList.toggle("neg", free < 0);
   const sh = x => inc > 0 ? Math.max(0, Math.min(100, x / inc * 100)) + "%" : "0%";
   $("a1").style.width = sh(ess); $("a2").style.width = sh(Math.min(goal, Math.max(inc - ess, 0))); $("a3").style.width = sh(Math.max(free, 0));
-  [3, 6].forEach(k => { const t = ess * k; put("c" + k, t); $("t" + k).textContent = goal > 0 ? tr("save_in")(Math.ceil(t / goal)) : tr("save_need"); });
+  [[3, B.cushion3], [6, B.cushion6]].forEach(([k, c]) => { put("c" + k, c.target); $("t" + k).textContent = c.months != null ? tr("save_in")(c.months) : tr("save_need"); });
   const n = $("bn"), cls = inc <= 0 ? "" : free < 0 ? "warn" : ess / inc > .6 ? "" : free / inc < .15 ? "" : "ok";
   const txt = inc <= 0 ? tr("b_noinc") : free < 0 ? tr("b_warn") : ess / inc > .6 ? tr("b_high") : free / inc < .15 ? tr("b_low_free") : tr("b_good");
   setNote(n, txt, cls, false);
@@ -720,13 +722,10 @@ function setNote(el, content, cls, html) {
 
 /* ===== Цель ===== */
 function calcGoal() {
-  const T = V.gT, n = V.gN, P = V.gS, i = V.gR / 100 / 12, g = i > 0 ? Math.pow(1 + i, n) : 1, fvP = P * g;
-  let pmt = 0;
-  if (fvP < T) pmt = i > 0 ? (T - fvP) * i / (g - 1) : (T - P) / n;
-  if (!Number.isFinite(pmt)) pmt = 0;
-  const own = P + pmt * n, fin = pmt > 0 ? T : fvP;
-  put("gP", pmt); put("gO", own); put("gI", Math.max(0, fin - own));
-  if (pmt <= 0) setNote($("gNote"), tr("goal_done"), "ok", false);
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), n = V.gN, T = V.gT, pmt = G.pmt;
+  put("gP", pmt); put("gO", G.own); put("gI", G.interest);
+  if (G.status === "empty") setNote($("gNote"), tr("goal_empty"), "", false);
+  else if (G.status === "done") setNote($("gNote"), tr("goal_done"), "ok", false);
   else {
     let t = tr("goal_msg")(esc(fmt(pmt)), esc(moStr(n)), esc(fmt(T)));
     if (V.inc > 0) t += tr("goal_share")(esc(pctStr(pmt / V.inc * 100)));
@@ -736,14 +735,11 @@ function calcGoal() {
 
 /* ===== Кредит ===== */
 function calcLoan() {
-  const S = V.lS, n = V.lN, i = V.lR / 100 / 12;
-  let A = i > 0 ? S * i / (1 - Math.pow(1 + i, -n)) : S / n;
-  if (!Number.isFinite(A)) A = 0;
-  const total = A * n, over = Math.max(0, total - S);
-  put("lP", A); put("lO", over); put("lT", total);
+  const S = V.lS, Lr = FIN.loan(S, V.lR, V.lN), A = Lr.pmt;
+  put("lP", A); put("lO", Lr.over); put("lT", Lr.total);
   const bar = $("lBar");
   if (V.inc > 0 && S > 0) {
-    const p = A / V.inc * 100, lvl = p <= 20 ? "" : p <= 30 ? "mid" : "bad";
+    const D = FIN.debtLoad(A, V.inc), p = D.pct, lvl = D.level === "ok" ? "" : D.level;
     bar.style.width = Math.min(100, p / 50 * 100) + "%"; bar.className = lvl;
     let t = tr("loan_load")(esc(pctStr(p))) + (lvl === "" ? tr("loan_ok") : lvl === "mid" ? tr("loan_mid") : tr("loan_bad"));
     if (V.lR === 0) t += tr("loan_zero");
@@ -1555,16 +1551,12 @@ function openSources() {
 /* ===== «Мой финансовый план»: сводка на одной странице, сохраняется в PDF через печать ===== */
 function planHTML() {
   const e = x => esc(x), f = x => esc(fmt(x));
-  const inc = V.inc, ess = V.ess, goal = inc * V.pct / 100, free = inc - ess - goal;
-  // накопления
-  const r = V.r / 100 / 12; let b = V.s; for (let i = 0; i < V.y * 12; i++) b = b * (1 + r) + V.m;
-  const real = V.inf > 0 ? b / Math.pow(1 + V.inf / 100, V.y) : null;
-  // цель
-  const gi = V.gR / 100 / 12, gg = gi > 0 ? Math.pow(1 + gi, V.gN) : 1, fvP = V.gS * gg;
-  let gp = 0; if (fvP < V.gT) gp = gi > 0 ? (V.gT - fvP) * gi / (gg - 1) : (V.gT - V.gS) / V.gN; if (!Number.isFinite(gp)) gp = 0;
-  // кредит
-  const li = V.lR / 100 / 12; let lp = li > 0 ? V.lS * li / (1 - Math.pow(1 + li, -V.lN)) : V.lS / V.lN; if (!Number.isFinite(lp)) lp = 0;
-  const load = inc > 0 ? lp / inc * 100 : null;
+  // все расчёты — из finance.js, те же, что в калькуляторах
+  const B = FIN.budget(V.inc, V.ess, V.pct), inc = B.income, ess = B.essentials, goal = B.goal, free = B.free;
+  const C = FIN.compound(V.s, V.m, V.y, V.r, V.inf), b = C.total, real = V.inf > 0 && C.finite ? C.real : null;
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), gp = G.pmt;
+  const LN = FIN.loan(V.lS, V.lR, V.lN), lp = LN.pmt;
+  const load = inc > 0 ? FIN.debtLoad(lp, inc).pct : null;
   // рекомендации (до трёх)
   const recs = [];
   if (inc > 0 && free < 0) recs.push(tr("rec_over")); else if (inc > 0 && ess / inc > .6) recs.push(tr("rec_ess"));
@@ -1578,11 +1570,11 @@ function planHTML() {
   return `<div class="plan">
     <div class="pl-head"><svg class="pl-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M9 11v12h14"/><path d="M13 19l4-4 3 3 4-5"/></svg><div><h2>${e(tr("plan_title"))}</h2><p class="hint">${e(tr("plan_date")(date))}</p></div></div>
     <div class="pl-grid">
-      <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(Math.max(free, 0)) + pct(Math.max(free, 0)), free < 0 ? "bad" : "")}</section>
-      <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(ess * 3))}${row(tr("plan_c6"), f(ess * 6))}<p class="pl-sub">${e(goal > 0 ? tr("plan_c_time")(Math.ceil(ess * 3 / goal)) : tr("plan_c_none"))}</p></section>
+      <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(free) + pct(free), free < 0 ? "bad" : "")}</section>
+      <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(B.cushion3.target))}${row(tr("plan_c6"), f(B.cushion6.target))}<p class="pl-sub">${e(B.cushion3.months != null ? tr("plan_c_time")(B.cushion3.months) : tr("plan_c_none"))}</p></section>
       <section><h3>${e(tr("plan_s_save"))}</h3><p class="pl-sub">${e(tr("plan_save_line")(fmt(V.m), yrStr(V.y), pctStr(V.r)))}</p>${row(tr("plan_total"), f(b), "hl")}${real !== null ? row(tr("plan_real"), f(real)) : ""}</section>
-      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(tr("plan_goal_done"))}</p>`}</section>
-      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(Math.max(0, lp * V.lN - V.lS)))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
+      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(G.status === "empty" ? tr("goal_empty") : tr("plan_goal_done"))}</p>`}</section>
+      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(LN.over))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
     </div>
     <section class="pl-recs"><h3>${e(tr("plan_s_recs"))}</h3><ol>${recs.slice(0, 3).map(x => `<li>${e(x)}</li>`).join("")}</ol></section>
     <p class="pl-foot">${e(tr("plan_note"))} · s1zen888.github.io/Economy-Project</p>
