@@ -1,8 +1,9 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v12";
-const CORE = ["./", "index.html", "style.css?v=12", "finance.js?v=12", "script.js?v=12", "init.js?v=12", "intro.js?v=12", "tree.html", "tree-init.js?v=12", "tree.js?v=12", "tree3d.js?v=12",
+const CACHE = "kbs-v13";
+const CORE = ["./", "index.html", "style.css?v=13", "finance.js?v=13", "script.js?v=13", "init.js?v=13", "intro.js?v=13", "tree.html", "tree-init.js?v=13", "tree.js?v=13", "tree3d.js?v=13", "motion.js?v=13", "motion.css?v=13",
+  "vendor/gsap/gsap.min.js", "vendor/gsap/ScrollTrigger.min.js", "vendor/gsap/ScrambleTextPlugin.min.js", "vendor/lenis/lenis.min.js", "vendor/tempus/tempus.mjs",
   "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
   "fonts/unbounded-cyrillic-wght-normal.woff2", "fonts/unbounded-latin-wght-normal.woff2",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];

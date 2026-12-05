@@ -32,10 +32,17 @@
 <meta name="apple-mobile-web-app-title" content="Капитал">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="init.js?v=12"></script>
-<script src="finance.js?v=12" defer></script>
-<script src="script.js?v=12" defer></script>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="motion.css?v=13">
+<script src="init.js?v=13"></script>
+<script src="finance.js?v=13" defer></script>
+<script src="script.js?v=13" defer></script>
+<!-- Плавная прокрутка и анимации: GSAP, Lenis, Tempus (vendor/) -->
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="vendor/gsap/ScrambleTextPlugin.min.js" defer></script>
+<script src="vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="motion.js?v=13"></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -58,7 +65,7 @@
   <div class="in-bar"><i id="introBar"></i></div>
 </div>
 <!-- async: заставка стартует сразу, не дожидаясь основного script.js -->
-<script type="module" async src="intro.js?v=12"></script>
+<script type="module" async src="intro.js?v=13"></script>
 <!-- ===== Набор иконок ===== -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><circle cx="9" cy="11" r=".6"/><circle cx="12" cy="11" r=".6"/><circle cx="15" cy="11" r=".6"/><circle cx="9" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/><circle cx="9" cy="18" r=".6"/><path d="M12 18h3"/></symbol>
@@ -210,6 +217,12 @@
   </div>
   <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
 </section>
+
+<!-- ===== Бегущие строки (motion.js) ===== -->
+<div class="k-marq" aria-hidden="true">
+  <div class="k-row" data-dir="1"><div class="k-track"><span class="k-item"><span data-i18n="p1_t">Подушка безопасности</span><i></i><span data-i18n="p2_t">Учёт без самокритики</span><i></i><span data-i18n="p3_t">Сложный процент</span><i></i><span data-i18n="p4_t">Защита от импульсивных покупок</span><i></i></span></div></div>
+  <div class="k-row k-out" data-dir="-1"><div class="k-track"><span class="k-item"><span data-i18n="nav_calc">Калькуляторы</span><i></i><span data-i18n="nav_learn">Уроки</span><i></i><span data-i18n="nav_quiz">Квиз</span><i></i><span data-i18n="nav_gloss">Глоссарий</span><i></i><span data-i18n="brand">Капитал Без Суеты</span><i></i></span></div></div>
+</div>
 
 <!-- ===== Калькуляторы ===== -->
 <section class="view" id="calc">
@@ -495,6 +508,7 @@
   </div>
 </section>
 </main>
+<div class="k-mark" aria-hidden="true"><span class="k-mark-t" data-i18n="brand">Капитал Без Суеты</span></div>
 <footer>
   <details class="src" id="sources">
     <summary><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="src_title">Источники и методика</span><span class="src-date" data-i18n="src_checked">Проверено: декабрь 2026</span><svg class="ic chev"><use href="#i-down"/></svg></summary>

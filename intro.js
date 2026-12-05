@@ -146,7 +146,7 @@ function run() {
 
   // 3D грузим только для заставки; если не вышло за 7 секунд — просто открываем сайт
   const fail = setTimeout(close, 9000);
-  import('./tree3d.js?v=12').then(() => {
+  import('./tree3d.js?v=13').then(() => {
     const wait = () => { if (window.tree3dReady) { clearTimeout(fail); start(); } else if (!closed) setTimeout(wait, 50); };
     wait();
   }).catch(() => { clearTimeout(fail); close(); });

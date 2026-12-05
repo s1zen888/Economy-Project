@@ -1403,7 +1403,8 @@ function goTo(id, smooth) {
   const el = $(id); if (!el) return;
   const head = el.querySelector(".sec-head") || el;
   const y = id === "home" ? 0 : Math.max(0, head.getBoundingClientRect().top + window.pageYOffset - hh() - 18);
-  try { window.scrollTo({ top: y, behavior: smooth && !RM ? "smooth" : "auto" }); } catch (e) { window.scrollTo(0, y); }
+  if (window.kbsScrollTo) window.kbsScrollTo(y, smooth && !RM); // плавная прокрутка Lenis (motion.js)
+  else try { window.scrollTo({ top: y, behavior: smooth && !RM ? "smooth" : "auto" }); } catch (e) { window.scrollTo(0, y); }
   setHash(id); replayHead(id);
 }
 function replayHead(id) {
@@ -1682,7 +1683,8 @@ function openSources() {
   setTimeout(() => {
     const d = $("sources"); d.open = true;
     const y = d.getBoundingClientRect().top + window.pageYOffset - hh() - 16;
-    try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    if (window.kbsScrollTo) window.kbsScrollTo(y, !RM);
+    else try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
     flashEl(d);
   }, RM ? 0 : 240);
 }
@@ -1753,7 +1755,7 @@ const HERO3D = (() => {
     box.className = "hs-scene"; box.id = "sceneBox"; box.setAttribute("data-orbit", "");
     c.id = "gl"; c.setAttribute("aria-hidden", "true"); box.appendChild(c); st.appendChild(box);
     window.treeProgress = 1; frame();
-    import("./tree3d.js?v=12").catch(() => box.remove());
+    import("./tree3d.js?v=13").catch(() => box.remove());
   }
   addEventListener("tree3d:ready", () => { if (!root.classList.contains("intro")) { st.classList.add("has3d"); calc1(); } });
   addEventListener("kbs:intro-done", () => { calc1(); if (!document.getElementById("sceneBox")) later(mount); });
